@@ -106,6 +106,24 @@ img {
   }
 }
 
+/* Pages with the moving gradient: let it show through the header and footer */
+body.has-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+body.has-glow .header,
+body.has-glow .footer {
+  background: transparent;
+}
+
+/* The header stays on top while scrolling: blur what passes underneath.
+   Over the gradient alone the blur is invisible. */
+body.has-glow .header {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
