@@ -32,6 +32,18 @@ body {
   padding: 0;
 }
 
+/* Always reserve room for the scrollbar, so the header and content don't
+   shift sideways between short pages (no scrollbar) and long ones */
+html {
+  overflow-y: scroll;
+}
+@supports (scrollbar-gutter: stable) {
+  html {
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+}
+
 body {
   min-height: 100vh;
   display: flex;
