@@ -1,0 +1,102 @@
+---
+// Living component overview — mirrors the Figma "Components" page.
+// Hover states are forced with the .force-hover helper for side-by-side review.
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Chip from '../components/Chip.astro';
+import MenuItem from '../components/MenuItem.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import { projects } from '../data/projects';
+---
+
+<Base title="Components — Luca Concetti">
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="sheet">
+    <section>
+      <h2 class="label t-body-2-bold">Typography</h2>
+      <div class="stack">
+        <p class="t-headline-3">Headline 3</p>
+        <p class="t-body-1">Body 1</p>
+        <p class="t-body-2-bold">Body 2 - Bold</p>
+        <p class="t-body-2">Body 2</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="label t-body-2-bold">Button — default · hover, small · big</h2>
+      <div class="row">
+        <Button>All</Button>
+        <span class="force-hover"><Button>All</Button></span>
+        <Button size="big">All</Button>
+        <span class="force-hover"><Button size="big">All</Button></span>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="label t-body-2-bold">Chip — default · hover · selected</h2>
+      <div class="row">
+        <Chip>All</Chip>
+        <span class="force-hover"><Chip>All</Chip></span>
+        <Chip selected>All</Chip>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="label t-body-2-bold">Menu item — selected · hover · default</h2>
+      <div class="stack">
+        <MenuItem href="#" selected>Selected Projects</MenuItem>
+        <span class="force-hover"><MenuItem href="#">Selected Projects</MenuItem></span>
+        <MenuItem href="#">Selected Projects</MenuItem>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="label t-body-2-bold">Project tile</h2>
+      <div class="tile-demo">
+        <ProjectTile project={projects[0]} />
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding: 56px var(--page-x);
+  }
+  .label {
+    margin-bottom: 20px;
+    color: var(--dark-grey);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .tile-demo {
+    width: 360px;
+    max-width: 100%;
+  }
+</style>
+
+<style is:global>
+  /* Preview-only: show hover styling without hovering */
+  .force-hover .button {
+    color: var(--accent) !important;
+    background: transparent !important;
+  }
+  .force-hover .chip {
+    color: var(--accent) !important;
+    background: var(--divider) !important;
+    border-color: var(--accent) !important;
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import Chip from '../components/Chip.astro';
+import { filters, projects } from '../data/projects';
+---
+
+<Base title="Selected Projects — Luca Concetti" active="projects">
+  <section class="content">
+    <div class="filter-bar">
+    <div class="filters" role="group" aria-label="Filter projects">
+      {
+        filters.map((f, i) => (
+          <Chip data-filter={f} selected={i === 0}>
+            {f}
+          </Chip>
+        ))
+      }
+    </div>
+    </div>
+
+    <div class="grid">
+      {projects.map((project) => <ProjectTile project={project} />)}
+    </div>
+    <p class="empty t-body-2" hidden>No projects in this category yet.</p>
+  </section>
+</Base>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const tiles = document.querySelectorAll<HTMLElement>('.grid > [data-filters]');
+  const empty = document.querySelector<HTMLElement>('.empty');
+
+  function apply(filter: string) {
+    let visible = 0;
+    tiles.forEach((tile) => {
+      const cats = tile.dataset.filters?.split('|') ?? [];
+      const show = filter === 'All' || cats.includes(filter);
+      tile.hidden = !show;
+      if (show) visible++;
+    });
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const filter = chip.dataset.filter ?? 'All';
+      apply(filter);
+      const url = new URL(location.href);
+      if (filter === 'All') url.searchParams.delete('filter');
+      else url.searchParams.set('filter', filter);
+      try {
+        history.replaceState(null, '', url);
+      } catch {}
+    }),
+  );
+
+  const initial = new URL(location.href).searchParams.get('filter');
+  if (initial && [...chips].some((c) => c.dataset.filter === initial)) apply(initial);
+</script>
+
+<style>
+  .content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+    padding: 0 var(--page-x) 54px;
+  }
+
+  /* Stays under the header while scrolling (Figma: "selected projects - scrolled") */
+  .filter-bar {
+    position: sticky;
+    top: var(--header-h, 99px);
+    z-index: 5;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 24px 0;
+    background: var(--white);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+    width: 100%;
+  }
+
+  .empty {
+    align-self: flex-start;
+    color: var(--dark-grey);
+  }
+
+  @media (max-width: 1023px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 599px) {
+    .content {
+      align-items: stretch;
+    }
+    .filter-bar {
+      justify-content: flex-start;
+    }
+    .filters {
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+      row-gap: 40px;
+    }
+  }
+</style>

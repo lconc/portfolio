@@ -1,0 +1,58 @@
+---
+// Figma: "chip" — state = default | hover | selected
+// Rendered as a toggle button; "selected" maps to aria-pressed.
+interface Props {
+  selected?: boolean;
+  [key: string]: unknown;
+}
+
+const { selected = false, ...attrs } = Astro.props;
+---
+
+<button
+  type="button"
+  class="chip t-body-2"
+  aria-pressed={selected ? 'true' : 'false'}
+  {...attrs}
+>
+  <slot />
+</button>
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    font-family: inherit;
+    white-space: nowrap;
+    color: var(--dark-grey);
+    background: transparent;
+    border: 1px solid var(--divider);
+    border-radius: 120px;
+    cursor: pointer;
+    transition:
+      color 0.15s,
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+
+  .chip:hover {
+    color: var(--accent);
+    background: var(--divider);
+    border-color: var(--accent);
+  }
+
+  /* Border kept in accent so the chip doesn't change size between states */
+  .chip[aria-pressed='true'] {
+    color: var(--white);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 599px) {
+    .chip {
+      padding: 7px 12px;
+    }
+  }
+</style>

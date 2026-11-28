@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base title="Luca Concetti — Product Designer">
+  <section class="hero">
+    <h1 class="intro t-display">
+      Hello! I’m Luca, Berlin based <span class="u-wavy">Product Designer</span>.<br />
+      I design <span class="u-solid">digital products</span> by challenging what's obvious
+      and rebuilding it <span class="u-dotted">with intent</span>.
+    </h1>
+    <Button size="big" href={`${base}/projects`}>Selected projects</Button>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: clamp(48px, 8vw, 120px) var(--page-x);
+  }
+
+  .intro {
+    width: 100%;
+    max-width: var(--content-max);
+  }
+
+  .u-wavy,
+  .u-solid,
+  .u-dotted {
+    text-decoration-line: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.1em;
+  }
+
+  .u-wavy {
+    text-decoration-style: wavy;
+    text-decoration-thickness: 0.045em;
+  }
+
+  .u-solid {
+    text-decoration-style: solid;
+    text-decoration-thickness: 0.09em;
+  }
+
+  .u-dotted {
+    text-decoration-style: dotted;
+    text-decoration-thickness: 0.1em;
+  }
+</style>

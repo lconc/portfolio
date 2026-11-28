@@ -1,0 +1,94 @@
+---
+// Figma: "header"
+import MenuItem from './MenuItem.astro';
+
+interface Props {
+  active?: string;
+}
+
+const { active } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Pages not built yet point to "#" until they exist.
+const items = [
+  { id: 'projects', label: 'Selected Projects', href: `${base}/projects` },
+  { id: 'process', label: 'Design Process', href: '#' },
+  { id: 'resume', label: 'Resume', href: '#' },
+  { id: 'blog', label: 'Blog', href: '#' },
+  { id: 'posters', label: 'Posters', href: '#' },
+];
+---
+
+<header class="header">
+  <a class="logo t-headline-3" href={`${base}/`}>Hello!</a>
+  <nav aria-label="Main">
+    <ul class="menu">
+      {
+        items.map((item) => (
+          <li>
+            <MenuItem href={item.href} selected={item.id === active}>
+              {item.label}
+            </MenuItem>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Expose the header height so sticky elements can sit right below it
+  const header = document.querySelector<HTMLElement>('.header');
+  if (header) {
+    // On small screens the header scrolls away, so sticky elements sit at the top
+    const setH = () => {
+      const sticky = getComputedStyle(header).position === 'sticky';
+      document.documentElement.style.setProperty('--header-h', `${sticky ? header.offsetHeight : 0}px`);
+    };
+    new ResizeObserver(setH).observe(header);
+    setH();
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px var(--page-x);
+    background: var(--white);
+    border-bottom: 1px solid var(--black);
+  }
+
+  .logo {
+    white-space: nowrap;
+  }
+
+  .menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 767px) {
+    .header {
+      position: static;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-block: 24px;
+    }
+    .menu {
+      justify-content: flex-start;
+      gap: 10px 20px;
+    }
+  }
+</style>

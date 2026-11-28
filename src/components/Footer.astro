@@ -1,0 +1,42 @@
+---
+// Figma: "footer"
+const email = 'lucaconcetti@gmail.com';
+const phone = '+49 1789506884';
+---
+
+<footer class="footer">
+  <p class="t-headline-3">Contact</p>
+  <div class="contact t-body-1">
+    <a href={`mailto:${email}`}>{email}</a>
+    <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 120px;
+    padding: 24px var(--page-x);
+    background: var(--white);
+    border-top: 1px solid var(--black);
+    white-space: nowrap;
+  }
+
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 599px) {
+    .footer {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+</style>

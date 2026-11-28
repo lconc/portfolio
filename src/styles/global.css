@@ -1,0 +1,121 @@
+/* Design tokens — mirrored from the Figma variables */
+:root {
+  --black: #121212;
+  --accent: #1e35e6;
+  --white: #ffffff;
+  --dark-grey: #7c7c7c;
+  --divider: #d9d9d9;
+
+  /* Typography — Figma text styles use Arial */
+  --font: Arial, Helvetica, sans-serif;
+
+  /* Layout: side margins per breakpoint, content never wider than 1200px.
+     Desktop ≥1024px: 120px · Tablet 600–1023px: 32px · Mobile <600px: 12px */
+  --content-max: 1200px;
+  --gutter: 120px;
+  /* Use as padding-inline on full-width sections: keeps the gutter,
+     and centres a 1200px column once the window is wider than 1440px */
+  --page-x: max(var(--gutter), calc((100% - var(--content-max)) / 2));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Figma text styles */
+.t-display {
+  font-size: clamp(44px, 6.25vw, 90px);
+  font-weight: 700;
+  line-height: 1;
+}
+.t-headline-1 {
+  font-size: clamp(40px, 4.45vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+}
+.t-headline-3 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+.t-body-1 {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+}
+.t-body-2 {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+}
+.t-body-2-bold {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --gutter: 12px;
+  }
+}
+
+@media (max-width: 599px) {
+  .t-headline-3 {
+    font-size: 26px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

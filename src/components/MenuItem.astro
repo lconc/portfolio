@@ -1,0 +1,38 @@
+---
+// Figma: "menu item" — state = default | hover | selected
+interface Props {
+  href: string;
+  selected?: boolean;
+}
+
+const { href, selected = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['menu-item', 't-body-1', { selected }]}
+  aria-current={selected ? 'page' : undefined}
+>
+  <slot />
+</a>
+
+<style>
+  .menu-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    color: var(--black);
+  }
+
+  .menu-item:hover,
+  .menu-item.selected {
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+  }
+
+  .menu-item.selected {
+    color: var(--accent);
+  }
+</style>
