@@ -15,7 +15,7 @@ import { execFileSync } from 'node:child_process';
 import { webcrypto as crypto } from 'node:crypto';
 
 // Paths (relative to the repo root) that are stored only in encrypted form
-const PROTECTED = ['src/pages/projects/lkp-ai-summary.astro', 'public/case-studies'];
+const PROTECTED = ['src/case-studies', 'public/case-studies'];
 
 const VAULT = 'vault/case-studies.enc';
 const MAGIC = Buffer.from('LCVAULT1');

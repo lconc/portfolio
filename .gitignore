@@ -4,5 +4,5 @@ dist/
 .DS_Store
 
 # Protected case studies: stored only encrypted in vault/ (see scripts/vault.mjs)
-/src/pages/projects/lkp-ai-summary.astro
+/src/case-studies/
 /public/case-studies/

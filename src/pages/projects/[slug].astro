@@ -1,0 +1,33 @@
+---
+// One page per project: /projects/<slug>
+// The title, tags and summary come from src/data/projects.ts; the case study body
+// comes from src/case-studies/<content>.astro, which is kept encrypted in vault/.
+// If the vault isn't unlocked (no CASE_STUDY_PASSWORD), these pages are not built.
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  const bodies = import.meta.glob('../../case-studies/*.astro', { eager: true }) as Record<string, any>;
+  const tocs = import.meta.glob('../../case-studies/*.toc.ts', { eager: true }) as Record<string, any>;
+
+  return projects.flatMap((project) => {
+    const body = bodies[`../../case-studies/${project.content}.astro`];
+    const toc = tocs[`../../case-studies/${project.content}.toc.ts`];
+    if (!body || !toc) return [];
+    return [{ params: { slug: project.slug }, props: { project, Body: body.default, toc: toc.toc } }];
+  });
+}
+
+const { project, Body, toc } = Astro.props;
+const tags = project.tags.split(',').map((t: string) => t.trim());
+---
+
+<CaseStudy
+  title={project.title}
+  description={project.summary}
+  tags={tags}
+  toc={toc}
+  protected={project.protected}
+>
+  <Body />
+</CaseStudy>

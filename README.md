@@ -7,7 +7,9 @@ npm install
 npm run dev        # http://localhost:4321
 
 ## Edit content
-- Projects: src/data/projects.ts (title, category, summary, image in /public)
+- Projects: src/data/projects.ts (title, tags, filters, summary, slug, image in /public/projects)
+- Project pages: src/pages/projects/[slug].astro builds one page per project; the case study body
+  comes from src/case-studies/<content>.astro (encrypted in vault/)
 - Header links: src/components/Header.astro
 - Colours, spacing and text styles: src/styles/global.css (mirrors the Figma variables and text styles)
 - Components: src/components (one file per Figma component); preview all states at /components

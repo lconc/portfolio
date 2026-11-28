@@ -10,14 +10,13 @@ interface Props {
 
 const { project } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const Tag = project.href ? 'a' : 'article';
 
 // Only render the image once the file has been added to /public
 const hasImage =
   !!project.image && fs.existsSync(path.join(process.cwd(), 'public', project.image));
 ---
 
-<Tag class="tile" href={project.href && `${base}${project.href}`} data-filters={project.filters.join('|')}>
+<a class="tile" href={`${base}/projects/${project.slug}`} data-filters={project.filters.join('|')}>
   <div class="thumb">
     {hasImage && <img src={`${base}${project.image}`} alt="" loading="lazy" />}
   </div>
@@ -26,7 +25,7 @@ const hasImage =
     <p class="tags b2">{project.tags}</p>
   </div>
   <p class="summary b2">{project.summary}</p>
-</Tag>
+</a>
 
 <style>
   .tile {
@@ -63,7 +62,7 @@ const hasImage =
     color: var(--dark-grey);
   }
 
-  a.tile:hover h2 {
+  .tile:hover h2 {
     color: var(--accent);
   }
 
