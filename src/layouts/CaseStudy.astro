@@ -25,7 +25,7 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
         {
           toc.map((item, i) => (
             <li>
-              <a href={`#${item.id}`} class:list={['t-body-1', { current: i === 0 }]}>
+              <a href={`#${item.id}`} class:list={['b1', { current: i === 0 }]}>
                 {item.label}
               </a>
             </li>
@@ -36,7 +36,7 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
 
     <article class="article">
       <header class="intro-head">
-        <h1 class="t-headline-1">{title}</h1>
+        <h1 class="H2">{title}</h1>
         <ul class="tags" aria-label="Tags">
           {tags.map((t) => <li><Label>{t}</Label></li>)}
         </ul>
@@ -129,7 +129,7 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
 
   .toc a {
     display: block;
-    padding: 8px 12px;
+    padding: 4px 12px;
     border-left: 2px solid transparent;
   }
 
@@ -202,7 +202,7 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     width: 100%;
     height: auto;
     background: #e9e9e9;
-    border-radius: 8px;
+    border-radius: var(--medium);
   }
 
   .article :global(.figures) {

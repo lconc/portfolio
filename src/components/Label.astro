@@ -9,15 +9,15 @@ interface Props {
 const { tone = 'outline' } = Astro.props;
 ---
 
-<span class:list={['label', 't-body-2', tone]}><slot /></span>
+<span class:list={['label', 'b2', tone]}><slot /></span>
 
 <style>
   .label {
     display: inline-flex;
     align-items: center;
-    padding: 5px 16px;
+    padding: 2px 16px;
     border: 1px solid transparent;
-    border-radius: 120px;
+    border-radius: var(--rounded);
     white-space: nowrap;
   }
 

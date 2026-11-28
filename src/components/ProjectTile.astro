@@ -22,10 +22,10 @@ const hasImage =
     {hasImage && <img src={`${base}${project.image}`} alt="" loading="lazy" />}
   </div>
   <div class="title">
-    <h2 class="t-body-2-bold">{project.title}</h2>
-    <p class="tags t-body-2">{project.tags}</p>
+    <h2 class="b2-bold">{project.title}</h2>
+    <p class="tags b2">{project.tags}</p>
   </div>
-  <p class="summary t-body-2">{project.summary}</p>
+  <p class="summary b2">{project.summary}</p>
 </Tag>
 
 <style>
@@ -67,9 +67,4 @@ const hasImage =
     color: var(--accent);
   }
 
-  @media (max-width: 599px) {
-    .summary {
-      line-height: 1.2;
-    }
-  }
 </style>

@@ -1,0 +1,32 @@
+/* Design tokens — copied from the "Design System" artifact (project/tokens.css).
+   Update this file when the design system changes; don't edit values here by hand. */
+:root, [data-theme="light"] {
+  --light-white: #ffffff;
+  --light-lgrey: #d9d9d9;
+  --light-dgrey: #7c7c7c;
+  --light-black: #121212;
+  --light-primary: #1e35e6;
+  --light-primarylight: #1e35e61a;
+}
+:root {
+  --standard: 2px;
+  --rounded: 120px;
+  --medium: 8px;
+  --font-arial: 'Arial', sans-serif;
+  --text-H1: 700 90px/1.5 var(--font-arial);
+  --text-H2: 700 64px/1.5 var(--font-arial);
+  --text-H3: 700 32px/1.5 var(--font-arial);
+  --text-H4: 700 24px/1.5 var(--font-arial);
+  --text-b1: 400 16px/1.5 var(--font-arial);
+  --text-b1-bold: 700 16px/1.5 var(--font-arial);
+  --text-b2: 400 14px/1.5 var(--font-arial);
+  --text-b2-bold: 700 14px/1.5 var(--font-arial);
+}
+.H1 { font-family: var(--font-arial); font-size: 90px; line-height: 1.5; font-weight: 700; letter-spacing: 0; }
+.H2 { font-family: var(--font-arial); font-size: 64px; line-height: 1.5; font-weight: 700; letter-spacing: 0; }
+.H3 { font-family: var(--font-arial); font-size: 32px; line-height: 1.5; font-weight: 700; letter-spacing: 0; }
+.H4 { font-family: var(--font-arial); font-size: 24px; line-height: 1.5; font-weight: 700; letter-spacing: 0; }
+.b1 { font-family: var(--font-arial); font-size: 16px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.b1-bold { font-family: var(--font-arial); font-size: 16px; line-height: 1.5; font-weight: 700; letter-spacing: 0; }
+.b2 { font-family: var(--font-arial); font-size: 14px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.b2-bold { font-family: var(--font-arial); font-size: 14px; line-height: 1.5; font-weight: 700; letter-spacing: 0; }

@@ -41,14 +41,14 @@ function gate(payload) {
   return `
 <div class="pw-gate" ${attrs}>
   <form class="pw-form">
-    <h1 class="t-headline-3">This case study is password protected</h1>
-    <p class="t-body-1">Enter the password to view it.</p>
+    <h1 class="H3">This case study is password protected</h1>
+    <p class="b1">Enter the password to view it.</p>
     <div class="pw-row">
       <label class="pw-label" for="pw-input">Password</label>
-      <input id="pw-input" class="t-body-1" type="password" autocomplete="current-password" required />
-      <button class="pw-button t-body-1" type="submit">View case study</button>
+      <input id="pw-input" class="b1" type="password" autocomplete="current-password" required />
+      <button class="pw-button b1" type="submit">View case study</button>
     </div>
-    <p class="pw-error t-body-2" role="alert" hidden></p>
+    <p class="pw-error b2" role="alert" hidden></p>
   </form>
 </div>
 <style>

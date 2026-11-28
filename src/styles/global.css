@@ -1,14 +1,14 @@
-/* Design tokens — mirrored from the Figma variables */
-:root {
-  --black: #121212;
-  --accent: #1e35e6;
-  --white: #ffffff;
-  --dark-grey: #7c7c7c;
-  --divider: #d9d9d9;
-  --accent-soft: #e8ebfe;
+@import './tokens.css';
 
-  /* Typography — Figma text styles use Arial */
-  --font: Arial, Helvetica, sans-serif;
+/* Site names for the design system tokens (values live in tokens.css) */
+:root {
+  --black: var(--light-black);
+  --accent: var(--light-primary);
+  --white: var(--light-white);
+  --dark-grey: var(--light-dgrey);
+  --divider: var(--light-lgrey);
+  --accent-soft: var(--light-primarylight);
+  --font: var(--font-arial);
 
   /* Layout: side margins per breakpoint, content never wider than 1200px.
      Desktop ≥1024px: 120px · Tablet 600–1023px: 32px · Mobile <600px: 12px */
@@ -39,7 +39,7 @@ body {
   color: var(--black);
   font-family: var(--font);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -66,52 +66,14 @@ img {
   max-width: 100%;
 }
 
-/* Figma text styles */
-.t-display {
+/* Text styles (.H1–.H4, .b1, .b1-bold, .b2, .b2-bold) come from tokens.css.
+   The design system has no mobile sizes yet, so the two largest scale down here. */
+.H1 {
   font-size: clamp(44px, 6.25vw, 90px);
-  font-weight: 700;
-  line-height: 1;
-}
-.t-headline-1 {
-  font-size: 64px;
-  font-weight: 700;
-  line-height: 1;
-}
-.t-headline-3 {
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1;
-}
-.t-body-1 {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1;
-}
-.t-body-2 {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1;
-}
-.t-body-2-bold {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-@media (max-width: 1023px) {
-  :root {
-    --gutter: 32px;
-  }
 }
 
 @media (max-width: 599px) {
-  :root {
-    --gutter: 12px;
-  }
-}
-
-@media (max-width: 599px) {
-  .t-headline-1 {
+  .H2 {
     font-size: 36px;
   }
 }
