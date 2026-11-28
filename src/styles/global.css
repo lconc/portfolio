@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './components.css';
 
 /* Site names for the design system tokens (values live in tokens.css) */
 :root {
@@ -64,6 +65,19 @@ a {
 img {
   display: block;
   max-width: 100%;
+}
+
+/* Side margins: 120px desktop (set above), 32px tablet, 12px mobile */
+@media (max-width: 1023px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --gutter: 12px;
+  }
 }
 
 /* Text styles (.H1–.H4, .b1, .b1-bold, .b2, .b2-bold) come from tokens.css.

@@ -46,7 +46,7 @@ function gate(payload) {
     <div class="pw-row">
       <label class="pw-label" for="pw-input">Password</label>
       <input id="pw-input" class="b1" type="password" autocomplete="current-password" required />
-      <button class="pw-button b1" type="submit">View case study</button>
+      <button class="pw-button ds-btn ds-btn--big" type="submit">View case study</button>
     </div>
     <p class="pw-error b2" role="alert" hidden></p>
   </form>
@@ -56,10 +56,8 @@ function gate(payload) {
   .pw-form { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 480px; }
   .pw-row { display: flex; gap: 12px; flex-wrap: wrap; }
   .pw-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  #pw-input { flex: 1 1 200px; min-height: 48px; padding: 0 16px; font-family: inherit; font-size: 16px; color: var(--black); border: 1px solid var(--divider); border-radius: 2px; }
+  #pw-input { flex: 1 1 200px; min-height: 58px; padding: 0 16px; font-family: inherit; font-size: 16px; color: var(--black); border: 1px solid var(--divider); border-radius: 2px; }
   #pw-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-  .pw-button { min-height: 48px; padding: 0 20px; font-family: inherit; color: var(--white); background: var(--accent); border: 1px solid var(--accent); border-radius: 2px; cursor: pointer; }
-  .pw-button:hover { color: var(--accent); background: transparent; }
   .pw-button[disabled] { opacity: 0.6; cursor: wait; }
   .pw-error { color: #c4141c; }
 </style>

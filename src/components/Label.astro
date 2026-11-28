@@ -1,33 +1,12 @@
 ---
-// Non-interactive pill.
-// tone="outline" (default): tags such as "B2B"
-// tone="accent": case study section labels such as "Task"
+// Design System: Informative Chip — non-interactive (styles in styles/components.css)
+// variant="secondary" (default): tags such as "B2B"
+// variant="primary": case study section labels such as "Task"
 interface Props {
-  tone?: 'outline' | 'accent';
+  variant?: 'primary' | 'secondary';
 }
 
-const { tone = 'outline' } = Astro.props;
+const { variant = 'secondary' } = Astro.props;
 ---
 
-<span class:list={['label', 'b2', tone]}><slot /></span>
-
-<style>
-  .label {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 16px;
-    border: 1px solid transparent;
-    border-radius: var(--rounded);
-    white-space: nowrap;
-  }
-
-  .outline {
-    color: var(--dark-grey);
-    border-color: var(--divider);
-  }
-
-  .accent {
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-</style>
+<span class:list={['ds-tag', `ds-tag--${variant}`]}><slot /></span>

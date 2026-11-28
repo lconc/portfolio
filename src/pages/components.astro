@@ -1,12 +1,24 @@
 ---
-// Living component overview — mirrors the Figma "Components" page.
-// Hover states are forced with the .force-hover helper for side-by-side review.
+// Living overview of the Design System as used on this site.
+// Hover states are shown with the design system's .is-hover helper class.
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Chip from '../components/Chip.astro';
+import Label from '../components/Label.astro';
 import MenuItem from '../components/MenuItem.astro';
 import ProjectTile from '../components/ProjectTile.astro';
 import { projects } from '../data/projects';
+
+const styles = [
+  ['H1', 'Heading 1'],
+  ['H2', 'Heading 2'],
+  ['H3', 'Heading 3'],
+  ['H4', 'Heading 4'],
+  ['b1', 'Body 1'],
+  ['b1-bold', 'Body 1 bold'],
+  ['b2', 'Body 2'],
+  ['b2-bold', 'Body 2 bold'],
+];
 ---
 
 <Base title="Components — Luca Concetti">
@@ -15,43 +27,57 @@ import { projects } from '../data/projects';
     <section>
       <h2 class="label b2-bold">Typography</h2>
       <div class="stack">
-        <p class="H3">Headline 3</p>
-        <p class="b1">Body 1</p>
-        <p class="b2-bold">Body 2 - Bold</p>
-        <p class="b2">Body 2</p>
+        {styles.map(([cls, name]) => <p class={cls}>{name}</p>)}
       </div>
     </section>
 
     <section>
-      <h2 class="label b2-bold">Button — default · hover, small · big</h2>
+      <h2 class="label b2-bold">Standard Button — default · hover, small · big</h2>
       <div class="row">
-        <Button>All</Button>
-        <span class="force-hover"><Button>All</Button></span>
-        <Button size="big">All</Button>
-        <span class="force-hover"><Button size="big">All</Button></span>
+        <Button>Button</Button>
+        <Button class="is-hover">Button</Button>
+        <Button size="big">Button</Button>
+        <Button size="big" class="is-hover">Button</Button>
       </div>
     </section>
 
     <section>
-      <h2 class="label b2-bold">Chip — default · hover · selected</h2>
+      <h2 class="label b2-bold">Interactive Chip — default · hover · selected</h2>
       <div class="row">
         <Chip>All</Chip>
-        <span class="force-hover"><Chip>All</Chip></span>
+        <Chip class="is-hover">All</Chip>
         <Chip selected>All</Chip>
       </div>
     </section>
 
     <section>
-      <h2 class="label b2-bold">Menu item — selected · hover · default</h2>
-      <div class="stack">
-        <MenuItem href="#" selected>Selected Projects</MenuItem>
-        <span class="force-hover"><MenuItem href="#">Selected Projects</MenuItem></span>
-        <MenuItem href="#">Selected Projects</MenuItem>
+      <h2 class="label b2-bold">Informative Chip — primary · secondary</h2>
+      <div class="row">
+        <Label variant="primary">Task</Label>
+        <Label>B2B</Label>
       </div>
     </section>
 
     <section>
-      <h2 class="label b2-bold">Project tile</h2>
+      <h2 class="label b2-bold">Menu Item — default · hover · selected</h2>
+      <div class="row">
+        <MenuItem href="#">Selected Projects</MenuItem>
+        <MenuItem href="#" class="is-hover">Selected Projects</MenuItem>
+        <MenuItem href="#" selected>Selected Projects</MenuItem>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="label b2-bold">Side Navigation Button — default · hover · selected</h2>
+      <div class="sidenav">
+        <a class="ds-sidenav-btn" href="#">Description</a>
+        <a class="ds-sidenav-btn is-hover" href="#">User Needs</a>
+        <a class="ds-sidenav-btn" href="#" aria-current="location">Why a sidebar won</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="label b2-bold">Project tile (site component)</h2>
       <div class="tile-demo">
         <ProjectTile project={projects[0]} />
       </div>
@@ -80,23 +106,15 @@ import { projects } from '../data/projects';
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
+    gap: 12px;
+  }
+  .sidenav {
+    display: flex;
+    flex-direction: column;
+    width: 261px;
   }
   .tile-demo {
     width: 360px;
     max-width: 100%;
-  }
-</style>
-
-<style is:global>
-  /* Preview-only: show hover styling without hovering */
-  .force-hover .button {
-    color: var(--accent) !important;
-    background: transparent !important;
-  }
-  .force-hover .chip {
-    color: var(--accent) !important;
-    background: var(--divider) !important;
-    border-color: var(--accent) !important;
   }
 </style>

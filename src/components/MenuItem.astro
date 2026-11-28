@@ -1,38 +1,14 @@
 ---
-// Figma: "menu item" — state = default | hover | selected
+// Design System: Menu Item — default | hover | selected (styles in styles/components.css)
 interface Props {
   href: string;
   selected?: boolean;
+  class?: string;
 }
 
-const { href, selected = false } = Astro.props;
+const { href, selected = false, class: extra } = Astro.props;
 ---
 
-<a
-  href={href}
-  class:list={['menu-item', 'b1', { selected }]}
-  aria-current={selected ? 'page' : undefined}
->
+<a href={href} class:list={['ds-menu-item', extra]} aria-current={selected ? 'page' : undefined}>
   <slot />
 </a>
-
-<style>
-  .menu-item {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    color: var(--black);
-  }
-
-  .menu-item:hover,
-  .menu-item.selected {
-    text-decoration: underline;
-    text-decoration-thickness: from-font;
-    text-underline-position: from-font;
-  }
-
-  .menu-item.selected {
-    color: var(--accent);
-  }
-</style>

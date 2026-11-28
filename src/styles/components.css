@@ -1,0 +1,148 @@
+/* Components — copied from the "Design System" artifact (project/components/bundle.css).
+   Update this file when the design system changes; do not edit by hand. */
+/* Button — sizes: big (.ds-btn--big), small (.ds-btn--small) */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--light-primary);
+  border-radius: var(--standard);
+  background: var(--light-primary);
+  color: var(--light-white);
+  font-family: var(--font-arial);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.ds-btn--big { padding: 16px 20px; font: var(--text-b1); }
+.ds-btn--small { padding: 12px 16px; font: var(--text-b2); }
+.ds-btn:hover,
+.ds-btn.is-hover {
+  background: transparent;
+  color: var(--light-primary);
+}
+.ds-btn:focus-visible {
+  outline: 2px solid var(--light-primary);
+  outline-offset: 2px;
+}
+
+/* Interactive Chip — states: default, hover, selected (.is-selected / aria-pressed="true") */
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--light-lgrey);
+  border-radius: var(--rounded);
+  background: transparent;
+  color: var(--light-dgrey);
+  font: var(--text-b2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+.ds-chip:hover,
+.ds-chip.is-hover {
+  border-color: var(--light-primary);
+  color: var(--light-primary);
+}
+.ds-chip.is-selected,
+.ds-chip[aria-pressed="true"] {
+  border-color: var(--light-primary);
+  background: var(--light-primary);
+  color: var(--light-white);
+}
+.ds-chip:focus-visible {
+  outline: 2px solid var(--light-primary);
+  outline-offset: 2px;
+}
+
+/* Informative Chip — non-interactive label; variants: primary (.ds-tag--primary), secondary (.ds-tag--secondary) */
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 4px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--rounded);
+  font: var(--text-b2);
+  white-space: nowrap;
+}
+.ds-tag--primary {
+  border-color: transparent;
+  background: var(--light-primarylight);
+  color: var(--light-primary);
+}
+.ds-tag--secondary {
+  border-color: var(--light-lgrey);
+  background: transparent;
+  color: var(--light-dgrey);
+}
+
+/* Menu Item — states: default, hover, selected (.is-selected / aria-current) */
+.ds-menu-item {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--light-black);
+  font: var(--text-b1);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+.ds-menu-item:hover,
+.ds-menu-item.is-hover {
+  color: var(--light-primary);
+}
+.ds-menu-item.is-selected,
+.ds-menu-item[aria-current]:not([aria-current="false"]) {
+  color: var(--light-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ds-menu-item:focus-visible {
+  outline: 2px solid var(--light-primary);
+  outline-offset: 2px;
+}
+
+/* Side Navigation Button — states: default, hover, selected (.is-selected / aria-current) */
+.ds-sidenav-btn {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 0 8px 12px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--light-black);
+  font: var(--text-b1);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+.ds-sidenav-btn:hover,
+.ds-sidenav-btn.is-hover {
+  color: var(--light-primary);
+}
+.ds-sidenav-btn.is-selected,
+.ds-sidenav-btn[aria-current]:not([aria-current="false"]) {
+  border-left-color: var(--light-primary);
+  background: var(--light-primarylight);
+  color: var(--light-primary);
+}
+.ds-sidenav-btn:focus-visible {
+  outline: 2px solid var(--light-primary);
+  outline-offset: -2px;
+}

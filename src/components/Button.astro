@@ -1,53 +1,23 @@
 ---
-// Figma: "button" — state = default | hover, size = small | big
+// Design System: Standard Button — sizes big | small (styles in styles/components.css)
 // Renders a link when `href` is set, otherwise a <button>.
 interface Props {
   size?: 'small' | 'big';
   href?: string;
   type?: 'button' | 'submit';
+  class?: string;
   [key: string]: unknown;
 }
 
-const { size = 'small', href, type = 'button', ...attrs } = Astro.props;
+const { size = 'small', href, type = 'button', class: extra, ...attrs } = Astro.props;
 const Tag = href ? 'a' : 'button';
 ---
 
 <Tag
-  class:list={['button', size, size === 'big' ? 'b1' : 'b2']}
+  class:list={['ds-btn', `ds-btn--${size}`, extra]}
   href={href}
   type={href ? undefined : type}
   {...attrs}
 >
   <slot />
 </Tag>
-
-<style>
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: inherit;
-    white-space: nowrap;
-    color: var(--white);
-    background: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: var(--standard);
-    cursor: pointer;
-    transition:
-      color 0.15s,
-      background-color 0.15s;
-  }
-
-  .small {
-    padding: 9px 16px;
-  }
-
-  .big {
-    padding: 11px 20px;
-  }
-
-  .button:hover {
-    color: var(--accent);
-    background: transparent;
-  }
-</style>
