@@ -20,7 +20,7 @@ import { filters, projects } from '../data/projects';
     </div>
 
     <div class="grid">
-      {projects.map((project) => <ProjectTile project={project} />)}
+      {projects.map((project, i) => <ProjectTile project={project} index={i} />)}
     </div>
     <p class="empty b2" hidden>No projects in this category yet.</p>
   </section>
