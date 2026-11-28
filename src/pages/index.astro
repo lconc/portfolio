@@ -30,9 +30,7 @@ const stats = [
       <h1 class="intro H1">
         Hello! I’m Luca, Berlin based Product Designer.<br />
         I design <span class="reveal">
-          <button class="reveal-trigger" type="button" aria-expanded="false" aria-controls="reveal-cards">
-            digital products
-          </button>
+          <a class="reveal-trigger" href={`${base}/projects`}>digital products</a>
           <span class="reveal-cards" id="reveal-cards" aria-label="Some digital products I designed">
             {
               revealed.map((p, i) => (
@@ -72,7 +70,7 @@ const stats = [
 <script>
   // ── "digital products" pop-up ─────────────────────────────────────────
   const reveal = document.querySelector<HTMLElement>('.reveal');
-  const trigger = reveal?.querySelector<HTMLButtonElement>('.reveal-trigger');
+  const trigger = reveal?.querySelector<HTMLAnchorElement>('.reveal-trigger');
   const cards = [...(reveal?.querySelectorAll<HTMLAnchorElement>('.reveal-card') ?? [])];
   const canHover = matchMedia('(hover: hover)');
   // The pop-up is a desktop-only effect
@@ -100,7 +98,6 @@ const stats = [
     if (open && !desktop.matches) return;
     if (open) fit();
     reveal.classList.toggle('open', open);
-    trigger.setAttribute('aria-expanded', String(open));
     cards.forEach((c) => (c.tabIndex = open ? 0 : -1));
   };
 
@@ -108,15 +105,8 @@ const stats = [
     // Mouse: open while hovering the phrase or the cards
     reveal.addEventListener('mouseenter', () => canHover.matches && setOpen(true));
     reveal.addEventListener('mouseleave', () => canHover.matches && setOpen(false));
-    // Touch and keyboard: the phrase is a toggle button
-    trigger.addEventListener('click', (e) => {
-      // A mouse click on a hover device keeps it open; taps and the keyboard toggle it
-      if (canHover.matches && e.detail > 0) return setOpen(true);
-      setOpen(!reveal.classList.contains('open'));
-    });
-    document.addEventListener('click', (e) => {
-      if (!reveal.contains(e.target as Node)) setOpen(false);
-    });
+    // Keyboard: focusing the link shows the cards; clicking it opens Selected Projects
+    trigger.addEventListener('focus', () => setOpen(true));
     reveal.addEventListener('focusout', (e) => {
       if (!reveal.contains(e.relatedTarget as Node)) setOpen(false);
     });
@@ -207,14 +197,7 @@ const stats = [
   }
 
   .reveal-trigger {
-    margin: 0;
-    padding: 0;
-    font: inherit;
-    letter-spacing: inherit;
     color: inherit;
-    background: none;
-    border: 0;
-    cursor: pointer;
     text-decoration-line: underline;
     text-decoration-style: solid;
     text-decoration-color: var(--accent);
@@ -343,10 +326,6 @@ const stats = [
   @media (max-width: 1023px) {
     .reveal-cards {
       display: none;
-    }
-    .reveal-trigger {
-      pointer-events: none;
-      cursor: auto;
     }
   }
 
