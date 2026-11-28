@@ -236,8 +236,11 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     scroll-margin-top: calc(var(--header-h, 80px) + var(--toc-h, 0px) + 24px);
   }
 
+  /* 1px light grey divider between sections, centred in the old 80px gap */
   .article :global(section + section) {
-    margin-top: 80px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--divider);
   }
 
   .article :global(h2) {
@@ -357,7 +360,8 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     }
 
     .article :global(section + section) {
-      margin-top: 56px;
+      margin-top: 28px;
+      padding-top: 28px;
     }
   }
 
