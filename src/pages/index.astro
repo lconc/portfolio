@@ -1,29 +1,183 @@
 ---
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
+import { projects } from '../data/projects';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Projects that pop out of "digital products", left to right
+const revealSlugs = ['mckp', 'daily-pages', 'packsense'];
+const revealed = revealSlugs
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p): p is (typeof projects)[number] => !!p);
+const fan = [
+  { dx: -1, dy: 0, rot: -10 },
+  { dx: 0, dy: -40, rot: 3 },
+  { dx: 1, dy: 0, rot: 11 },
+];
+
+// Results that count up on load: the final text is in the HTML, the script animates the number
+const stats = [
+  { value: 7, suffix: '+', label: 'years designing web, mobile and SaaS products' },
+  { value: 25, suffix: 'M+', label: 'monthly active users at upday' },
+  { value: 800, suffix: 'K+', label: 'users in 6 months for Jaxon' },
+];
 ---
 
 <Base title="Luca Concetti — Product Designer" glow>
   <section class="hero">
-    <h1 class="intro H1">
-      Hello! I’m Luca, Berlin based <span class="u-wavy">Product Designer</span>.<br />
-      I design <span class="u-solid">digital products</span> by challenging what's obvious
-      and rebuilding it <span class="u-dotted">with intent</span>.
-    </h1>
-    <Button size="big" href={`${base}/projects`}>Selected projects</Button>
+    <div class="intro-block">
+      <h1 class="intro H1">
+        Hello! I’m Luca, Berlin based Product Designer.<br />
+        I design <span class="reveal">
+          <button class="reveal-trigger" type="button" aria-expanded="false" aria-controls="reveal-cards">
+            digital products
+          </button>
+          <span class="reveal-cards" id="reveal-cards" aria-label="Some digital products I designed">
+            {
+              revealed.map((p, i) => (
+                <a
+                  class="reveal-card"
+                  href={`${base}/projects/${p.slug}`}
+                  tabindex="-1"
+                  style={`--dx: ${fan[i].dx}; --dy: ${fan[i].dy}px; --rot: ${fan[i].rot}deg; --delay: ${i * 50}ms`}
+                >
+                  <img src={`${base}${p.image}`} alt="" loading="lazy" />
+                  <span class="b2-bold">{p.title}</span>
+                </a>
+              ))
+            }
+          </span>
+        </span> by challenging what's obvious and rebuilding it with intent.
+      </h1>
+
+      <div class="actions">
+        <Button size="big" href={`${base}/projects`}>Selected projects</Button>
+        <p class="hint b2">Hover or tap “digital products” to peek at some work</p>
+      </div>
+    </div>
+
+    <ul class="stats">
+      {
+        stats.map((s) => (
+          <li class="stat">
+            <p class="stat-value H2" data-count={s.value} data-suffix={s.suffix}>{`${s.value}${s.suffix}`}</p>
+            <p class="b1">{s.label}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </Base>
+
+<script>
+  // ── "digital products" pop-up ─────────────────────────────────────────
+  const reveal = document.querySelector<HTMLElement>('.reveal');
+  const trigger = reveal?.querySelector<HTMLButtonElement>('.reveal-trigger');
+  const cards = [...(reveal?.querySelectorAll<HTMLAnchorElement>('.reveal-card') ?? [])];
+  const canHover = matchMedia('(hover: hover)');
+
+  // Keep the fan inside the page margins: shift it sideways if the phrase is near an edge
+  const fit = () => {
+    if (!reveal) return;
+    const gutter = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 12;
+    const card = cards[0]?.offsetWidth ?? 190;
+    const spread = parseFloat(getComputedStyle(reveal).getPropertyValue('--spread')) || 170;
+    // Half the fan's width, plus room for the tilted corners
+    const half = spread + card / 2 + card * 0.12;
+    const r = reveal.getBoundingClientRect();
+    const centre = r.left + r.width / 2;
+    const vw = document.documentElement.clientWidth;
+    let shift = 0;
+    if (centre - half < gutter) shift = gutter - (centre - half);
+    else if (centre + half > vw - gutter) shift = vw - gutter - (centre + half);
+    reveal.style.setProperty('--shift', `${shift}px`);
+  };
+
+  const setOpen = (open: boolean) => {
+    if (!reveal || !trigger) return;
+    if (open) fit();
+    reveal.classList.toggle('open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+    cards.forEach((c) => (c.tabIndex = open ? 0 : -1));
+  };
+
+  if (reveal && trigger) {
+    // Mouse: open while hovering the phrase or the cards
+    reveal.addEventListener('mouseenter', () => canHover.matches && setOpen(true));
+    reveal.addEventListener('mouseleave', () => canHover.matches && setOpen(false));
+    // Touch and keyboard: the phrase is a toggle button
+    trigger.addEventListener('click', (e) => {
+      // A mouse click on a hover device keeps it open; taps and the keyboard toggle it
+      if (canHover.matches && e.detail > 0) return setOpen(true);
+      setOpen(!reveal.classList.contains('open'));
+    });
+    document.addEventListener('click', (e) => {
+      if (!reveal.contains(e.target as Node)) setOpen(false);
+    });
+    reveal.addEventListener('focusout', (e) => {
+      if (!reveal.contains(e.relatedTarget as Node)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && reveal.classList.contains('open')) {
+        setOpen(false);
+        trigger.focus();
+      }
+    });
+    window.addEventListener('resize', () => reveal.classList.contains('open') && fit());
+  }
+
+  // ── Numbers count up once ─────────────────────────────────────────────
+  const counters = document.querySelectorAll<HTMLElement>('.stat-value[data-count]');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const countUp = (el: HTMLElement) => {
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix ?? '';
+    const duration = 1400;
+    let start = 0;
+    const tick = (now: number) => {
+      if (!start) start = now;
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - (1 - p) ** 3; // ease-out
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          countUp(entry.target as HTMLElement);
+          io.unobserve(entry.target);
+        }),
+      { threshold: 0.6 },
+    );
+    counters.forEach((el) => {
+      el.textContent = `0${el.dataset.suffix ?? ''}`;
+      io.observe(el);
+    });
+  }
+</script>
 
 <style>
   .hero {
     flex: 1 0 auto;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
+    gap: 64px;
+    padding: clamp(72px, 8vw, 120px) var(--page-x) clamp(56px, 6.5vw, 96px);
+  }
+
+  .intro-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 32px;
-    padding: clamp(48px, 8vw, 120px) var(--page-x);
   }
 
   .intro {
@@ -31,27 +185,175 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     max-width: var(--content-max);
   }
 
-  .u-wavy,
-  .u-solid,
-  .u-dotted {
+  /* ── "digital products" and its pop-up ── */
+  .reveal {
+    --spread: 170px;
+    --card: 190px;
+    position: relative;
+    display: inline-block;
+  }
+
+  /* Invisible bridge, so moving from the phrase up to the cards keeps them open */
+  .reveal.open::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    right: -24px;
+    bottom: 100%;
+    height: 48px;
+  }
+
+  .reveal-trigger {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
     text-decoration-line: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-skip-ink: none;
-    text-underline-offset: 0.1em;
-  }
-
-  .u-wavy {
-    text-decoration-style: wavy;
-    text-decoration-thickness: 0.045em;
-  }
-
-  .u-solid {
     text-decoration-style: solid;
+    text-decoration-color: var(--accent);
     text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.1em;
+    text-decoration-skip-ink: none;
+    transition: color 200ms ease;
   }
 
-  .u-dotted {
-    text-decoration-style: dotted;
-    text-decoration-thickness: 0.1em;
+  .reveal.open .reveal-trigger,
+  .reveal-trigger:hover {
+    color: var(--accent);
+  }
+
+  .reveal-trigger:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: var(--standard);
+  }
+
+  .reveal-cards {
+    position: absolute;
+    left: calc(50% + var(--shift, 0px));
+    bottom: calc(100% + 16px);
+    z-index: 20;
+    width: 0;
+    height: 0;
+    font: var(--text-b2);
+  }
+
+  .reveal-card {
+    position: absolute;
+    left: calc(var(--card) / -2);
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: var(--card);
+    padding: 8px 8px 12px;
+    color: var(--black);
+    background: var(--white);
+    border-radius: var(--medium);
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--light-black) 20%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(30px) rotate(0deg) scale(0.4);
+    transition:
+      opacity 160ms ease,
+      transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: 0ms;
+  }
+
+  .reveal-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--divider);
+  }
+
+  .reveal.open .reveal-card {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(calc(var(--dx) * var(--spread)), var(--dy)) rotate(var(--rot)) scale(1);
+    transition-delay: var(--delay);
+  }
+
+  .reveal-card:hover,
+  .reveal-card:focus-visible {
+    z-index: 1;
+  }
+
+  .reveal.open .reveal-card:hover,
+  .reveal.open .reveal-card:focus-visible {
+    transform: translate(calc(var(--dx) * var(--spread)), calc(var(--dy) - 8px)) rotate(0deg) scale(1.05);
+  }
+
+  .reveal-card:hover span,
+  .reveal-card:focus-visible span {
+    color: var(--accent);
+  }
+
+  .reveal-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+
+  .hint {
+    color: var(--dark-grey);
+  }
+
+  /* ── Numbers ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 16px;
+    border-top: 1px solid var(--black);
+  }
+
+  .stat-value {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 1023px) {
+    .stat-value {
+      font: var(--text-H3);
+    }
+  }
+
+  @media (max-width: 599px) {
+    .reveal {
+      --spread: 105px;
+      --card: 120px;
+    }
+    .stats {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-card {
+      transition: opacity 160ms ease;
+    }
   }
 </style>
