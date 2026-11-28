@@ -15,7 +15,7 @@ export interface Project {
   slug: string;
   content: string;
   image?: string;
-  /** Text on the hover sticker of the project tile (an arrow is added) */
+  /** Text on the hover sticker of the project tile */
   sticker?: string;
   /** Show the case study behind a password (see scripts/protect.mjs) */
   protected?: boolean;
