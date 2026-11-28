@@ -1,0 +1,37 @@
+/* Dark theme.
+   The Design System defines light colours only, so these are proposed dark
+   values for the same tokens. Components keep using the same token names,
+   so everything switches at once. Move these into the Design System as a
+   "dark" theme when you're happy with them. */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --light-white: #121212; /* page background (and text on the primary colour) */
+  --light-black: #f2f2f2; /* text */
+  --light-dgrey: #a3a3a3; /* secondary text */
+  --light-lgrey: #3a3a3a; /* dividers, outlines */
+  --light-primary: #7b89ff; /* lighter blue so it stays readable on dark */
+  --light-primarylight: #7b89ff26;
+  --figure-bg: #1e1e1e;
+}
+
+/* Smooth fade between themes when switching (added briefly by ThemeSwitch) */
+.theme-changing,
+.theme-changing *,
+.theme-changing *::before,
+.theme-changing *::after {
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-changing,
+  .theme-changing * {
+    transition: none !important;
+  }
+}

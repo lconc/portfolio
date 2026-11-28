@@ -1,6 +1,7 @@
 ---
 // Figma: "header" — full menu on desktop, hamburger menu below 1024px
 import MenuItem from './MenuItem.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
 
 interface Props {
   active?: string;
@@ -21,6 +22,21 @@ const items = [
 
 <header class="header">
   <a class="logo H3" href={`${base}/`}>Hello!</a>
+  <div class="actions">
+  <nav id="main-menu" class="nav" aria-label="Main">
+    <ul class="menu">
+      {
+        items.map((item) => (
+          <li>
+            <MenuItem href={item.href} selected={item.id === active}>
+              {item.label}
+            </MenuItem>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <ThemeSwitch />
   <button
     class="menu-toggle"
     type="button"
@@ -35,19 +51,7 @@ const items = [
       <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
     </svg>
   </button>
-  <nav id="main-menu" class="nav" aria-label="Main">
-    <ul class="menu">
-      {
-        items.map((item) => (
-          <li>
-            <MenuItem href={item.href} selected={item.id === active}>
-              {item.label}
-            </MenuItem>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+  </div>
 </header>
 
 <script>
@@ -101,6 +105,12 @@ const items = [
     white-space: nowrap;
   }
 
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
   .menu {
     display: flex;
     align-items: center;
@@ -131,6 +141,10 @@ const items = [
 
   /* Tablet and mobile: hamburger with a dropdown panel */
   @media (max-width: 1023px) {
+    .actions {
+      gap: 4px;
+    }
+
     .menu-toggle {
       display: inline-flex;
     }

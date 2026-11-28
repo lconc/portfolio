@@ -1,0 +1,136 @@
+---
+// Light / dark switch. The theme is applied before paint by Base.astro;
+// this toggles it and remembers the choice.
+---
+
+<button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark theme">
+  <span class="track" aria-hidden="true">
+    <svg class="icon sun" width="12" height="12" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+      <path
+        d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      />
+    </svg>
+    <svg class="icon moon" width="12" height="12" viewBox="0 0 24 24">
+      <path d="M20.5 14.6A8.5 8.5 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1z" fill="currentColor" />
+    </svg>
+    <span class="knob"></span>
+  </span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const switches = document.querySelectorAll<HTMLButtonElement>('.theme-switch');
+
+  const sync = () =>
+    switches.forEach((s) => s.setAttribute('aria-checked', String(root.dataset.theme === 'dark')));
+
+  switches.forEach((s) =>
+    s.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.classList.add('theme-changing');
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+      sync();
+      setTimeout(() => root.classList.remove('theme-changing'), 400);
+    }),
+  );
+
+  // Follow the system setting until the visitor picks a theme themselves
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch {}
+    if (saved) return;
+    root.dataset.theme = e.matches ? 'dark' : 'light';
+    sync();
+  });
+
+  sync();
+</script>
+
+<style>
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    color: var(--black);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .theme-switch:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--rounded);
+  }
+
+  .track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 44px;
+    height: 24px;
+    padding: 0 6px;
+    border: 1px solid var(--divider);
+    border-radius: var(--rounded);
+    transition: border-color 200ms ease;
+  }
+
+  .theme-switch:hover .track {
+    border-color: var(--accent);
+  }
+
+  .icon {
+    position: relative;
+    z-index: 1;
+    color: var(--dark-grey);
+    transition: color 200ms ease;
+  }
+
+  /* The knob sits behind the active icon */
+  .knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 50%;
+    transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .sun {
+    color: var(--white);
+  }
+
+  .theme-switch[aria-checked='true'] .knob {
+    transform: translateX(20px);
+  }
+
+  .theme-switch[aria-checked='true'] .sun {
+    color: var(--dark-grey);
+  }
+
+  .theme-switch[aria-checked='true'] .moon {
+    color: var(--white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .knob {
+      transition: none;
+    }
+  }
+</style>

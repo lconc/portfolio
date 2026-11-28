@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './components.css';
+@import './themes.css';
 
 /* Site names for the design system tokens (values live in tokens.css) */
 :root {
@@ -36,6 +37,7 @@ body {
    shift sideways between short pages (no scrollbar) and long ones */
 html {
   overflow-y: scroll;
+  background: var(--white);
 }
 @supports (scrollbar-gutter: stable) {
   html {
