@@ -53,7 +53,6 @@ const stats = [
 
       <div class="actions">
         <Button size="big" href={`${base}/projects`}>Selected projects</Button>
-        <p class="hint b2">Hover or tap “digital products” to peek at some work</p>
       </div>
     </div>
 
@@ -76,6 +75,8 @@ const stats = [
   const trigger = reveal?.querySelector<HTMLButtonElement>('.reveal-trigger');
   const cards = [...(reveal?.querySelectorAll<HTMLAnchorElement>('.reveal-card') ?? [])];
   const canHover = matchMedia('(hover: hover)');
+  // The pop-up is a desktop-only effect
+  const desktop = matchMedia('(min-width: 1024px)');
 
   // Keep the fan inside the page margins: shift it sideways if the phrase is near an edge
   const fit = () => {
@@ -96,6 +97,7 @@ const stats = [
 
   const setOpen = (open: boolean) => {
     if (!reveal || !trigger) return;
+    if (open && !desktop.matches) return;
     if (open) fit();
     reveal.classList.toggle('open', open);
     trigger.setAttribute('aria-expanded', String(open));
@@ -125,6 +127,7 @@ const stats = [
       }
     });
     window.addEventListener('resize', () => reveal.classList.contains('open') && fit());
+    desktop.addEventListener('change', () => setOpen(false));
   }
 
   // ── Numbers count up once ─────────────────────────────────────────────
@@ -307,10 +310,6 @@ const stats = [
     gap: 16px 24px;
   }
 
-  .hint {
-    color: var(--dark-grey);
-  }
-
   /* ── Numbers ── */
   .stats {
     display: grid;
@@ -340,11 +339,18 @@ const stats = [
     }
   }
 
-  @media (max-width: 599px) {
-    .reveal {
-      --spread: 105px;
-      --card: 120px;
+  /* Tablet and mobile: no pop-up, the phrase is just underlined text */
+  @media (max-width: 1023px) {
+    .reveal-cards {
+      display: none;
     }
+    .reveal-trigger {
+      pointer-events: none;
+      cursor: auto;
+    }
+  }
+
+  @media (max-width: 599px) {
     .stats {
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
