@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Label from '../components/Label.astro';
+import { intro, resumeFile, experience, education, type Entry } from '../data/resume';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Escape text, then turn [label](https://…) into links
+const escape = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const rich = (s: string) =>
+  escape(s).replace(
+    /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener">$1</a>',
+  );
+
+const sections: { id: string; title: string; entries: Entry[] }[] = [
+  { id: 'experience', title: 'Work Experience', entries: experience },
+  { id: 'education', title: 'Education', entries: education },
+];
+---
+
+<Base title="Resume — Luca Concetti" description={intro.slice(0, 155)} active="resume">
+  <!-- Only shown when printing / in the PDF, where the site header and footer are hidden -->
+  <header class="print-head">
+    <p class="H3">Luca Concetti</p>
+    <p class="b1">Product Designer · Berlin · lucaconcetti@gmail.com · +49 1789506884</p>
+  </header>
+
+  <section class="band intro">
+    <p class="intro-text b1">{intro}</p>
+    <Button size="big" href={`${base}${resumeFile}`} download class="download">Download resume</Button>
+  </section>
+
+  {
+    sections.map((section) => (
+      <section class="band" aria-labelledby={section.id}>
+        <h2 id={section.id} class="heading H2">
+          {section.title}
+        </h2>
+        <ol class="entries">
+          {section.entries.map((entry) => (
+            <li class="entry">
+              <div class="labels">
+                <Label variant="primary">{entry.title}</Label>
+                <Label>{entry.when}</Label>
+              </div>
+              {entry.summary && <p class="b1">{entry.summary}</p>}
+              {entry.points && (
+                <ul class="points b1">
+                  {entry.points.map((point) => (
+                    <li set:html={rich(point)} />
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  /* Desktop: two equal columns inside the 1200px content area */
+  .band {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    align-items: start;
+    padding: 24px var(--page-x) 32px;
+  }
+
+  .band + .band {
+    border-top: 1px solid var(--black);
+  }
+
+  .intro {
+    align-items: start;
+  }
+
+  .intro :global(.download) {
+    justify-self: end;
+  }
+
+  .entries {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .entry {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .labels {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  /* Long titles may wrap inside their pill on small screens */
+  .labels :global(.ds-tag) {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .points {
+    margin: 0;
+    padding-left: 24px;
+    list-style: disc;
+  }
+
+  .points :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .points :global(a:hover) {
+    color: var(--accent);
+  }
+
+  .print-head {
+    display: none;
+  }
+
+  /* Printing / saving as PDF: just the resume, no site navigation */
+  @media print {
+    .print-head {
+      display: block;
+      padding-bottom: 8px;
+    }
+    .heading {
+      break-after: avoid;
+    }
+    :global(.header),
+    :global(.footer),
+    .intro :global(.download) {
+      display: none !important;
+    }
+    .band {
+      grid-template-columns: 1fr 2fr;
+      padding: 16px 0;
+      break-inside: auto;
+    }
+    .intro {
+      grid-template-columns: 1fr;
+    }
+    .heading {
+      font: var(--text-H3);
+    }
+    .entry {
+      break-inside: avoid;
+    }
+    .entries {
+      gap: 20px;
+    }
+  }
+
+  /* Tablet and mobile: one column, smaller headings, button centred under the intro */
+  @media (max-width: 1023px) {
+    .band {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 16px;
+      padding-top: 32px;
+    }
+
+    .heading {
+      font: var(--text-H3);
+    }
+
+    .intro {
+      row-gap: 16px;
+    }
+
+    .intro :global(.download) {
+      justify-self: center;
+    }
+  }
+</style>
