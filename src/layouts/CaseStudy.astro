@@ -21,7 +21,7 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
   {isProtected && <Fragment set:html="<!--protected:start-->" />}
   <div class="case">
     <nav class="toc" aria-label="On this page">
-      <ul>
+      <ul class="toc-list">
         {
           toc.map((item, i) => (
             <li>
@@ -57,12 +57,37 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
       .filter((s): s is HTMLElement => !!s);
     if (!sections.length) return;
 
-    const setCurrent = (id: string) =>
-      links.forEach((a) => a.classList.toggle('current', a.hash === `#${id}`));
+    const list = document.querySelector<HTMLElement>('.toc-list');
+    // Height of the horizontal tab bar, so jumping to a section lands below it
+    const toc = document.querySelector<HTMLElement>('.toc');
+    if (toc) {
+      const setTocH = () =>
+        document.documentElement.style.setProperty(
+          '--toc-h',
+          matchMedia('(max-width: 1199px)').matches ? `${toc.offsetHeight}px` : '0px',
+        );
+      new ResizeObserver(setTocH).observe(toc);
+      setTocH();
+    }
+    let currentId = '';
+    const setCurrent = (id: string) => {
+      if (id === currentId) return;
+      currentId = id;
+      links.forEach((a) => {
+        const on = a.hash === `#${id}`;
+        a.classList.toggle('current', on);
+        // In the horizontal tab bar, scroll the active tab into view
+        if (on && list && list.scrollWidth > list.clientWidth) {
+          const pad = parseInt(getComputedStyle(list).paddingLeft) || 0;
+          list.scrollTo({ left: a.offsetLeft - list.offsetLeft - pad, behavior: 'smooth' });
+        }
+      });
+    };
 
     const update = () => {
       const offset =
-        (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 80) + 120;
+        (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 80) +
+        (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--toc-h')) || 0) + 80;
       let current = sections[0];
       for (const s of sections) if (s.getBoundingClientRect().top <= offset) current = s;
       // At the very bottom, mark the last section
@@ -91,12 +116,12 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     position: sticky;
     top: calc(var(--header-h, 80px) + 56px);
     align-self: start;
+    padding-right: 20px;
   }
 
-  .toc ul {
+  .toc-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -104,16 +129,19 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
 
   .toc a {
     display: block;
-    text-underline-position: from-font;
+    padding: 8px 12px;
+    border-left: 2px solid transparent;
   }
 
-  .toc a:hover {
-    text-decoration: underline;
+  @media (hover: hover) {
+    .toc a:hover {
+      color: var(--accent);
+    }
   }
 
   .toc a.current {
-    color: var(--accent);
-    text-decoration: underline;
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
   }
 
   .article {
@@ -128,8 +156,9 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     margin-bottom: 32px;
   }
 
+  /* Keeps the title breaking after the dash: "Link Key People -" / "AI Summary" */
   .intro-head h1 {
-    max-width: 560px;
+    max-width: 9em;
   }
 
   .tags {
@@ -144,7 +173,7 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
 
   /* Article content styles (sections come from the page) */
   .article :global(section) {
-    scroll-margin-top: calc(var(--header-h, 80px) + 24px);
+    scroll-margin-top: calc(var(--header-h, 80px) + var(--toc-h, 0px) + 24px);
   }
 
   .article :global(section + section) {
@@ -189,34 +218,60 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     gap: 12px;
   }
 
-  /* Below 1200px the article would get too narrow next to the contents list */
+  /* Below 1200px the contents list becomes a scrollable tab bar under the header */
   @media (max-width: 1199px) {
     .case {
       grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-top: 0;
     }
+
     .toc {
+      top: var(--header-h, 80px);
+      z-index: 5;
+      margin-inline: calc(-1 * var(--gutter));
+      padding: 16px 0;
+      padding-right: 0;
+      background: var(--white);
+    }
+
+    .toc-list {
+      flex-direction: row;
+      overflow-x: auto;
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+
+    .toc-list::-webkit-scrollbar {
       display: none;
     }
-  }
 
-  @media (max-width: 1023px) {
-    .case {
-      padding-top: 32px;
+    .toc a {
+      white-space: nowrap;
     }
+
     .intro-head {
       flex-direction: column-reverse;
+      gap: 16px;
+      margin-bottom: 40px;
     }
+
     .tags {
       justify-content: flex-start;
     }
+
     .article :global(section + section) {
       margin-top: 56px;
     }
   }
 
   @media (max-width: 599px) {
-    .article :global(.figures-2) {
-      grid-template-columns: minmax(0, 1fr);
+    .case {
+      gap: 8px;
+    }
+    .intro-head {
+      gap: 12px;
     }
   }
 </style>

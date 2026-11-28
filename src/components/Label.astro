@@ -1,17 +1,33 @@
 ---
-// Outlined, non-interactive pill — case study labels ("Task") and tags ("B2B")
+// Non-interactive pill.
+// tone="outline" (default): tags such as "B2B"
+// tone="accent": case study section labels such as "Task"
+interface Props {
+  tone?: 'outline' | 'accent';
+}
+
+const { tone = 'outline' } = Astro.props;
 ---
 
-<span class="label t-body-2"><slot /></span>
+<span class:list={['label', 't-body-2', tone]}><slot /></span>
 
 <style>
   .label {
     display: inline-flex;
     align-items: center;
     padding: 5px 16px;
-    color: var(--dark-grey);
-    border: 1px solid var(--divider);
+    border: 1px solid transparent;
     border-radius: 120px;
     white-space: nowrap;
+  }
+
+  .outline {
+    color: var(--dark-grey);
+    border-color: var(--divider);
+  }
+
+  .accent {
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 </style>

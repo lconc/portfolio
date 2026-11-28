@@ -1,5 +1,5 @@
 ---
-// Figma: "header"
+// Figma: "header" — full menu on desktop, hamburger menu below 1024px
 import MenuItem from './MenuItem.astro';
 
 interface Props {
@@ -21,7 +21,21 @@ const items = [
 
 <header class="header">
   <a class="logo t-headline-3" href={`${base}/`}>Hello!</a>
-  <nav aria-label="Main">
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="main-menu"
+    aria-label="Open menu"
+  >
+    <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  </button>
+  <nav id="main-menu" class="nav" aria-label="Main">
     <ul class="menu">
       {
         items.map((item) => (
@@ -37,16 +51,35 @@ const items = [
 </header>
 
 <script>
-  // Expose the header height so sticky elements can sit right below it
   const header = document.querySelector<HTMLElement>('.header');
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+
   if (header) {
-    // On small screens the header scrolls away, so sticky elements sit at the top
-    const setH = () => {
-      const sticky = getComputedStyle(header).position === 'sticky';
-      document.documentElement.style.setProperty('--header-h', `${sticky ? header.offsetHeight : 0}px`);
-    };
+    // Expose the header height so sticky elements can sit right below it
+    const setH = () =>
+      document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
     new ResizeObserver(setH).observe(header);
     setH();
+  }
+
+  if (header && toggle) {
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    toggle.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.classList.contains('open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target as Node)) setOpen(false);
+    });
+    // Close when switching to the desktop layout
+    matchMedia('(min-width: 1024px)').addEventListener('change', () => setOpen(false));
   }
 </script>
 
@@ -72,23 +105,72 @@ const items = [
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 12px 32px;
+    gap: 32px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (max-width: 767px) {
-    .header {
-      position: static;
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    color: var(--black);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .icon-close {
+    display: none;
+  }
+
+  /* Tablet and mobile: hamburger with a dropdown panel */
+  @media (max-width: 1023px) {
+    .menu-toggle {
+      display: inline-flex;
+    }
+
+    .header.open .icon-open {
+      display: none;
+    }
+    .header.open .icon-close {
+      display: block;
+    }
+
+    .nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      padding: 8px var(--page-x) 24px;
+      background: var(--white);
+      border-bottom: 1px solid var(--black);
+    }
+
+    .header.open .nav {
+      display: block;
+    }
+
+    .menu {
       flex-direction: column;
       align-items: flex-start;
-      padding-block: 24px;
+      gap: 0;
     }
-    .menu {
+
+    .menu li {
+      width: 100%;
+    }
+
+    .menu :global(.menu-item) {
+      display: flex;
       justify-content: flex-start;
-      gap: 10px 20px;
+      padding: 14px 0;
     }
   }
 </style>

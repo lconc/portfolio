@@ -5,7 +5,7 @@ const phone = '+49 1789506884';
 ---
 
 <footer class="footer">
-  <p class="t-headline-3">Contact</p>
+  <p class="label t-headline-3">Contact</p>
   <div class="contact t-body-1">
     <a href={`mailto:${email}`}>{email}</a>
     <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a>
@@ -33,10 +33,14 @@ const phone = '+49 1789506884';
     color: var(--accent);
   }
 
-  @media (max-width: 599px) {
+  /* Tablet and mobile: smaller label, still one row */
+  @media (max-width: 1023px) {
     .footer {
-      flex-direction: column;
-      gap: 16px;
+      gap: 24px;
+      padding-block: 32px 48px;
+    }
+    .label {
+      font-size: 16px;
     }
   }
 </style>

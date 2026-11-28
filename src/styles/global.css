@@ -5,6 +5,7 @@
   --white: #ffffff;
   --dark-grey: #7c7c7c;
   --divider: #d9d9d9;
+  --accent-soft: #e8ebfe;
 
   /* Typography — Figma text styles use Arial */
   --font: Arial, Helvetica, sans-serif;
@@ -72,7 +73,7 @@ img {
   line-height: 1;
 }
 .t-headline-1 {
-  font-size: clamp(40px, 4.45vw, 64px);
+  font-size: 64px;
   font-weight: 700;
   line-height: 1;
 }
@@ -110,8 +111,8 @@ img {
 }
 
 @media (max-width: 599px) {
-  .t-headline-3 {
-    font-size: 26px;
+  .t-headline-1 {
+    font-size: 36px;
   }
 }
 
