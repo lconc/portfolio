@@ -85,7 +85,9 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
       });
     };
 
+    let locked = ''; // set while an animated jump runs, so the highlight doesn't flicker
     const update = () => {
+      if (locked) return;
       const offset =
         (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 80) +
         (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--toc-h')) || 0) + 80;
@@ -98,6 +100,78 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     };
     window.addEventListener('scroll', update, { passive: true });
     update();
+
+    // Animated jump: eased scroll to the section, then a marker sweeps across its heading
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const cssPx = (name: string) =>
+      parseInt(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
+    // easeInOutQuart: slow start, quick glide, soft landing
+    const ease = (t: number) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);
+    let frame = 0;
+
+    const arrive = (section: HTMLElement) => {
+      const heading = section.querySelector<HTMLElement>('h2');
+      if (!heading) return;
+      heading.classList.remove('is-arriving');
+      void heading.offsetWidth; // restart the animation if it is already running
+      heading.classList.add('is-arriving');
+      heading.addEventListener('animationend', () => heading.classList.remove('is-arriving'), { once: true });
+      // Move keyboard focus to the section without scrolling again
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    };
+
+    const goTo = (section: HTMLElement) => {
+      const top = section.getBoundingClientRect().top + window.scrollY - cssPx('--header-h') - cssPx('--toc-h') - 24;
+      const target = Math.max(0, Math.min(top, document.documentElement.scrollHeight - window.innerHeight));
+      cancelAnimationFrame(frame);
+      locked = section.id;
+      setCurrent(section.id);
+      const done = () => {
+        locked = '';
+        arrive(section);
+      };
+      if (reduceMotion.matches) {
+        window.scrollTo(0, target);
+        return done();
+      }
+      const start = window.scrollY;
+      const distance = target - start;
+      // Longer jumps take a little longer, within limits
+      const duration = Math.min(1100, Math.max(450, Math.abs(distance) * 0.35));
+      let t0 = 0;
+      const step = (now: number) => {
+        if (!t0) t0 = now;
+        const p = Math.min(1, (now - t0) / duration);
+        window.scrollTo(0, start + distance * ease(p));
+        if (p < 1) frame = requestAnimationFrame(step);
+        else done();
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    // The reader takes over: stop the animation as soon as they scroll themselves
+    const cancel = () => {
+      if (!locked) return;
+      cancelAnimationFrame(frame);
+      locked = '';
+      update();
+    };
+    ['wheel', 'touchstart', 'keydown'].forEach((type) =>
+      window.addEventListener(type, cancel, { passive: true }),
+    );
+
+    links.forEach((a) =>
+      a.addEventListener('click', (e) => {
+        const section = document.getElementById(a.hash.slice(1));
+        if (!section) return;
+        e.preventDefault();
+        goTo(section);
+        try {
+          history.replaceState(null, '', a.hash);
+        } catch {}
+      }),
+    );
   }
 
   initToc();
@@ -167,7 +241,39 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
   }
 
   .article :global(h2) {
+    width: fit-content;
     margin-bottom: 16px;
+    background: linear-gradient(var(--accent-soft), var(--accent-soft)) no-repeat left / 0% 100%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .article :global(h2:focus) {
+    outline: none;
+  }
+
+  /* Arrival marker: a light blue highlight sweeps in, then out to the right */
+  .article :global(h2.is-arriving) {
+    animation: heading-sweep 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  @keyframes heading-sweep {
+    0% {
+      background-position: left;
+      background-size: 0% 100%;
+    }
+    45% {
+      background-position: left;
+      background-size: 100% 100%;
+    }
+    55% {
+      background-position: right;
+      background-size: 100% 100%;
+    }
+    100% {
+      background-position: right;
+      background-size: 0% 100%;
+    }
   }
 
   .article :global(.prose) {
