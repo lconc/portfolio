@@ -1,4 +1,4 @@
-// Resume content. Edit text here; the page is src/pages/resume.astro.
+// About page content (intro, experience, education). Edit text here; the page is src/pages/about.astro.
 // In `points`, [text](https://…) becomes a link.
 
 export const intro =
