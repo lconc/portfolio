@@ -36,21 +36,7 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
 
     <article class="article">
       <header class="intro-head">
-        <h1 class="H2">
-          {
-            title.split(' - ').map((part, i, all) => (
-              <>
-                {part}
-                {i < all.length - 1 && (
-                  <>
-                    {'\u00a0-'}
-                    <br />
-                  </>
-                )}
-              </>
-            ))
-          }
-        </h1>
+        <h1 class="H2">{title}</h1>
         <ul class="tags" aria-label="Tags">
           {tags.map((t) => <li><Label>{t}</Label></li>)}
         </ul>
@@ -220,50 +206,26 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
 
   .article {
     min-width: 0;
-    container-type: inline-size;
   }
 
-  /* Title and tags share a row, top-aligned. The title keeps its width;
-     the tags take the space left and wrap onto more rows if they need to */
+  /* Tags first, then the title at full width; both left-aligned, 12px apart */
   .intro-head {
     display: flex;
+    flex-direction: column-reverse;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: 24px;
+    gap: 12px;
     margin-bottom: 32px;
   }
 
   .intro-head h1 {
-    flex: 0 0 auto;
-    max-width: 75%;
+    width: 100%;
   }
 
-  .intro-head .tags {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  /* Too narrow for title and tags side by side: tags go on their own row above */
-  @container (max-width: 799px) {
-    .intro-head {
-      flex-direction: column-reverse;
-      gap: 16px;
-    }
-    .intro-head h1 {
-      max-width: 100%;
-    }
-    .intro-head .tags {
-      flex: none;
-      justify-content: flex-start;
-    }
-  }
-
-  /* Titles break after the dash ("Link Key People -" / "AI Summary"), set in the markup */
 
   .tags {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 12px;
     margin: 0;
     padding: 0;
@@ -403,13 +365,7 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     }
 
     .intro-head {
-      flex-direction: column-reverse;
-      gap: 16px;
       margin-bottom: 40px;
-    }
-
-    .tags {
-      justify-content: flex-start;
     }
 
     .article :global(section + section) {
@@ -421,9 +377,6 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
   @media (max-width: 599px) {
     .case {
       gap: 8px;
-    }
-    .intro-head {
-      gap: 12px;
     }
   }
 </style>
