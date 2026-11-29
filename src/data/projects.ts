@@ -141,24 +141,24 @@ export const projects: Project[] = [
   },
   {
     title: 'Link Key Accounts - Metrics Tab',
-    tags: 'SaaS, B2B, Healthcare',
+    tags: 'B2B, SaaS, Metrics, Data Viz',
     filters: ['SaaS'],
     summary:
       'Transformed complex metrics into actionable intelligence through a high-clarity information hierarchy. Redesigned the data layout to maximize scannability, drastically reducing user research time and increasing platform utility.',
     slug: 'lka-metrics-tab',
     sticker: 'Numbers, tamed',
-    content: 'lkp-ai-summary', // placeholder until this case study is written
+    content: 'lka-metrics-tab',
     image: '/projects/lka-metrics-tab.webp',
   },
   {
     title: 'Link Key Accounts - Key Contacts',
-    tags: 'SaaS, B2B, AI, Healthcare',
+    tags: 'B2B, SaaS, Data Viz, People Interactions',
     filters: ['SaaS', 'AI'],
     summary:
       'Revolutionizing account management by transforming a search-based platform into an all-in-one strategic workspace. By engineering a native "Lists & Groups" ecosystem, the project eliminated the friction of tool-switching and consolidated fragmented workflows into a single, high-retention environment.',
     slug: 'lka-key-contacts',
     sticker: 'Who\'s who',
-    content: 'lkp-ai-summary', // placeholder until this case study is written
+    content: 'lka-key-contacts',
     image: '/projects/lka-key-contacts.webp',
   },
 ];
