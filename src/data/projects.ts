@@ -46,13 +46,13 @@ export const projects: Project[] = [
   },
   {
     title: 'upday - Design System',
-    tags: 'B2C, News & Media, Web Design',
+    tags: 'B2C, Design System, Atomic Design Method',
     filters: ['Other'],
     summary:
       'Creation of a documented and shared UI Kit for the news app. Complete documentation and sharing with the development team ensure designers and developers have a unified reference.',
     slug: 'upday-design-system',
     sticker: 'Tokens galore',
-    content: 'lkp-ai-summary', // placeholder until this case study is written
+    content: 'upday-design-system',
     image: '/projects/upday-design-system.webp',
   },
   {
