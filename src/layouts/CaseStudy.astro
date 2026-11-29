@@ -376,6 +376,11 @@ const { title, description, tags, toc, protected: isProtected = false, badge } =
     margin-bottom: 12px;
   }
 
+  /* Inside a diary day the 12px gap comes from the day itself */
+  .article :global(.day > .prose) {
+    margin-bottom: 0;
+  }
+
   .article :global(.prose ol),
   .article :global(.prose ul) {
     margin: 0;
