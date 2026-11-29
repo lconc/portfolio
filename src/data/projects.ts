@@ -29,6 +29,7 @@ export const projects: Project[] = [
     filters: ['SaaS', 'AI'],
     summary: 'AI companion giving users insights about a specific Key Opinion Leader at a glance.',
     slug: 'lkp-ai-summary',
+    protected: true, // under NDA: page content is encrypted behind a password
     sticker: 'TL;DR inside',
     content: 'lkp-ai-summary',
     image: '/projects/lkp-ai-summary.webp',
@@ -119,6 +120,7 @@ export const projects: Project[] = [
     summary:
       'Redesign the Key People header into a simplified structure that reduces visual clutter while maintaining essential functionality',
     slug: 'lkp-profile-header',
+    protected: true, // under NDA: page content is encrypted behind a password
     sticker: 'Less clutter, promise',
     content: 'lkp-profile-header',
     image: '/projects/lkp-profile-header.webp',
@@ -129,6 +131,7 @@ export const projects: Project[] = [
     filters: ['SaaS'],
     summary: 'Redesign the newsfeed page to improve readability, scannability, and user retention.',
     slug: 'lkp-newsfeed',
+    protected: true, // under NDA: page content is encrypted behind a password
     sticker: 'Scroll-worthy',
     content: 'lkp-newsfeed',
     image: '/projects/lkp-newsfeed.webp',
@@ -140,6 +143,7 @@ export const projects: Project[] = [
     summary:
       "Update the UX and the UI from an unreadable node graph to a navigable map of who's connected to who.",
     slug: 'link-key-accounts',
+    protected: true, // under NDA: page content is encrypted behind a password
     sticker: 'Untangled',
     content: 'lka-network-graph',
     image: '/projects/link-key-accounts.webp',
@@ -151,6 +155,7 @@ export const projects: Project[] = [
     summary:
       'Transformed complex metrics into actionable intelligence through a high-clarity information hierarchy. Redesigned the data layout to maximize scannability, drastically reducing user research time and increasing platform utility.',
     slug: 'lka-metrics-tab',
+    protected: true, // under NDA: page content is encrypted behind a password
     sticker: 'Numbers, tamed',
     content: 'lka-metrics-tab',
     image: '/projects/lka-metrics-tab.webp',
@@ -162,6 +167,7 @@ export const projects: Project[] = [
     summary:
       'Revolutionizing account management by transforming a search-based platform into an all-in-one strategic workspace. By engineering a native "Lists & Groups" ecosystem, the project eliminated the friction of tool-switching and consolidated fragmented workflows into a single, high-retention environment.',
     slug: 'lka-key-contacts',
+    protected: true, // under NDA: page content is encrypted behind a password
     sticker: 'Who\'s who',
     content: 'lka-key-contacts',
     image: '/projects/lka-key-contacts.webp',

@@ -33,6 +33,7 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
           # Password for protected case studies (Settings → Secrets and variables → Actions)
           CASE_STUDY_PASSWORD: ${{ secrets.CASE_STUDY_PASSWORD }}
+          PAGE_PASSWORD: ${{ secrets.PAGE_PASSWORD }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

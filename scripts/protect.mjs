@@ -15,7 +15,8 @@ const DIST = path.resolve('dist');
 const START = '<!--protected:start-->';
 const END = '<!--protected:end-->';
 const ITERATIONS = 250000;
-const password = process.env.CASE_STUDY_PASSWORD ?? '';
+// PAGE_PASSWORD (optional) is the one visitors type; it falls back to the vault password
+const password = process.env.PAGE_PASSWORD || process.env.CASE_STUDY_PASSWORD || '';
 
 const b64 = (buf) => Buffer.from(buf).toString('base64');
 
@@ -68,7 +69,8 @@ function gate(payload) {
   const input = gate.querySelector('#pw-input');
   const button = gate.querySelector('button');
   const error = gate.querySelector('.pw-error');
-  const KEY = 'pw:' + location.pathname;
+  // One password for all protected case studies: unlocking one unlocks the rest for this browser tab
+  const KEY = 'pw:case-studies';
   const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
   const showError = (msg) => { error.textContent = msg; error.hidden = false; };
