@@ -79,13 +79,14 @@ export const projects: Project[] = [
   },
   {
     title: 'Budgetzilla',
-    tags: 'B2C, Self Project',
+    tags: 'B2C, AI, Finance, Savings',
     filters: ['Solo Projects', 'Mobile'],
     summary:
       'Daily budget tracker from scratch using just 2 tools, Figma and Lovable, the app is currently live and free to use.',
     slug: 'budgetzilla',
     sticker: 'Costs you nothing',
-    content: 'lkp-ai-summary', // placeholder until this case study is written
+    content: 'budgetzilla',
+    badge: 'Solo project',
     image: '/projects/budgetzilla.webp',
   },
   {
