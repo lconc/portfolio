@@ -4,7 +4,7 @@
 // `slug`    — page address: /projects/<slug>
 // `content` — which case study body to show (files in src/case-studies, kept in the vault)
 // `image`   — file in /public/projects (tile stays grey until the file exists)
-export const filters = ['All', 'SaaS', 'Mobile', 'AI', 'Solo Projects', 'Other'] as const;
+export const filters = ['All', 'B2B', 'B2C', 'SaaS', 'Mobile', 'AI', 'Solo Project', 'Other'] as const;
 export type Filter = Exclude<(typeof filters)[number], 'All'>;
 
 export interface Project {
@@ -26,7 +26,7 @@ export const projects: Project[] = [
   {
     title: 'Link Key People - AI Summary',
     tags: 'B2B, SaaS, Healthcare',
-    filters: ['SaaS', 'AI'],
+    filters: ['B2B', 'SaaS', 'AI'],
     summary: 'AI companion giving users insights about a specific Key Opinion Leader at a glance.',
     slug: 'lkp-ai-summary',
     protected: true, // under NDA: page content is encrypted behind a password
@@ -37,7 +37,7 @@ export const projects: Project[] = [
   {
     title: 'MCKP',
     tags: 'B2C, Design, AI',
-    filters: ['Solo Projects'],
+    filters: ['AI', 'Solo Project', 'Mobile'],
     summary: 'Mockup generator for mobile and desktop screens.',
     slug: 'mckp',
     sticker: 'Mock me up',
@@ -48,7 +48,7 @@ export const projects: Project[] = [
   {
     title: 'upday - Design System',
     tags: 'B2C, Design System, Atomic Design Method',
-    filters: ['Other'],
+    filters: ['B2B', 'Other'],
     summary:
       'Creation of a documented and shared UI Kit for the news app. Complete documentation and sharing with the development team ensure designers and developers have a unified reference.',
     slug: 'upday-design-system',
@@ -59,7 +59,7 @@ export const projects: Project[] = [
   {
     title: 'upday - upday News',
     tags: 'Website, B2C, News & Media',
-    filters: ['Other'],
+    filters: ['B2C', 'Mobile'],
     summary:
       'Led the end-to-end launch of the upday News web platform, scaling online coverage through a high-performance, responsive ecosystem. By implementing customizable feeds and AI-driven summaries, I reduced information overload and improved daily active engagement (DAU).',
     slug: 'upday-news',
@@ -70,7 +70,7 @@ export const projects: Project[] = [
   {
     title: 'Packsense',
     tags: 'B2C, AI, Travel, Planning',
-    filters: ['Solo Projects'],
+    filters: ['B2C', 'AI', 'Solo Project', 'Mobile'],
     summary:
       'Backpack trip planner with a sharing integrated function. Add your gear and get suggestions based on your upcoming trips',
     slug: 'packsense',
@@ -82,7 +82,7 @@ export const projects: Project[] = [
   {
     title: 'Budgetzilla',
     tags: 'B2C, AI, Finance, Savings',
-    filters: ['Solo Projects', 'Mobile'],
+    filters: ['B2C', 'AI', 'Solo Project', 'Mobile'],
     summary:
       'Daily budget tracker from scratch using just 2 tools, Figma and Lovable, the app is currently live and free to use.',
     slug: 'budgetzilla',
@@ -94,7 +94,7 @@ export const projects: Project[] = [
   {
     title: 'Jaxon',
     tags: 'B2C, eSports, News & Media, Newsfeed',
-    filters: ['Mobile'],
+    filters: ['B2C', 'Mobile'],
     summary:
       'Led the full-cycle design of a centralized news platform, bridging the gap between fragmented gaming sources and competitive enthusiasts. By prioritizing a real-time, "mobile-first" interface, the platform successfully scaled to 600,000 active users within the first 3 months of launch.',
     slug: 'jaxon',
@@ -105,7 +105,7 @@ export const projects: Project[] = [
   {
     title: 'Daily Pages',
     tags: 'B2C, AI, Journaling, Self Growth',
-    filters: ['Solo Projects'],
+    filters: ['B2C', 'AI', 'Solo Project', 'Mobile'],
     summary: 'Journaling prompt generator and digital Journal',
     slug: 'daily-pages',
     sticker: 'Dear diary…',
@@ -116,7 +116,7 @@ export const projects: Project[] = [
   {
     title: 'Link Key People - Profile Header',
     tags: 'B2B, SaaS, Profile, Information Architecture',
-    filters: ['SaaS'],
+    filters: ['B2B', 'SaaS'],
     summary:
       'Redesign the Key People header into a simplified structure that reduces visual clutter while maintaining essential functionality',
     slug: 'lkp-profile-header',
@@ -128,7 +128,7 @@ export const projects: Project[] = [
   {
     title: 'Link Key People - Newsfeed',
     tags: 'B2B, SaaS, News, Feed, Personalization',
-    filters: ['SaaS'],
+    filters: ['B2B', 'SaaS'],
     summary: 'Redesign the newsfeed page to improve readability, scannability, and user retention.',
     slug: 'lkp-newsfeed',
     protected: true, // under NDA: page content is encrypted behind a password
@@ -139,7 +139,7 @@ export const projects: Project[] = [
   {
     title: 'Link Key Accounts - Network Graph',
     tags: 'B2B, SaaS, Network, Map',
-    filters: ['SaaS'],
+    filters: ['B2B', 'SaaS'],
     summary:
       "Update the UX and the UI from an unreadable node graph to a navigable map of who's connected to who.",
     slug: 'link-key-accounts',
@@ -151,7 +151,7 @@ export const projects: Project[] = [
   {
     title: 'Link Key Accounts - Metrics Tab',
     tags: 'B2B, SaaS, Metrics, Data Viz',
-    filters: ['SaaS'],
+    filters: ['B2B', 'SaaS'],
     summary:
       'Transformed complex metrics into actionable intelligence through a high-clarity information hierarchy. Redesigned the data layout to maximize scannability, drastically reducing user research time and increasing platform utility.',
     slug: 'lka-metrics-tab',
@@ -163,7 +163,7 @@ export const projects: Project[] = [
   {
     title: 'Link Key Accounts - Key Contacts',
     tags: 'B2B, SaaS, Data Viz, People Interactions',
-    filters: ['SaaS', 'AI'],
+    filters: ['B2B', 'SaaS', 'AI'],
     summary:
       'Revolutionizing account management by transforming a search-based platform into an all-in-one strategic workspace. By engineering a native "Lists & Groups" ecosystem, the project eliminated the friction of tool-switching and consolidated fragmented workflows into a single, high-retention environment.',
     slug: 'lka-key-contacts',
