@@ -35,12 +35,13 @@ export const projects: Project[] = [
   },
   {
     title: 'MCKP',
-    tags: 'B2C, Self Project',
+    tags: 'B2C, Design, AI',
     filters: ['Solo Projects'],
     summary: 'Mockup generator for mobile and desktop screens.',
     slug: 'mckp',
     sticker: 'Mock me up',
-    content: 'lkp-ai-summary', // placeholder until this case study is written
+    content: 'mckp',
+    badge: 'Solo project',
     image: '/projects/mckp.webp',
   },
   {

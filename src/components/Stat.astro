@@ -9,7 +9,8 @@ interface Props {
     | 'library' | 'repeat' | 'rocket'
     | 'backpack' | 'timer' | 'messages'
     | 'handshake' | 'monitorSmartphone'
-    | 'calendarCheck' | 'gauge';
+    | 'calendarCheck' | 'gauge'
+    | 'fileSearch' | 'download';
   title: string;
   caption?: string;
 }
@@ -91,6 +92,8 @@ const { icon, title, caption } = Astro.props;
     {icon === 'monitorSmartphone' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="M10 14v4"/><path d="M18 5a2 2 0 00-2-2H4a2 2 0 00-2 2v7a2 2 0 002 2h7"/><path d="M7 18h4"/><rect x="15" y="9" width="7" height="12" rx="2"/>`} />}
     {icon === 'calendarCheck' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/>`} />}
     {icon === 'gauge' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>`} />}
+    {icon === 'fileSearch' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="M11.1 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.589 3.588A2.4 2.4 0 0 1 20 8v3.25"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m21 22-2.88-2.88"/><circle cx="16" cy="17" r="3"/>`} />}
+    {icon === 'download' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>`} />}
   </svg>
   </span>
   <div>
