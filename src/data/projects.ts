@@ -45,7 +45,7 @@ export const projects: Project[] = [
   },
   {
     title: 'upday - Design System',
-    tags: 'Website, B2C, News & Media',
+    tags: 'B2C, News & Media, Web Design',
     filters: ['Other'],
     summary:
       'Creation of a documented and shared UI Kit for the news app. Complete documentation and sharing with the development team ensure designers and developers have a unified reference.',
@@ -62,7 +62,7 @@ export const projects: Project[] = [
       'Led the end-to-end launch of the upday News web platform, scaling online coverage through a high-performance, responsive ecosystem. By implementing customizable feeds and AI-driven summaries, I reduced information overload and improved daily active engagement (DAU).',
     slug: 'upday-news',
     sticker: 'Breaking: click here',
-    content: 'lkp-ai-summary', // placeholder until this case study is written
+    content: 'upday-news',
     image: '/projects/upday-news.webp',
   },
   {
