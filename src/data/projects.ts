@@ -130,7 +130,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Link Key Accounts - Network Graph',
-    tags: 'B2B, SaaS, Healthcare',
+    tags: 'B2B, SaaS, Network, Map',
     filters: ['SaaS'],
     summary:
       "Update the UX and the UI from an unreadable node graph to a navigable map of who's connected to who.",

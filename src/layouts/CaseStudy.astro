@@ -222,12 +222,25 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     min-width: 0;
   }
 
+  /* Title and tags share a row; if the tags don't fit beside the title,
+     they move to their own row above it (wrap-reverse) instead of squeezing it */
   .intro-head {
     display: flex;
-    align-items: flex-start;
+    flex-wrap: wrap-reverse;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 24px;
+    gap: 16px 24px;
     margin-bottom: 32px;
+  }
+
+  .intro-head h1 {
+    flex: 0 1 auto;
+    max-width: 100%;
+  }
+
+  .intro-head .tags {
+    flex: 0 0 auto;
+    margin-left: auto;
   }
 
   /* Titles break after the dash ("Link Key People -" / "AI Summary"), set in the markup */
