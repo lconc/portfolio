@@ -1,0 +1,97 @@
+---
+// Posters: one poster a day based on a song (2018–2020). Grid 3 / 2 / 1 columns.
+import Base from '../layouts/Base.astro';
+import { posters } from '../data/posters';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base
+  title="Posters — Luca Concetti"
+  description="Song posters I designed between 2018 and 2020, almost one a day."
+  active="posters"
+>
+  <section class="intro">
+    <h1 class="intro-text">
+      In 2018 I started a project in which I was designing almost a poster a day based on a song. In 2020 I stopped doing
+      that but lately I found out some of the things I designed back in the days - I might go back to design them.
+    </h1>
+  </section>
+
+  <ul class="grid">
+    {
+      posters.map((p, i) => (
+        <li class="poster">
+          <img
+            src={`${base}/posters/${p.slug}.webp`}
+            alt={`Poster for ${p.song} by ${p.artist}`}
+            width="1000"
+            height="1000"
+            loading={i < 3 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+          <p class="caption-text b2">
+            {p.artist} - {p.song}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .intro {
+    padding: 24px var(--page-x) 32px;
+    border-bottom: 1px solid var(--black);
+  }
+  .intro-text {
+    max-width: 500px;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin: 0;
+    padding: 24px var(--page-x) 64px;
+    list-style: none;
+  }
+  .poster {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #000;
+  }
+  .caption-text {
+    margin: 0;
+    font-weight: 700;
+  }
+  @media (max-width: 1023px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 24px;
+    }
+  }
+  @media (max-width: 599px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+    .intro {
+      padding-top: 16px;
+    }
+    .intro-text {
+      font-size: 20px;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+// Song posters (2018–2020), in the order shown on the Posters page. Images live in public/posters/.
+export const posters: { artist: string; song: string; slug: string }[] = [
+  { artist: 'Moderat', song: 'A New Error', slug: 'a-new-error' },
+  { artist: 'Underworld', song: 'Born Slippy', slug: 'born-slippy' },
+  { artist: 'Idles', song: 'Danny Nedelko', slug: 'danny-nedelko' },
+  { artist: 'Talking Heads', song: 'Houses in Motion', slug: 'houses-in-motion' },
+  { artist: 'Mos Def', song: 'Ms. Fat Booty', slug: 'ms-fat-booty' },
+  { artist: 'Four Tet', song: 'Parallel 4', slug: 'parallel-4' },
+  { artist: 'Afterhours', song: 'Ossigeno', slug: 'ossigeno' },
+  { artist: 'Alaska Reid', song: 'Big Bunny', slug: 'big-bunny' },
+  { artist: 'Bobby Womack', song: 'Across 110th Street', slug: 'across-110th-street' },
+  { artist: 'Morgan', song: 'Altrove', slug: 'altrove' },
+  { artist: 'Fast Animals and Slow Kids', song: 'Annabelle', slug: 'annabelle' },
+  { artist: 'R.E.M.', song: 'Around The Sun', slug: 'around-the-sun' },
+  { artist: 'The Drums', song: "Let's go surfing", slug: 'lets-go-surfing' },
+  { artist: 'Videoclub', song: 'Mai', slug: 'mai' },
+  { artist: 'Camelphat & Elderbrook', song: 'Cola', slug: 'cola' },
+  { artist: 'White Stripes', song: 'Fell in Love with a Girl', slug: 'fell-in-love-with-a-girl' },
+  { artist: 'Arcade Fire', song: 'Reflektor', slug: 'reflektor' },
+];
