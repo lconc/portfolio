@@ -1,0 +1,26 @@
+---
+// One row of a feature list: a Lucide icon, a short bold title and a one-line description.
+// Use inside <ul class="features">. Icons come from lucide-static (any Lucide icon name).
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  icon: string;
+  title: string;
+}
+
+const { icon, title } = Astro.props;
+const file = path.join(process.cwd(), 'node_modules/lucide-static/icons', `${icon}.svg`);
+const svg = fs
+  .readFileSync(file, 'utf8')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace('<svg', '<svg aria-hidden="true" focusable="false"');
+---
+
+<li class="feature">
+  <span class="feature-icon" set:html={svg} />
+  <div class="feature-text">
+    <strong>{title}</strong>
+    <p><slot /></p>
+  </div>
+</li>

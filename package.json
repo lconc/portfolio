@@ -13,7 +13,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "lucide-static": "^0.460.0"
   },
   "type": "module"
 }
