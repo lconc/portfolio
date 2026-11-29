@@ -6,7 +6,7 @@ import { projects } from '../data/projects';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Projects that pop out of "digital products", left to right
-const revealSlugs = ['mckp', 'daily-pages', 'packsense'];
+const revealSlugs = ['packsense', 'budgetzilla', 'daily-pages'];
 const revealed = revealSlugs
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p): p is (typeof projects)[number] => !!p);
