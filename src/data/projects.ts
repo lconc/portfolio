@@ -109,13 +109,13 @@ export const projects: Project[] = [
   },
   {
     title: 'Link Key People - Profile Header',
-    tags: 'SaaS, B2B, Healthcare',
+    tags: 'B2B, SaaS, Profile, Information Architecture',
     filters: ['SaaS'],
     summary:
       'Redesign the Key People header into a simplified structure that reduces visual clutter while maintaining essential functionality',
     slug: 'lkp-profile-header',
     sticker: 'Less clutter, promise',
-    content: 'lkp-ai-summary', // placeholder until this case study is written
+    content: 'lkp-profile-header',
     image: '/projects/lkp-profile-header.webp',
   },
   {
