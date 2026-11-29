@@ -120,12 +120,12 @@ export const projects: Project[] = [
   },
   {
     title: 'Link Key People - Newsfeed',
-    tags: 'SaaS, B2B, Healthcare',
+    tags: 'B2B, SaaS, News, Feed, Personalization',
     filters: ['SaaS'],
     summary: 'Redesign the newsfeed page to improve readability, scannability, and user retention.',
     slug: 'lkp-newsfeed',
     sticker: 'Scroll-worthy',
-    content: 'lkp-ai-summary', // placeholder until this case study is written
+    content: 'lkp-newsfeed',
     image: '/projects/lkp-newsfeed.webp',
   },
   {

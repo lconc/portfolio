@@ -3,7 +3,8 @@
 interface Props {
   icon:
     | 'scroll' | 'time' | 'layouts' | 'nodes' | 'filters' | 'checklist'
-    | 'brain' | 'chart' | 'footprints' | 'minimize' | 'panel' | 'search' | 'sparkles' | 'unplug';
+    | 'brain' | 'chart' | 'footprints' | 'minimize' | 'panel' | 'search' | 'sparkles' | 'unplug'
+    | 'layers' | 'panelRight' | 'trending';
   title: string;
   caption?: string;
 }
@@ -68,6 +69,9 @@ const { icon, title, caption } = Astro.props;
     {icon === 'search' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>`} />}
     {icon === 'sparkles' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>`} />}
     {icon === 'unplug' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/>`} />}
+    {icon === 'layers' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>`} />}
+    {icon === 'panelRight' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/>`} />}
+    {icon === 'trending' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>`} />}
   </svg>
   <div>
     <p class="b2-bold">{title}</p>
