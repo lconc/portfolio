@@ -1,9 +1,9 @@
 ---
 // Achievement row: accent icon, bold result, grey explanation
 interface Props {
-  icon: 'scroll' | 'time' | 'layouts';
+  icon: 'scroll' | 'time' | 'layouts' | 'nodes' | 'filters' | 'checklist';
   title: string;
-  caption: string;
+  caption?: string;
 }
 
 const { icon, title, caption } = Astro.props;
@@ -25,6 +25,26 @@ const { icon, title, caption } = Astro.props;
       )
     }
     {
+      icon === 'nodes' && (
+        <>
+          <rect x="9" y="3" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.8" />
+          <rect x="3" y="16" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.8" />
+          <rect x="15" y="16" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 8v4M6 16v-4h12v4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </>
+      )
+    }
+    {
+      icon === 'filters' && (
+        <path d="M3 6h9m4 0h5M3 12h4m4 0h10M3 18h11m4 0h3M14 4v4M9 10v4M16 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      )
+    }
+    {
+      icon === 'checklist' && (
+        <path d="M3 6l2 2 3-3M3 13l2 2 3-3M11 6h10M11 13h10M5 19h1M11 19h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      )
+    }
+    {
       icon === 'layouts' && (
         <>
           <rect x="4" y="4" width="6.5" height="6.5" rx="1" stroke="currentColor" stroke-width="1.8" />
@@ -37,7 +57,7 @@ const { icon, title, caption } = Astro.props;
   </svg>
   <div>
     <p class="b2-bold">{title}</p>
-    <p class="caption b2">{caption}</p>
+    {caption && <p class="stat-caption b2">{caption}</p>}
   </div>
 </div>
 
@@ -51,7 +71,7 @@ const { icon, title, caption } = Astro.props;
     flex: none;
     color: var(--accent);
   }
-  .caption {
+  .stat-caption {
     color: var(--dark-grey);
   }
 </style>

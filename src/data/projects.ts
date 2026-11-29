@@ -129,14 +129,14 @@ export const projects: Project[] = [
     image: '/projects/lkp-newsfeed.webp',
   },
   {
-    title: 'Link Key Accounts',
-    tags: 'B2B, SaaS',
+    title: 'Link Key Accounts - Network Graph',
+    tags: 'B2B, SaaS, Healthcare',
     filters: ['SaaS'],
     summary:
       "Update the UX and the UI from an unreadable node graph to a navigable map of who's connected to who.",
     slug: 'link-key-accounts',
     sticker: 'Untangled',
-    content: 'lkp-ai-summary', // placeholder until this case study is written
+    content: 'lka-network-graph',
     image: '/projects/link-key-accounts.webp',
   },
   {
