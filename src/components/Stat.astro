@@ -16,7 +16,8 @@ const { icon, title, caption } = Astro.props;
 ---
 
 <div class="stat">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <span class="stat-icon">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     {
       icon === 'scroll' && (
         <path d="M12 3v13m0 0-5-5m5 5 5-5M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
@@ -85,6 +86,7 @@ const { icon, title, caption } = Astro.props;
     {icon === 'timer' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>`} />}
     {icon === 'messages' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="M19.95 10.05a7 7 0 011.412 7.872 1 1 0 00-.058.787l.675 2.089a1 1 0 01-1.236 1.168l-2.155-.631a1 1 0 00-.745.06 7 7 0 01-7.793-1.445"/><path d="M2.696 12.708a1 1 0 00-.058-.785 7 7 0 113.518 3.473 1 1 0 00-.744-.061l-2.155.63a1 1 0 01-1.236-1.167z"/>`} />}
   </svg>
+  </span>
   <div>
     <p class="b2-bold">{title}</p>
     {caption && <p class="stat-caption b2">{caption}</p>}
@@ -97,8 +99,15 @@ const { icon, title, caption } = Astro.props;
     align-items: center;
     gap: 12px;
   }
-  svg {
+  /* Same tinted square as the feature list icons */
+  .stat-icon {
+    display: grid;
     flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--accent-soft);
     color: var(--accent);
   }
   .stat-caption {
