@@ -1,0 +1,427 @@
+---
+// Design Process: a worked example (Radins promo-code page) of how Luca approaches a design task.
+import CaseStudy from '../layouts/CaseStudy.astro';
+import Label from '../components/Label.astro';
+import Icon from '../components/Icon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const img = (name: string) => `${base}/design-process/${name}.webp`;
+
+const toc = [
+  { id: 'description', label: 'Description' },
+  { id: 'my-process', label: 'My process' },
+  { id: 'idea-1', label: 'Idea 1' },
+  { id: 'idea-2', label: 'Idea 2' },
+];
+
+const steps = [
+  { icon: 'eye', title: 'Observe', text: 'In order to be able to understand the main issues of the product my first step is to observe the main user flow and general user experience.' },
+  { icon: 'search', title: 'Identify', text: 'After observation I am then able to identify friction points whether they be UI or UX related.' },
+  { icon: 'arrow-down-1-0', title: 'Prioritize', text: 'After listing all friction points I identified it is time to prioritize them for the design phase.' },
+  { icon: 'spline-pointer', title: 'Act', text: 'The design phase is the “hands on the field” part for which all the previous phases created a solid background.' },
+];
+---
+
+<CaseStudy
+  title="Design Process"
+  description="How I approach a design task step by step, from observing a product to testing a new solution."
+  tags={[]}
+  toc={toc}
+  active="process"
+>
+  <section id="description">
+    <div class="prose b2">
+      <p>
+        In this section I would like to show my approach to design. Starting from a task or goal set by a project manager
+        or other stakeholder I would like to show you step by step my work process.
+      </p>
+    </div>
+    <div class="brief">
+      <div class="block">
+        <Label variant="primary">Task</Label>
+        <p class="b2">
+          Explore the website on a mobile device and find a part that you feel can be improved, modified, or completely
+          removed to improve the user experience.
+        </p>
+      </div>
+      <div class="block">
+        <Label variant="primary">Context</Label>
+        <p class="b2">
+          A savings-savvy person in France is looking to purchase a pair of Converse trainers and they’d like to save money
+          on their purchase. They search for discount codes on Converse trainers on their mobile devices and come across
+          this Radins link.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="my-process">
+    <h2 class="H3">My process</h2>
+    <ol class="cards cards-4">
+      {
+        steps.map((s) => (
+          <li class="card">
+            <span class="card-icon"><Icon name={s.icon} size={32} /></span>
+            <h3 class="b1-bold">{s.title}</h3>
+            <p class="b2">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="idea-1">
+    <h2 class="H3">Idea 1</h2>
+
+    <div class="step">
+      <h3 class="b1-bold">Phase 1: Observe</h3>
+      <p class="b2">
+        This phase consists simply in getting awareness on how the the product is working and which are the main flows the
+        user can follow.
+      </p>
+      <img class="figure" src={img('flow-current')} alt="The current Radins user flow, from the code list to the Converse shop" width="1800" height="1341" loading="lazy" />
+    </div>
+
+    <div class="step">
+      <h3 class="b1-bold">Phase 2: Identify</h3>
+      <div class="prose b2">
+        <p>
+          After looking at the user flow and the screens I start to write a list of the most prominent friction points on
+          which I want to focus my design/redesign phase.
+        </p>
+        <p>I group them into two clusters: one for layout changes and one for missing features.</p>
+      </div>
+      <div class="cards cards-2">
+        <div class="card">
+          <span class="card-icon"><Icon name="panels-top-left" size={32} /></span>
+          <h4 class="b1-bold">Layout</h4>
+          <ul class="b2">
+            <li>Font size too small (for older audience)</li>
+            <li>Labels/categories not clear</li>
+            <li>The main code is out of the reachable thumb area</li>
+            <li>Lack of consistency in 2nd navigation icons (burger/search)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="card-icon"><Icon name="tool-case" size={32} /></span>
+          <h4 class="b1-bold">Features</h4>
+          <ul class="b2">
+            <li>How can I find the best deals?</li>
+            <li>Can't copy the code directly from the first screen</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3 class="b1-bold">Phase 3: Prioritize (Idea 1)</h3>
+      <div class="prose b2">
+        <p>Copy the code directly from the first screen.</p>
+        <p>Why prioritize this?</p>
+        <ul>
+          <li>Reduction of the "time to goal" where the goal is copy the code and use it in the cart.</li>
+          <li>Creation of a more "native interaction" between Radins and the seller website.</li>
+        </ul>
+      </div>
+      <img class="figure" src={img('idea1-before-after')} alt="The code pop-up and the list page: copying the code and going to the shop both happen in the pop-up" width="1800" height="890" loading="lazy" />
+    </div>
+
+    <div class="step">
+      <h3 class="b1-bold">Phase 4: Act</h3>
+      <p class="b2">
+        Day 4 was dominated by one big feature — turning the blank Stats page into one of the most visually rich sections
+        of the app. One chart became two. Two charts became a full data experience. Nobody is surprised.
+      </p>
+      <h4 class="sub b2">Initial Options</h4>
+      <img class="figure" src={img('idea1-options')} alt="Wireframes: current status, Option A with stacked CTAs, Option B with side-by-side CTAs" width="1800" height="890" loading="lazy" />
+    </div>
+
+    <div class="step">
+      <h4 class="sub b2">Accessibility</h4>
+      <div class="prose b2">
+        <p>This heatmap shows thumb zones: green = easy reach, yellow = moderate, red = hard.</p>
+        <p>
+          In Option A, the primary CTA sits in the most comfortable area, making it more accessible for one-handed use. In
+          Option B, it’s shifted to the right, which may work better for some users but is less inclusive overall.
+        </p>
+        <p>
+          For accessibility, place key actions where they are easiest to tap, ensure buttons have enough space around them,
+          and use clear, legible font sizes that support readability. These practices improve comfort, reduce errors, and
+          create a more inclusive experience.
+        </p>
+      </div>
+      <img class="figure" src={img('idea1-accessibility')} alt="Thumb-zone heatmap over Option A and Option B" width="1800" height="890" loading="lazy" />
+    </div>
+
+    <div class="step">
+      <h4 class="sub b2">Visibility</h4>
+      <div class="prose b2">
+        <p>
+          In Option A, the primary CTA appears higher on the screen, making it visible sooner and easier to access without
+          scrolling.
+        </p>
+        <p>
+          Secondary CTAs follow in a clear hierarchy, creating a predictable flow. In Option B, the primary CTA competes with
+          a secondary one at the top, and other actions are pushed further down, increasing the chance they’re overlooked.
+        </p>
+        <p>
+          Ensuring primary actions remain visible, supported by clear order, spacing, and legible text, helps users find and
+          act on key items quickly and confidently.
+        </p>
+      </div>
+      <img class="figure" src={img('idea1-visibility')} alt="Option A and Option B with the visual order of their blocks numbered" width="1800" height="890" loading="lazy" />
+    </div>
+
+    <div class="step">
+      <h4 class="sub b2">New flow</h4>
+      <div class="prose b2">
+        <p>
+          This flow highlights the importance of feedback and clarity in interactions. When the user clicks on “Copy,” an
+          immediate confirmation (toast message) reassures them that the action was successful.
+        </p>
+        <p>
+          After a short delay, the interface updates to reflect the copied state, reinforcing the feedback. Similarly, when
+          navigating through the submenu or opening the website, clear transitions guide the user smoothly without
+          confusion.
+        </p>
+        <p>
+          Consistent status updates, visible states, and intuitive navigation reduce uncertainty and help users stay in
+          control of their actions, creating a more seamless and trustworthy experience.
+        </p>
+      </div>
+      <img class="figure" src={img('idea1-new-flow')} alt="New flow: copy shows a toast then a copied state; the website button opens the shop" width="1800" height="890" loading="lazy" />
+    </div>
+
+    <div class="step">
+      <h4 class="sub b2">Testing</h4>
+      <div class="prose b2">
+        <p>To test the new layout of the page the success metrics I take in consideration are:</p>
+        <ul>
+          <li><strong>Time to Goal.</strong> The goal is “copy the code and leave the website”</li>
+          <li>
+            <strong>Cart Abandonment Rate.</strong> Since time is a fundamental part during an online transaction, reducing
+            the number of pages to load and interactions for the user should reduce the Cart Abandonment Rate.
+          </li>
+        </ul>
+        <p>
+          For the Time to Goal test some user interviews should be conducted to measure the time users use to copy the code.
+          For the Cart Abandonment Rate an A/B test should be conducted.
+        </p>
+      </div>
+      <img class="figure" src={img('idea1-final')} alt="Before and after: the first code now has a website button and a copy button" width="1800" height="890" loading="lazy" />
+    </div>
+  </section>
+
+  <section id="idea-2">
+    <h2 class="H3">Idea 2</h2>
+
+    <div class="step">
+      <h3 class="b1-bold">Phase 3: Prioritize (Idea 2)</h3>
+      <div class="prose b2">
+        <p>
+          Selected feature: Have an additional tab in the top navigation to give users a clear view for the best deals.
+        </p>
+        <p>Why prioritize this?</p>
+        <ul>
+          <li>Decluttering of the landing screen from second level information</li>
+          <li>Reduction of the number of elements in the page to reduce the response time (Hick’s Law)</li>
+        </ul>
+      </div>
+      <img class="figure" src={img('idea2-tabs')} alt="The four filter tabs of the current page all lead to the same list structure" width="1800" height="890" loading="lazy" />
+    </div>
+
+    <div class="step">
+      <h3 class="b1-bold">Phase 4: Act</h3>
+      <h4 class="sub b2">Initial Options</h4>
+      <img class="figure" src={img('idea2-options')} alt="Wireframes: current status, tiles layout and re-ordered layout" width="1800" height="890" loading="lazy" />
+    </div>
+
+    <div class="step">
+      <h4 class="sub b2">Iterations</h4>
+      <div class="prose b2">
+        <p>
+          The tiles layout has been iterated following the number of showed elements and their type of scrolling
+          (horizontal, vertical, no scrolling).
+        </p>
+        <p>In addition to this I made another iteration combining the tiles and the list layout.</p>
+      </div>
+      <img class="figure" src={img('idea2-iterations')} alt="Tiles iterations: section titles, horizontal scrolling, automatic menu change" width="1800" height="890" loading="lazy" />
+      <img class="figure" src={img('idea2-combined')} alt="Section titles combined with the re-ordered list layout" width="1800" height="890" loading="lazy" />
+    </div>
+
+    <div class="step">
+      <h4 class="sub b2">First Flow</h4>
+      <div class="prose b2">
+        <p>
+          Even with the tiles layout the problem of cluttered elements persists not giving the user a clear view on which
+          are the best deals on the first viewport.
+        </p>
+        <p>In fact, having more than 3 codes for each section will make the user scroll to search as before.</p>
+      </div>
+      <img class="figure" src={img('idea2-first-flow')} alt="First flow: tabs and tiles leading to filtered lists and the code pop-up" width="1800" height="890" loading="lazy" />
+    </div>
+
+    <div class="step">
+      <h4 class="sub b2">Second Flow</h4>
+      <p class="b2">
+        With an additional tile screen I’m able to show more results also in a filtered tab. This is solving the initial
+        friction point.
+      </p>
+      <img class="figure" src={img('idea2-second-flow')} alt="Second flow with a Best tab and an extra tiles screen for All" width="1800" height="890" loading="lazy" />
+    </div>
+
+    <div class="step">
+      <h4 class="sub b2">Testing</h4>
+      <div class="prose b2">
+        <p>To test the new layout of the page the success metrics I take in consideration are:</p>
+        <ul>
+          <li><strong>Success Rate</strong> for the number of copied codes</li>
+          <li><strong>Time to Goal.</strong> The goal is find a specific code within the list</li>
+          <li><strong>Bounce Rate</strong></li>
+        </ul>
+        <p>
+          For the Success and Bounce Rate an A/B test could be conducted. For the Time to Goal test some user interviews
+          could be conducted to check how much time users use to copy the code.
+        </p>
+      </div>
+      <img class="figure" src={img('idea2-final')} alt="Before, the new Best page and the All page" width="1800" height="890" loading="lazy" />
+    </div>
+  </section>
+</CaseStudy>
+
+<style>
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: 'task product achievements';
+    gap: 40px;
+    margin-bottom: 24px;
+  }
+
+  .task {
+    grid-area: task;
+  }
+  .achievements {
+    grid-area: achievements;
+  }
+  .product {
+    grid-area: product;
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+    gap: 12px;
+  }
+
+  .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  @media (max-width: 1199px) {
+    .overview {
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .overview {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'task'
+        'achievements'
+        'product';
+      gap: 24px;
+    }
+  }
+
+  /* Design Process page */
+  .brief {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .brief .block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .brief p {
+    margin: 0;
+  }
+  .cards {
+    display: grid;
+    gap: 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cards-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cards-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 12px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 16px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    text-align: center;
+  }
+  .card h3,
+  .card h4,
+  .card p {
+    margin: 0;
+  }
+  .card ul {
+    align-self: stretch;
+    margin: 0;
+    padding-left: 18px;
+    text-align: left;
+  }
+  .card-icon {
+    display: grid;
+    color: var(--accent);
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .step h3,
+  .step h4,
+  .step > p {
+    margin: 0;
+  }
+  .step .prose {
+    margin: 0;
+  }
+  .sub {
+    font-weight: 700;
+  }
+  @media (max-width: 1023px) {
+    .cards-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 599px) {
+    .brief,
+    .cards-4,
+    .cards-2 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

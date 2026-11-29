@@ -1,0 +1,24 @@
+---
+// Any Lucide icon by name, inlined at build time from lucide-static.
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  name: string;
+  size?: number;
+}
+
+const { name, size = 24 } = Astro.props;
+// Icons supplied by Luca (newer Lucide icons) live in src/icons and win over the package
+const own = path.join(process.cwd(), 'src/icons', `${name}.svg`);
+const file = fs.existsSync(own) ? own : path.join(process.cwd(), 'node_modules/lucide-static/icons', `${name}.svg`);
+const svg = fs
+  .readFileSync(file, 'utf8')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/width="24"/, `width="${size}"`)
+  .replace(/height="24"/, `height="${size}"`)
+  .replace(/ class="[^"]*"/, '')
+  .replace('<svg', '<svg aria-hidden="true" focusable="false"');
+---
+
+<Fragment set:html={svg} />
