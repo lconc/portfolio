@@ -67,13 +67,14 @@ export const projects: Project[] = [
   },
   {
     title: 'Packsense',
-    tags: 'B2C, Self Project',
+    tags: 'B2C, AI, Travel, Planning',
     filters: ['Solo Projects'],
     summary:
       'Backpack trip planner with a sharing integrated function. Add your gear and get suggestions based on your upcoming trips',
     slug: 'packsense',
     sticker: 'Pack your bags',
-    content: 'lkp-ai-summary', // placeholder until this case study is written
+    content: 'packsense',
+    badge: 'Solo project',
     image: '/projects/packsense.webp',
   },
   {
