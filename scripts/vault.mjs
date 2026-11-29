@@ -37,7 +37,9 @@ async function lock() {
   if (!password) throw new Error('Set CASE_STUDY_PASSWORD to lock the vault.');
   const missing = PROTECTED.filter((p) => !fs.existsSync(p));
   if (missing.length) throw new Error(`Nothing to lock, missing: ${missing.join(', ')}`);
-  const archive = execFileSync('tar', ['-czf', '-', '--sort=name', '--mtime=@0', '--owner=0', '--group=0', ...PROTECTED]);
+  const archive = execFileSync('tar', ['-czf', '-', '--sort=name', '--mtime=@0', '--owner=0', '--group=0', ...PROTECTED], {
+    maxBuffer: 512 * 1024 * 1024,
+  });
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await keyFor(salt, 'encrypt'), archive);
@@ -62,7 +64,7 @@ async function unlock() {
   } catch {
     throw new Error('vault: wrong CASE_STUDY_PASSWORD');
   }
-  execFileSync('tar', ['-xzf', '-'], { input: archive });
+  execFileSync('tar', ['-xzf', '-'], { input: archive, maxBuffer: 512 * 1024 * 1024 });
   console.log(`vault: unlocked ${PROTECTED.join(', ')}`);
 }
 
