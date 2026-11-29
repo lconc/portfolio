@@ -450,5 +450,10 @@ const { title, description, tags, toc, protected: isProtected = false, badge } =
     .case {
       gap: 8px;
     }
+
+    /* Images shown side by side stack into a single column on mobile */
+    .article :global(.figures-2) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>
