@@ -8,7 +8,7 @@ interface Props {
   title: string;
   description: string;
   tags: string[];
-  toc: { id: string; label: string }[];
+  toc: { id: string; label: string; children?: { id: string; label: string }[] }[];
   /** Encrypt the page behind a password (see scripts/protect.mjs) */
   protected?: boolean;
 }
@@ -24,10 +24,23 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
       <ul class="toc-list">
         {
           toc.map((item, i) => (
-            <li>
+            <li class:list={[item.children && 'has-sub']} data-parent={item.id}>
               <a href={`#${item.id}`} class="ds-sidenav-btn" aria-current={i === 0 ? 'location' : undefined}>
                 {item.label}
               </a>
+              {item.children && (
+                <div class="toc-sub-wrap">
+                  <ul class="toc-sub">
+                    {item.children.map((c) => (
+                      <li>
+                        <a href={`#${c.id}`} class="toc-sub-link" data-parent={item.id}>
+                          {c.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </li>
           ))
         }
@@ -73,12 +86,20 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     const setCurrent = (id: string) => {
       if (id === currentId) return;
       currentId = id;
+      // Which week (or other top item) owns the current section
+      const leaf = links.find((a) => a.hash === `#${id}`);
+      const parentId = leaf?.dataset.parent || id;
+      document.querySelectorAll<HTMLElement>('.toc-list > li').forEach((li) =>
+        li.classList.toggle('is-open', li.dataset.parent === parentId),
+      );
       links.forEach((a) => {
-        const on = a.hash === `#${id}`;
+        const isSub = a.classList.contains('toc-sub-link');
+        // A week stays highlighted while one of its days is in view
+        const on = isSub ? a.hash === `#${id}` : a.hash === `#${parentId}`;
         if (on) a.setAttribute('aria-current', 'location');
         else a.removeAttribute('aria-current');
         // In the horizontal tab bar, scroll the active tab into view
-        if (on && list && list.scrollWidth > list.clientWidth) {
+        if (on && !isSub && list && list.scrollWidth > list.clientWidth) {
           const pad = parseInt(getComputedStyle(list).paddingLeft) || 0;
           list.scrollTo({ left: a.offsetLeft - list.offsetLeft - pad, behavior: 'smooth' });
         }
@@ -110,7 +131,7 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     let frame = 0;
 
     const arrive = (section: HTMLElement) => {
-      const heading = section.querySelector<HTMLElement>('h2');
+      const heading = section.querySelector<HTMLElement>('h2, h3');
       if (!heading) return;
       heading.classList.remove('is-arriving');
       void heading.offsetWidth; // restart the animation if it is already running
@@ -204,6 +225,48 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
 
   /* Items are the Design System's Side Navigation Button (.ds-sidenav-btn) */
 
+  /* Sub-menu (e.g. the days of a week): slides open under the active item */
+  .toc-sub-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .is-open > .toc-sub-wrap {
+    grid-template-rows: 1fr;
+  }
+  .toc-sub {
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0 0 0 14px;
+    list-style: none;
+  }
+  .toc-sub-link {
+    display: block;
+    padding: 6px 12px;
+    border-left: 1px solid var(--divider);
+    color: var(--dark-grey);
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc-sub-link:hover {
+    color: var(--black);
+  }
+  .toc-sub-link[aria-current] {
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+  .is-open > .toc-sub-wrap .toc-sub {
+    padding-block: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .toc-sub-wrap {
+      transition: none;
+    }
+  }
+
   .article {
     min-width: 0;
   }
@@ -233,7 +296,8 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
   }
 
   /* Article content styles (sections come from the page) */
-  .article :global(section) {
+  .article :global(section),
+  .article :global([id]) {
     scroll-margin-top: calc(var(--header-h, 80px) + var(--toc-h, 0px) + 24px);
   }
 
@@ -354,6 +418,11 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
     }
 
     .toc-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* No day sub-menus in the horizontal tab bar */
+    .toc-sub-wrap {
       display: none;
     }
 

@@ -99,12 +99,12 @@ export const projects: Project[] = [
   },
   {
     title: 'Daily Pages',
-    tags: 'B2C, Self Project',
+    tags: 'B2C, AI, Journaling, Self Growth',
     filters: ['Solo Projects'],
     summary: 'Journaling prompt generator and digital Journal',
     slug: 'daily-pages',
     sticker: 'Dear diary…',
-    content: 'lkp-ai-summary', // placeholder until this case study is written
+    content: 'daily-pages',
     image: '/projects/daily-pages.webp',
   },
   {
