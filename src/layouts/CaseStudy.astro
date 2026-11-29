@@ -53,9 +53,9 @@ const { title, description, tags, toc, protected: isProtected = false, badge } =
       <header class="intro-head">
         <h1 class="H2">{title}</h1>
         <ul class="tags" aria-label="Tags">
+          {badge && <li><Label variant="secondary">{badge}</Label></li>}
           {tags.map((t) => <li><Label>{t}</Label></li>)}
         </ul>
-        {badge && <Label variant="primary">{badge}</Label>}
       </header>
       <slot />
     </article>
