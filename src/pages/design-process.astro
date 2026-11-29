@@ -10,8 +10,24 @@ const img = (name: string) => `${base}/design-process/${name}.webp`;
 const toc = [
   { id: 'description', label: 'Description' },
   { id: 'my-process', label: 'My process' },
-  { id: 'idea-1', label: 'Idea 1' },
-  { id: 'idea-2', label: 'Idea 2' },
+  {
+    id: 'idea-1',
+    label: 'Idea 1',
+    children: [
+      { id: 'idea1-observe', label: 'Phase 1: Observe' },
+      { id: 'idea1-identify', label: 'Phase 2: Identify' },
+      { id: 'idea1-prioritize', label: 'Phase 3: Prioritize' },
+      { id: 'idea1-act', label: 'Phase 4: Act' },
+    ],
+  },
+  {
+    id: 'idea-2',
+    label: 'Idea 2',
+    children: [
+      { id: 'idea2-prioritize', label: 'Phase 3: Prioritize' },
+      { id: 'idea2-act', label: 'Phase 4: Act' },
+    ],
+  },
 ];
 
 const steps = [
@@ -73,7 +89,7 @@ const steps = [
   <section id="idea-1">
     <h2 class="H3">Idea 1</h2>
 
-    <div class="step">
+    <div class="step" id="idea1-observe">
       <h3 class="b1-bold">Phase 1: Observe</h3>
       <p class="b2">
         This phase consists simply in getting awareness on how the the product is working and which are the main flows the
@@ -82,7 +98,7 @@ const steps = [
       <img class="figure" src={img('flow-current')} alt="The current Radins user flow, from the code list to the Converse shop" width="1800" height="1341" loading="lazy" />
     </div>
 
-    <div class="step">
+    <div class="step" id="idea1-identify">
       <h3 class="b1-bold">Phase 2: Identify</h3>
       <div class="prose b2">
         <p>
@@ -113,7 +129,7 @@ const steps = [
       </div>
     </div>
 
-    <div class="step">
+    <div class="step" id="idea1-prioritize">
       <h3 class="b1-bold">Phase 3: Prioritize (Idea 1)</h3>
       <div class="prose b2">
         <p>Copy the code directly from the first screen.</p>
@@ -126,7 +142,7 @@ const steps = [
       <img class="figure" src={img('idea1-before-after')} alt="The code pop-up and the list page: copying the code and going to the shop both happen in the pop-up" width="1800" height="890" loading="lazy" />
     </div>
 
-    <div class="step">
+    <div class="step" id="idea1-act">
       <h3 class="b1-bold">Phase 4: Act</h3>
       <p class="b2">
         Day 4 was dominated by one big feature — turning the blank Stats page into one of the most visually rich sections
@@ -215,7 +231,7 @@ const steps = [
   <section id="idea-2">
     <h2 class="H3">Idea 2</h2>
 
-    <div class="step">
+    <div class="step" id="idea2-prioritize">
       <h3 class="b1-bold">Phase 3: Prioritize (Idea 2)</h3>
       <div class="prose b2">
         <p>
@@ -230,7 +246,7 @@ const steps = [
       <img class="figure" src={img('idea2-tabs')} alt="The four filter tabs of the current page all lead to the same list structure" width="1800" height="890" loading="lazy" />
     </div>
 
-    <div class="step">
+    <div class="step" id="idea2-act">
       <h3 class="b1-bold">Phase 4: Act</h3>
       <h4 class="sub b2">Initial Options</h4>
       <img class="figure" src={img('idea2-options')} alt="Wireframes: current status, tiles layout and re-ordered layout" width="1800" height="890" loading="lazy" />
