@@ -19,6 +19,7 @@ export interface Project {
   sticker?: string;
   /** Show the case study behind a password (see scripts/protect.mjs) */
   protected?: boolean;
+  badge?: string;
 }
 
 export const projects: Project[] = [
@@ -105,6 +106,7 @@ export const projects: Project[] = [
     slug: 'daily-pages',
     sticker: 'Dear diary…',
     content: 'daily-pages',
+    badge: 'Solo project',
     image: '/projects/daily-pages.webp',
   },
   {

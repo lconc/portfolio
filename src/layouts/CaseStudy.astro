@@ -11,9 +11,11 @@ interface Props {
   toc: { id: string; label: string; children?: { id: string; label: string }[] }[];
   /** Encrypt the page behind a password (see scripts/protect.mjs) */
   protected?: boolean;
+  /** Optional highlighted label shown above the tags, e.g. "Solo project" */
+  badge?: string;
 }
 
-const { title, description, tags, toc, protected: isProtected = false } = Astro.props;
+const { title, description, tags, toc, protected: isProtected = false, badge } = Astro.props;
 ---
 
 <Base title={`${title} — Luca Concetti`} description={description} active="projects">
@@ -53,6 +55,7 @@ const { title, description, tags, toc, protected: isProtected = false } = Astro.
         <ul class="tags" aria-label="Tags">
           {tags.map((t) => <li><Label>{t}</Label></li>)}
         </ul>
+        {badge && <Label variant="primary">{badge}</Label>}
       </header>
       <slot />
     </article>
