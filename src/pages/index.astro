@@ -20,7 +20,8 @@ const fan = [
 const stats = [
   { value: 7, suffix: '+', label: 'years designing web, mobile and SaaS products' },
   { value: 25, suffix: 'M+', label: 'monthly active users at upday' },
-  { value: 800, suffix: 'K+', label: 'users in 6 months for Jaxon' },
+  { value: 85, suffix: '+', label: 'countries using the Veeva products I designed for' },
+  { value: 6, suffix: '', label: 'apps in 36 weeks, designed and shipped solo' },
 ];
 ---
 
@@ -296,7 +297,7 @@ const stats = [
   /* ── Numbers ── */
   .stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 32px;
     margin: 0;
     padding: 0;
@@ -317,6 +318,9 @@ const stats = [
   }
 
   @media (max-width: 1023px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .stat-value {
       font: var(--text-H3);
     }
