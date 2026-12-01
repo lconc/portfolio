@@ -11,12 +11,24 @@ interface Props {
     | 'handshake' | 'monitorSmartphone'
     | 'calendarCheck' | 'gauge'
     | 'fileSearch' | 'download'
-    | 'circleCheck' | 'atom' | 'component';
+    | 'circleCheck' | 'atom' | 'component'
+    // …or any other Lucide icon name (e.g. 'zap', 'gamepad-2'), read from lucide-static
+    | (string & {});
   title: string;
   caption?: string;
 }
 
 const { icon, title, caption } = Astro.props;
+
+// Icons not drawn below come straight from the Lucide package
+import fs from 'node:fs';
+import path from 'node:path';
+const builtIn = new Set(["scroll", "time", "nodes", "filters", "checklist", "layouts", "brain", "chart", "footprints", "minimize", "panel", "search", "sparkles", "unplug", "layers", "panelRight", "trending", "eye", "moveVertical", "users", "library", "repeat", "rocket", "backpack", "timer", "messages", "handshake", "monitorSmartphone", "calendarCheck", "gauge", "fileSearch", "download", "circleCheck", "atom", "component"]);
+const lucideFile = path.join(process.cwd(), 'node_modules/lucide-static/icons', `${icon}.svg`);
+const lucideInner =
+  !builtIn.has(icon) && /^[a-z0-9-]+$/.test(icon) && fs.existsSync(lucideFile)
+    ? fs.readFileSync(lucideFile, 'utf8').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
+    : null;
 ---
 
 <div class="stat">
@@ -98,6 +110,7 @@ const { icon, title, caption } = Astro.props;
     {icon === 'circleCheck' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>`} />}
     {icon === 'atom' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/>`} />}
     {icon === 'component' && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/>`} />}
+    {lucideInner && <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={lucideInner} />}
   </svg>
   </span>
   <div>
