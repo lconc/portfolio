@@ -436,6 +436,11 @@ const { title, description, tags, toc, protected: isProtected = false, badge, ac
     background: var(--figure-bg, #e9e9e9);
     border-radius: var(--medium);
   }
+  /* Hand-drawn sketches sit on white paper: outline them so they read as a card */
+  .article :global(.figure.sketch) {
+    background: #fff;
+    border: 1px solid var(--light-lgrey);
+  }
 
   /* Image with a caption underneath, right-aligned (Design System "caption") */
   .article :global(figure) {
