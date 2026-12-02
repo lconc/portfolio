@@ -70,7 +70,7 @@ const allProjects: Project[] = [
     image: '/projects/upday-news.webp',
   },
   {
-    title: 'upday - upday App',
+    title: 'upday - App',
     tags: 'B2C, News & Media, Onboarding, Personalization',
     filters: ['B2C', 'Mobile'],
     summary:
