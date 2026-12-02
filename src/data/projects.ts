@@ -79,7 +79,6 @@ const allProjects: Project[] = [
     sticker: 'Swipe right on news',
     content: 'upday-app',
     image: '/projects/upday-app.webp',
-    draft: true,
   },
   {
     title: 'Packsense',
