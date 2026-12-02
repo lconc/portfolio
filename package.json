@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/vault.mjs unlock && astro build && node scripts/protect.mjs",
+    "build": "node scripts/vault.mjs unlock && astro build && node scripts/drafts.mjs && node scripts/protect.mjs",
     "preview": "astro preview",
     "vault:lock": "node scripts/vault.mjs lock",
     "vault:unlock": "node scripts/vault.mjs unlock"

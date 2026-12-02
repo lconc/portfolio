@@ -20,9 +20,11 @@ export interface Project {
   /** Show the case study behind a password (see scripts/protect.mjs) */
   protected?: boolean;
   badge?: string;
+  /** Work in progress: left out of the live site; built only when SHOW_DRAFTS=1 (see scripts/drafts.mjs) */
+  draft?: boolean;
 }
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     title: 'Link Key People - AI Summary',
     tags: 'B2B, SaaS, Healthcare',
@@ -77,6 +79,7 @@ export const projects: Project[] = [
     sticker: 'Swipe right on news',
     content: 'upday-app',
     image: '/projects/upday-app.webp',
+    draft: true,
   },
   {
     title: 'Packsense',
@@ -184,3 +187,6 @@ export const projects: Project[] = [
     image: '/projects/lka-key-contacts.webp',
   },
 ];
+
+const showDrafts = process.env.SHOW_DRAFTS === '1';
+export const projects: Project[] = allProjects.filter((p) => showDrafts || !p.draft);
