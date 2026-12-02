@@ -126,6 +126,13 @@ const stats = [
     desktop.addEventListener('change', () => setOpen(false));
   }
 
+  // ── Stickers: mark each as landed after its entrance (or on first touch) ──
+  document.querySelectorAll<HTMLElement>('.stat').forEach((card) => {
+    const land = () => card.classList.add('landed');
+    card.addEventListener('animationend', (e) => e.animationName.endsWith('stick') && land());
+    card.addEventListener('pointerenter', land, { once: true });
+  });
+
   // ── Numbers count up once ─────────────────────────────────────────────
   const counters = document.querySelectorAll<HTMLElement>('.stat-value[data-count]');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -327,7 +334,14 @@ const stats = [
     animation-delay: calc(var(--i) * 110ms + 150ms);
   }
 
-  .stat:hover {
+  /* Once a sticker has landed its entrance animation is dropped,
+     so leaving the hover can't replay it (it used to vanish and drop in again) */
+  .stat.landed {
+    animation: none;
+  }
+
+  .stat:hover,
+  .stat.landed:hover {
     transform: translateY(-6px) rotate(0deg) scale(1.03);
     box-shadow: 0 20px 40px rgb(0 0 0 / 0.16);
     animation: wiggle 480ms ease-in-out both;
@@ -372,7 +386,8 @@ const stats = [
 
   @media (prefers-reduced-motion: reduce) {
     .stat,
-    .stat:hover {
+    .stat:hover,
+    .stat.landed:hover {
       animation: none;
       transition: none;
     }
