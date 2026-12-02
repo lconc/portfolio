@@ -71,7 +71,7 @@ const allProjects: Project[] = [
   },
   {
     title: 'upday - App',
-    tags: 'B2C, News & Media, Onboarding, Personalization',
+    tags: 'B2C, News & Media, News Aggregator',
     filters: ['B2C', 'Mobile'],
     summary:
       'Redesigned the upday news app for Samsung devices: a swipe-based onboarding that learns your interests in 8 cards, and a personal feed that mixes articles, stories, topic collections and polls.',
