@@ -20,35 +20,21 @@
 }
 .ds-btn--big { padding: 16px 20px; font: var(--text-b1); }
 .ds-btn--small { padding: 12px 16px; font: var(--text-b2); }
-/* Catchy states: lift + a shine sweep on hover, press on click, icon nudges */
+/* Catchy states: lift + glow on hover, press on click, icon nudges */
 .ds-btn {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
   transition:
     transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 200ms ease,
     background-color 200ms ease;
-}
-.ds-btn::after {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 -60%;
-  z-index: -1;
-  width: 50%;
-  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.35), transparent);
-  transform: skewX(-20deg);
-  pointer-events: none;
 }
 .ds-btn:hover,
 .ds-btn.is-hover {
   transform: translateY(-3px);
-}
-.ds-btn:hover::after,
-.ds-btn.is-hover::after {
-  animation: ds-btn-shine 700ms ease;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--light-primary) 40%, transparent);
 }
 .ds-btn:active {
   transform: translateY(0) scale(0.97);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--light-primary) 30%, transparent);
 }
 .ds-btn__icon {
   display: inline-flex;
@@ -61,11 +47,6 @@
 .ds-btn:hover .ds-btn__icon--download,
 .ds-btn.is-hover .ds-btn__icon--download {
   animation: ds-btn-drop 600ms ease;
-}
-@keyframes ds-btn-shine {
-  to {
-    left: 120%;
-  }
 }
 @keyframes ds-btn-drop {
   40% {
@@ -84,8 +65,6 @@
   .ds-btn.is-hover {
     transform: none;
   }
-  .ds-btn:hover::after,
-  .ds-btn.is-hover::after,
   .ds-btn:hover .ds-btn__icon--download {
     animation: none;
   }
