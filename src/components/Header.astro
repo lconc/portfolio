@@ -131,35 +131,45 @@ const items = [
     list-style: none;
   }
 
-  /* Lab: a small terminal button, the same in light and dark theme */
+  /* Lab: a small terminal button. White in the light theme, dark in the dark theme */
   .menu :global(.menu-lab) {
+    --lab-bg: #ffffff;
+    --lab-text: #121212;
+    --lab-border: #12121233;
+    --lab-green: #12a150;
+    --lab-glow: #12a15033;
+
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 6px 12px;
     font: 700 14px/1.5 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-    color: #e8eaed;
-    background: #0b0d10;
-    border: 1px solid #0b0d10;
+    color: var(--lab-text);
+    background: var(--lab-bg);
+    border: 1px solid var(--lab-border);
     border-radius: 8px;
     text-decoration: none;
     transition:
       border-color 150ms ease,
       box-shadow 150ms ease;
   }
+  :global([data-theme='dark']) .menu :global(.menu-lab) {
+    --lab-bg: #0b0d10;
+    --lab-text: #e8eaed;
+    --lab-border: #ffffff2e;
+    --lab-green: #7cf29a;
+    --lab-glow: #7cf29a55;
+  }
   .menu :global(.menu-lab:hover),
   .menu :global(.menu-lab[aria-current='page']) {
-    color: #e8eaed;
+    color: var(--lab-text);
     text-decoration: none;
-    border-color: #7cf29a;
-    box-shadow: 0 0 16px #7cf29a55;
-  }
-  :global([data-theme='dark']) .menu :global(.menu-lab) {
-    border-color: #ffffff2e;
+    border-color: var(--lab-green);
+    box-shadow: 0 0 16px var(--lab-glow);
   }
   .lab-ps,
   .lab-cursor {
-    color: #7cf29a;
+    color: var(--lab-green);
   }
   .lab-cursor {
     margin-left: -4px;
