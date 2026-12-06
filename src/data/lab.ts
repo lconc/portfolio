@@ -11,9 +11,9 @@ export interface LabApp {
 }
 
 export const labApps: LabApp[] = [
-  { slug: 'mckp', name: 'MCKP', blurb: 'Device mockups from a prompt', url: 'https://mckp.lucaconcetti.workers.dev', image: '/projects/mckp.webp' },
+  { slug: 'mckp', name: 'MCKP', blurb: 'Device mockups from a prompt', url: 'https://mckp.lucaconcetti.workers.dev', image: '/lab/mckp.webp' },
   { slug: 'lacebase', name: 'Lacebase', blurb: 'Running shoe tracker and advisor', url: 'https://lacebase.lucaconcetti.workers.dev', image: '/lab/lacebase.webp' },
-  { slug: 'dailypages', name: 'Daily Pages', blurb: 'One journaling prompt a day', url: 'https://dailypages.lucaconcetti.workers.dev', image: '/projects/daily-pages.webp' },
-  { slug: 'packsense', name: 'Packsense', blurb: 'Packing lists that know your gear', url: 'https://packsense.lucaconcetti.workers.dev', image: '/projects/packsense.webp' },
-  { slug: 'budgetzilla', name: 'Budgetzilla', blurb: 'Your budget as a daily allowance', url: 'https://budgetzilla.lucaconcetti.workers.dev', image: '/projects/budgetzilla.webp' },
+  { slug: 'dailypages', name: 'Daily Pages', blurb: 'One journaling prompt a day', url: 'https://dailypages.lucaconcetti.workers.dev', image: '/lab/dailypages.webp' },
+  { slug: 'packsense', name: 'Packsense', blurb: 'Packing lists that know your gear', url: 'https://packsense.lucaconcetti.workers.dev', image: '/lab/packsense.webp' },
+  { slug: 'budgetzilla', name: 'Budgetzilla', blurb: 'Your budget as a daily allowance', url: 'https://budgetzilla.lucaconcetti.workers.dev', image: '/lab/budgetzilla.webp' },
 ];
