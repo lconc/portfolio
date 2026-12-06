@@ -12,6 +12,12 @@ const drafts = blocks
   .map((b) => ({ slug: b.match(/slug:\s*'([^']+)'/)?.[1], content: b.match(/content:\s*'([^']+)'/)?.[1] }))
   .filter((d) => d.slug);
 
+// Draft pages (not projects): left out of the live site until they're ready
+for (const page of ['lab']) {
+  fs.rmSync(`dist/${page}`, { recursive: true, force: true });
+  console.log(`drafts: left out /${page}`);
+}
+
 for (const { slug, content } of drafts) {
   fs.rmSync(`dist/case-studies/${content}`, { recursive: true, force: true });
   fs.rmSync(`dist/projects/${slug}.webp`, { force: true });

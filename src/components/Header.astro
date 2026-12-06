@@ -16,8 +16,9 @@ const items = [
   { id: 'process', label: 'Design Process', href: `${base}/design-process` },
   { id: 'about', label: 'About', href: `${base}/about` },
   { id: 'posters', label: 'Posters', href: `${base}/posters` },
-  { id: 'lab', label: 'Lab', href: `${base}/lab` },
-];
+  // Draft: hidden on the live site until it's ready; SHOW_DRAFTS=1 builds it (see scripts/drafts.mjs)
+  { id: 'lab', label: 'Lab', href: `${base}/lab`, draft: true },
+].filter((item) => process.env.SHOW_DRAFTS === '1' || !item.draft);
 ---
 
 <header class="header">
