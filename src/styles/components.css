@@ -9,7 +9,7 @@
   box-sizing: border-box;
   margin: 0;
   border: 1px solid var(--light-primary);
-  border-radius: var(--standard);
+  border-radius: var(--medium);
   background: var(--light-primary);
   color: var(--light-white);
   font-family: var(--font-arial);
