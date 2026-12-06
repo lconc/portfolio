@@ -13,7 +13,7 @@ const drafts = blocks
   .filter((d) => d.slug);
 
 // Draft pages (not projects): left out of the live site until they're ready
-for (const page of ['lab']) {
+for (const page of []) {
   fs.rmSync(`dist/${page}`, { recursive: true, force: true });
   console.log(`drafts: left out /${page}`);
 }

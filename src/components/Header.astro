@@ -15,9 +15,9 @@ const items = [
   { id: 'projects', label: 'Selected Projects', href: `${base}/projects` },
   { id: 'process', label: 'Design Process', href: `${base}/design-process` },
   { id: 'about', label: 'About', href: `${base}/about` },
-  // Draft: hidden on the live site until it's ready; SHOW_DRAFTS=1 builds it (see scripts/drafts.mjs).
   // Styled as a small terminal button so it stands out from the other items.
-  { id: 'lab', label: 'Lab', href: `${base}/lab`, draft: true, highlight: true },
+  // Add draft: true to hide an item on the live site (SHOW_DRAFTS=1 builds it).
+  { id: 'lab', label: 'Lab', href: `${base}/lab`, highlight: true },
   { id: 'posters', label: 'Posters', href: `${base}/posters` },
 ].filter((item) => process.env.SHOW_DRAFTS === '1' || !item.draft);
 ---
