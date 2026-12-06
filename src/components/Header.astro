@@ -13,10 +13,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Pages not built yet point to "#" until they exist.
 const items = [
   { id: 'projects', label: 'Selected Projects', href: `${base}/projects` },
-  // Draft: hidden on the live site until it's ready; SHOW_DRAFTS=1 builds it (see scripts/drafts.mjs)
-  { id: 'lab', label: 'Lab', href: `${base}/lab`, draft: true },
   { id: 'process', label: 'Design Process', href: `${base}/design-process` },
   { id: 'about', label: 'About', href: `${base}/about` },
+  // Draft: hidden on the live site until it's ready; SHOW_DRAFTS=1 builds it (see scripts/drafts.mjs).
+  // Styled as a small terminal button so it stands out from the other items.
+  { id: 'lab', label: 'Lab', href: `${base}/lab`, draft: true, highlight: true },
   { id: 'posters', label: 'Posters', href: `${base}/posters` },
 ].filter((item) => process.env.SHOW_DRAFTS === '1' || !item.draft);
 ---
@@ -29,9 +30,17 @@ const items = [
       {
         items.map((item) => (
           <li>
-            <MenuItem href={item.href} selected={item.id === active}>
-              {item.label}
-            </MenuItem>
+            {item.highlight ? (
+              <MenuItem href={item.href} selected={item.id === active} class="menu-lab">
+                <span class="lab-ps" aria-hidden="true">&gt;</span>
+                {item.label}
+                <span class="lab-cursor" aria-hidden="true">_</span>
+              </MenuItem>
+            ) : (
+              <MenuItem href={item.href} selected={item.id === active}>
+                {item.label}
+              </MenuItem>
+            )}
           </li>
         ))
       }
@@ -122,6 +131,51 @@ const items = [
     list-style: none;
   }
 
+  /* Lab: a small terminal button, the same in light and dark theme */
+  .menu :global(.menu-lab) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font: 700 14px/1.5 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    color: #e8eaed;
+    background: #0b0d10;
+    border: 1px solid #0b0d10;
+    border-radius: 8px;
+    text-decoration: none;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .menu :global(.menu-lab:hover),
+  .menu :global(.menu-lab[aria-current='page']) {
+    color: #e8eaed;
+    text-decoration: none;
+    border-color: #7cf29a;
+    box-shadow: 0 0 16px #7cf29a55;
+  }
+  :global([data-theme='dark']) .menu :global(.menu-lab) {
+    border-color: #ffffff2e;
+  }
+  .lab-ps,
+  .lab-cursor {
+    color: #7cf29a;
+  }
+  .lab-cursor {
+    margin-left: -4px;
+    animation: lab-blink 1.1s steps(1) infinite;
+  }
+  @keyframes lab-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lab-cursor {
+      animation: none;
+    }
+  }
+
   .menu-toggle {
     display: none;
     align-items: center;
@@ -186,6 +240,14 @@ const items = [
       display: flex;
       justify-content: flex-start;
       padding: 14px 0;
+    }
+
+    /* Lab keeps its button size in the mobile menu */
+    .menu :global(.menu-lab) {
+      display: inline-flex;
+      width: fit-content;
+      margin: 6px 0;
+      padding: 6px 12px;
     }
   }
 </style>
