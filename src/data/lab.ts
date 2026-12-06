@@ -12,7 +12,6 @@ export interface LabApp {
 
 export const labApps: LabApp[] = [
   { slug: 'mckp', name: 'MCKP', blurb: 'Device mockups from a prompt', url: 'https://mckp.lucaconcetti.workers.dev', image: '/projects/mckp.webp' },
-  { slug: 'manifest-ar', name: 'Manifest', blurb: 'Point your camera at a poster, it comes alive', url: 'https://manifest-ar.lucaconcetti.workers.dev', image: '/posters/houses-in-motion.webp', fit: 'contain' },
   { slug: 'lacebase', name: 'Lacebase', blurb: 'Running shoe tracker and advisor', url: 'https://lacebase.lucaconcetti.workers.dev', image: '/lab/lacebase.webp' },
   { slug: 'dailypages', name: 'Daily Pages', blurb: 'One journaling prompt a day', url: 'https://dailypages.lucaconcetti.workers.dev', image: '/projects/daily-pages.webp' },
   { slug: 'packsense', name: 'Packsense', blurb: 'Packing lists that know your gear', url: 'https://packsense.lucaconcetti.workers.dev', image: '/projects/packsense.webp' },
