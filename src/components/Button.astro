@@ -3,13 +3,17 @@
 // Renders a link when `href` is set, otherwise a <button>.
 interface Props {
   size?: 'small' | 'big';
+  /** Optional Lucide icon after the label; it nudges on hover */
+  icon?: string;
   href?: string;
   type?: 'button' | 'submit';
   class?: string;
   [key: string]: unknown;
 }
 
-const { size = 'small', href, type = 'button', class: extra, ...attrs } = Astro.props;
+import Icon from './Icon.astro';
+
+const { size = 'small', icon, href, type = 'button', class: extra, ...attrs } = Astro.props;
 const Tag = href ? 'a' : 'button';
 ---
 
@@ -19,5 +23,10 @@ const Tag = href ? 'a' : 'button';
   type={href ? undefined : type}
   {...attrs}
 >
-  <slot />
+  <span class="ds-btn__label"><slot /></span>
+  {icon && (
+    <span class:list={['ds-btn__icon', `ds-btn__icon--${icon}`]} aria-hidden="true">
+      <Icon name={icon} size={size === 'big' ? 20 : 16} />
+    </span>
+  )}
 </Tag>
