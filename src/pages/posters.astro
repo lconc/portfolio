@@ -44,12 +44,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     padding: 24px var(--page-x) 32px;
     border-bottom: 1px solid var(--black);
   }
+  /* Body 1 */
   .intro-text {
-    max-width: 500px;
+    max-width: 640px;
     margin: 0;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.15;
+    font: var(--text-b1);
   }
   .grid {
     display: grid;
@@ -89,9 +88,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     }
     .intro {
       padding-top: 16px;
-    }
-    .intro-text {
-      font-size: 20px;
     }
   }
 </style>

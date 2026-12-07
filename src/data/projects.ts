@@ -1,4 +1,4 @@
-// Projects shown on Selected Projects, in Figma order.
+// Projects shown on Case Studies, in Figma order.
 // `tags`    — the grey line under the title (shown as written)
 // `filters` — which filter chips the project appears under
 // `slug`    — page address: /projects/<slug>
