@@ -116,6 +116,18 @@ const allProjects: Project[] = [
     image: '/projects/jaxon.webp',
   },
   {
+    title: 'Lacebase',
+    tags: 'B2C, Running, Tracking, Advisor',
+    filters: ['B2C', 'Solo Project', 'Mobile'],
+    summary: 'Running shoe tracker and advisor',
+    slug: 'lacebase',
+    sticker: 'Retire your shoes on time',
+    content: 'lacebase',
+    badge: 'Solo project',
+    image: '/projects/lacebase.webp',
+    draft: true,
+  },
+  {
     title: 'Daily Pages',
     tags: 'B2C, AI, Journaling, Self Growth',
     filters: ['B2C', 'AI', 'Solo Project', 'Mobile'],
