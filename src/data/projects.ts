@@ -125,7 +125,6 @@ const allProjects: Project[] = [
     content: 'lacebase',
     badge: 'Solo project',
     image: '/projects/lacebase.webp',
-    draft: true,
   },
   {
     title: 'Daily Pages',
