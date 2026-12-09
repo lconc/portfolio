@@ -576,8 +576,13 @@ const { title, description, tags, toc, protected: isProtected = false, badge, ac
   .article :global(figure) {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     margin: 0;
+  }
+
+  /* Text that follows an image keeps its distance (same 12px as text above an image) */
+  .article :global(:is(img, video, iframe, figure, .figures, .figures-2) + :is(.prose, p, h3, ul)) {
+    margin-top: 12px;
   }
 
   .article :global(figcaption) {
