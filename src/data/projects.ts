@@ -118,7 +118,7 @@ const allProjects: Project[] = [
   {
     title: 'Lacebase',
     tags: 'B2C, Running, Tracking, Advisor',
-    filters: ['B2C', 'Solo Project', 'Mobile'],
+    filters: ['B2C', 'AI', 'Solo Project', 'Mobile'],
     summary: 'Website for first time runners, helping with shoes and plans',
     slug: 'lacebase',
     sticker: 'Retire your shoes on time',
