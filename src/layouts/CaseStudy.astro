@@ -84,6 +84,69 @@ const { title, description, tags, toc, protected: isProtected = false, badge, ac
 </Base>
 
 <script>
+  // ── Scroll reveal: text fades and rises in as it enters the screen ────
+  // Runs again after a protected page is unlocked, for the text it reveals.
+  {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const SELECTOR = '.article :is(h2, h3, p, li, .block, .stat, .ds-label)';
+    const io =
+      'IntersectionObserver' in window && !calm.matches
+        ? new IntersectionObserver(
+            (entries) => {
+              let n = 0;
+              for (const e of entries) {
+                if (!e.isIntersecting) continue;
+                const el = e.target as HTMLElement;
+                el.style.setProperty('--rv-delay', `${Math.min(n++, 6) * 70}ms`);
+                el.classList.add('in');
+                io?.unobserve(el);
+              }
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
+          )
+        : null;
+
+    const setup = () => {
+      if (!io) return;
+      document.documentElement.classList.add('reveal-on');
+      document.querySelectorAll<HTMLElement>(SELECTOR).forEach((el) => {
+        // Only the outermost match animates (no double fades), and nothing in the image viewer
+        if (el.classList.contains('rv') || el.closest('.lightbox')) return;
+        if (el.parentElement?.closest(SELECTOR)) return;
+        el.classList.add('rv');
+        io.observe(el);
+      });
+    };
+
+    // Fast scrolls and sidebar jumps can skip past text: reveal anything already above the fold line
+    let ticking = false;
+    const catchUp = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.92;
+      document.querySelectorAll<HTMLElement>('.rv:not(.in)').forEach((el) => {
+        if (el.getBoundingClientRect().top < line) {
+          el.classList.add('in');
+          io?.unobserve(el);
+        }
+      });
+    };
+    if (io) {
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(catchUp);
+          }
+        },
+        { passive: true },
+      );
+    }
+
+    setup();
+    document.addEventListener('protected:unlocked', setup);
+  }
+
   // ── Lightbox: click an image to see it full screen (desktop only) ─────
   // Everything is looked up at click time: on protected pages the dialog only
   // exists after the page has been unlocked.
@@ -696,5 +759,19 @@ const { title, description, tags, toc, protected: isProtected = false, badge, ac
     .lightbox[open] {
       animation: none;
     }
+  }
+
+  /* Scroll reveal (set up by the script; without it, text simply shows) */
+  :global(html.reveal-on) .article :global(.rv) {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 600ms ease,
+      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--rv-delay, 0ms);
+  }
+  :global(html.reveal-on) .article :global(.rv.in) {
+    opacity: 1;
+    transform: none;
   }
 </style>
