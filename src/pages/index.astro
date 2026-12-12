@@ -895,20 +895,26 @@ const stats = [
       grid-template-rows: auto auto;
       align-content: center;
       gap: 20px;
-      padding-bottom: 40px;
+      padding-bottom: 24px;
     }
     .deck {
       order: 0;
       justify-self: center;
       /* As wide as fits while leaving room for the details below */
-      width: min(100%, calc((100svh - var(--header-h, 0px) - 360px) * 4 / 3));
+      width: min(100%, calc((100svh - var(--header-h, 0px) - 380px) * 4 / 3));
       border-radius: 20px;
     }
     .deck-card {
       border-radius: 20px;
     }
     .info {
+      order: 2;
+    }
+    /* Progress sits between the image and the title, right where the eye is */
+    .progress {
+      position: static;
       order: 1;
+      margin-bottom: -4px;
     }
     .info-title {
       font-size: 32px;
@@ -919,9 +925,6 @@ const stats = [
     }
     .info-tags {
       margin-bottom: 20px;
-    }
-    .progress {
-      bottom: 20px;
     }
     .stage:not(:global(.live)) .deck-card:not(:first-child) {
       transform: translateX(112%);
