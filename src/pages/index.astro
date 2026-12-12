@@ -75,7 +75,7 @@ const stats = [
               <Icon name={s.icon} size={20} />
             </span>
             <p class="stat-value H2" data-count={s.value} data-suffix={s.suffix}>{`${s.value}${s.suffix}`}</p>
-            <p class="b1">{s.label}</p>
+            <p class="stat-label b1">{s.label}</p>
           </li>
         ))
       }
@@ -197,7 +197,8 @@ const stats = [
     const items = [...(stage?.querySelectorAll<HTMLElement>('.info-item') ?? [])];
     const deck = [...(stage?.querySelectorAll<HTMLElement>('.deck-card') ?? [])];
     const fills = [...(stage?.querySelectorAll<HTMLElement>('.progress-fill') ?? [])];
-    const wide = matchMedia('(min-width: 768px)');
+    // Side-by-side layout; phones and portrait tablets stack image over details
+    const wide = matchMedia('(min-width: 1024px), (min-width: 768px) and (orientation: landscape)');
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const n = deck.length;
     let active = -1;
@@ -228,12 +229,13 @@ const stats = [
 
       deck.forEach((card, i) => {
         const local = p - i;
-        let y = 0, rot = 0, scale = 1, dim = 0;
+        let x = 0, y = 0, rot = 0, scale = 1, dim = 0;
         if (local < 0) {
           // The next card peeks in from below; the ones after it wait off-screen
           const e = Math.min(2, -local);
-          // On phones the details sit under the image, so waiting cards start further down
-          y = e * (wide.matches ? 115 : 200);
+          if (wide.matches) y = e * 115;
+          // Stacked layout: cards swipe in from the side, so they never cross the details below
+          else x = e * 112;
           rot = Math.min(1, e) * 7;
         } else {
           const e = Math.min(1, local);
@@ -242,6 +244,7 @@ const stats = [
           rot = -e * 3;
           dim = e;
         }
+        card.style.setProperty('--x', `${x}%`);
         card.style.setProperty('--y', `${y}%`);
         card.style.setProperty('--rot', `${rot}deg`);
         card.style.setProperty('--scale', String(scale));
@@ -553,16 +556,24 @@ const stats = [
 
   @media (max-width: 599px) {
     .stats {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
     .stat {
-      padding: 20px 16px;
+      padding: 16px 12px;
       align-items: center;
       text-align: center;
     }
+    .stat-icon {
+      margin-bottom: 4px;
+    }
     .stat-value {
       font: var(--text-H2);
+      font-size: clamp(30px, 9vw, 40px);
+    }
+    .stat-label {
+      font-size: 14px;
+      line-height: 1.35;
     }
   }
 
@@ -817,7 +828,7 @@ const stats = [
       box-shadow:
         0 30px 60px rgb(0 0 0 / 0.25),
         0 0 0 1px rgb(255 255 255 / 0.06);
-      transform: translateY(var(--y, 0%)) rotate(var(--rot, 0deg)) scale(var(--scale, 1));
+      transform: translate(var(--x, 0%), var(--y, 0%)) rotate(var(--rot, 0deg)) scale(var(--scale, 1));
       transition: box-shadow 300ms ease;
       will-change: transform;
     }
@@ -865,8 +876,20 @@ const stats = [
     }
   }
 
+  /* Large screens: give the image more of the width, capped by the screen height */
+  @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+    .pin {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+    .deck {
+      justify-self: end;
+      width: min(100%, calc((100vh - var(--header-h, 0px) - 160px) * 4 / 3));
+    }
+  }
+
   /* Phones: image on top, details below, same pinned scroll */
-  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference),
+    (max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
     .pin {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto auto;
@@ -876,6 +899,9 @@ const stats = [
     }
     .deck {
       order: 0;
+      justify-self: center;
+      /* As wide as fits while leaving room for the details below */
+      width: min(100%, calc((100svh - var(--header-h, 0px) - 360px) * 4 / 3));
       border-radius: 20px;
     }
     .deck-card {
@@ -898,7 +924,7 @@ const stats = [
       bottom: 20px;
     }
     .stage:not(:global(.live)) .deck-card:not(:first-child) {
-      transform: translateY(400%);
+      transform: translateX(112%);
     }
   }
 </style>
