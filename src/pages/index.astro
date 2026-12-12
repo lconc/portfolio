@@ -83,11 +83,7 @@ const stats = [
   </section>
 
   <!-- Scroll showcase: pinned on desktop, cards stack as you scroll; a plain list on phones -->
-  <section class="showcase" aria-labelledby="showcase-title" style={`--n: ${showcase.length}`}>
-    <div class="showcase-head" style={`--bg: ${showcase[0].bg}; --fg: ${showcase[0].fg}; --accent: ${showcase[0].accent}`}>
-      <h2 id="showcase-title" class="H2">Recent case studies</h2>
-      <a class="showcase-all b1" href={`${base}/projects`}>See all case studies →</a>
-    </div>
+  <section class="showcase" aria-label="Recent case studies" style={`--n: ${showcase.length}`}>
 
     <div class="stage">
       <div class="pin" style={`--bg: ${showcase[0].bg}; --fg: ${showcase[0].fg}; --accent: ${showcase[0].accent}`}>
@@ -217,7 +213,7 @@ const stats = [
     const frame = () => {
       queued = false;
       if (!stage || !pin || !n) return;
-      if (!wide.matches || calm.matches) {
+      if (calm.matches) {
         stage.classList.remove('live');
         deck.forEach((c) => c.removeAttribute('style'));
         return;
@@ -236,7 +232,8 @@ const stats = [
         if (local < 0) {
           // The next card peeks in from below; the ones after it wait off-screen
           const e = Math.min(2, -local);
-          y = e * 115;
+          // On phones the details sit under the image, so waiting cards start further down
+          y = e * (wide.matches ? 115 : 200);
           rot = Math.min(1, e) * 7;
         } else {
           const e = Math.min(1, local);
@@ -635,40 +632,7 @@ const stats = [
   .showcase {
     padding: clamp(48px, 6vw, 96px) 0 0;
   }
-  /* The heading opens the coloured stage: same background, no seam */
-  .showcase-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px 24px;
-    padding: clamp(56px, 7vw, 104px) var(--page-x) 0;
-    color: var(--fg);
-    background: var(--bg);
-  }
-  @media (max-width: 767px), (prefers-reduced-motion: reduce) {
-    .showcase-head {
-      padding-bottom: 32px;
-      color: inherit;
-      background: none;
-    }
-    .showcase-head .showcase-all {
-      color: var(--light-primary);
-    }
-  }
-  .showcase-head h2 {
-    margin: 0;
-  }
-  .showcase-all {
-    color: var(--accent);
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .showcase-all:hover {
-    text-decoration: underline;
-  }
-
-  /* Phones and reduced motion: a simple list, project by project */
+  /* Reduced motion: a simple list, project by project */
   .pin {
     display: grid;
     gap: 16px;
@@ -706,7 +670,7 @@ const stats = [
   .info-item {
     margin-bottom: 32px;
   }
-  @media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) {
     .info-item,
     .deck-card {
       opacity: 0;
@@ -780,8 +744,8 @@ const stats = [
     transform: translateX(4px);
   }
 
-  /* Desktop and tablet: pinned stage */
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  /* Pinned stage, on every screen size */
+  @media (prefers-reduced-motion: no-preference) {
     .stage {
       height: calc(var(--n) * 100vh + 50vh);
     }
@@ -898,6 +862,43 @@ const stats = [
     /* Before the script runs, show the first project */
     .stage:not(:global(.live)) .deck-card:not(:first-child) {
       transform: translateY(115%);
+    }
+  }
+
+  /* Phones: image on top, details below, same pinned scroll */
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    .pin {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      align-content: center;
+      gap: 28px;
+      padding-bottom: 40px;
+    }
+    .deck {
+      order: 0;
+      border-radius: 20px;
+    }
+    .deck-card {
+      border-radius: 20px;
+    }
+    .info {
+      order: 1;
+    }
+    .info-title {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .info-summary {
+      margin-bottom: 12px;
+    }
+    .info-tags {
+      margin-bottom: 20px;
+    }
+    .progress {
+      bottom: 20px;
+    }
+    .stage:not(:global(.live)) .deck-card:not(:first-child) {
+      transform: translateY(400%);
     }
   }
 </style>
