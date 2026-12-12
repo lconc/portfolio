@@ -897,15 +897,15 @@ const stats = [
       gap: 20px;
       padding-bottom: 24px;
     }
+    /* Single column: the image runs edge to edge */
     .deck {
       order: 0;
-      justify-self: center;
-      /* As wide as fits while leaving room for the details below */
-      width: min(100%, calc((100svh - var(--header-h, 0px) - 380px) * 4 / 3));
-      border-radius: 20px;
+      width: auto;
+      margin: 0 calc(-1 * var(--page-x));
     }
     .deck-card {
-      border-radius: 20px;
+      border-radius: 0;
+      box-shadow: none;
     }
     .info {
       order: 2;
