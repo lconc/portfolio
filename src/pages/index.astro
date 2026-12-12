@@ -897,15 +897,14 @@ const stats = [
       gap: 20px;
       padding-bottom: 24px;
     }
-    /* Single column: the image runs edge to edge */
+    /* Single column: stacked cards, only 8px from the screen edges */
     .deck {
       order: 0;
       width: auto;
-      margin: 0 calc(-1 * var(--page-x));
+      margin: 0 calc(8px - var(--page-x));
     }
     .deck-card {
-      border-radius: 0;
-      box-shadow: none;
+      border-radius: 16px;
     }
     .info {
       order: 2;
