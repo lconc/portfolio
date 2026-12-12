@@ -63,7 +63,7 @@ const stats = [
       </h1>
 
       <div class="actions">
-        <Button size="big" icon="arrow-right" href={`${base}/projects`}>Case studies</Button>
+        <Button size="big" icon="arrow-right" href={`${base}/projects`} class="hero-cta">See my case studies</Button>
       </div>
     </div>
 
@@ -84,7 +84,7 @@ const stats = [
 
   <!-- Scroll showcase: pinned on desktop, cards stack as you scroll; a plain list on phones -->
   <section class="showcase" aria-labelledby="showcase-title" style={`--n: ${showcase.length}`}>
-    <div class="showcase-head">
+    <div class="showcase-head" style={`--bg: ${showcase[0].bg}; --fg: ${showcase[0].fg}; --accent: ${showcase[0].accent}`}>
       <h2 id="showcase-title" class="H2">Recent case studies</h2>
       <a class="showcase-all b1" href={`${base}/projects`}>See all case studies →</a>
     </div>
@@ -603,23 +603,93 @@ const stats = [
     }
   }
 
+  /* Hero call to action: bigger, with an arrow that nudges and a ring that pulses now and then */
+  .actions :global(.hero-cta) {
+    position: relative;
+    padding: 20px 32px;
+    font-size: 20px;
+    font-weight: 700;
+    gap: 12px;
+  }
+  .actions :global(.hero-cta)::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--light-primary) 45%, transparent);
+    animation: cta-ring 3.2s ease-out 1.4s infinite;
+    pointer-events: none;
+  }
+  .actions :global(.hero-cta .ds-btn__icon) {
+    animation: cta-nudge 3.2s ease-in-out 1.4s infinite;
+  }
+  .actions :global(.hero-cta:hover .ds-btn__icon) {
+    animation: none;
+  }
+  @keyframes cta-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--light-primary) 45%, transparent);
+    }
+    45%,
+    100% {
+      box-shadow: 0 0 0 14px color-mix(in srgb, var(--light-primary) 0%, transparent);
+    }
+  }
+  @keyframes cta-nudge {
+    0%,
+    30%,
+    100% {
+      transform: none;
+    }
+    10%,
+    20% {
+      transform: translateX(6px);
+    }
+  }
+  @media (max-width: 599px) {
+    .actions :global(.hero-cta) {
+      padding: 16px 24px;
+      font-size: 18px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .actions :global(.hero-cta)::before,
+    .actions :global(.hero-cta .ds-btn__icon) {
+      animation: none;
+    }
+  }
+
   /* ── Scroll showcase ─────────────────────────────────────────────────── */
   .showcase {
     padding: clamp(48px, 6vw, 96px) 0 0;
   }
+  /* The heading opens the coloured stage: same background, no seam */
   .showcase-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 12px 24px;
-    padding: 0 var(--page-x) 32px;
+    padding: clamp(56px, 7vw, 104px) var(--page-x) 0;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  @media (max-width: 767px), (prefers-reduced-motion: reduce) {
+    .showcase-head {
+      padding-bottom: 32px;
+      color: inherit;
+      background: none;
+    }
+    .showcase-head .showcase-all {
+      color: var(--light-primary);
+    }
   }
   .showcase-head h2 {
     margin: 0;
   }
   .showcase-all {
     color: var(--accent);
+    font-weight: 700;
     text-decoration: none;
   }
   .showcase-all:hover {
