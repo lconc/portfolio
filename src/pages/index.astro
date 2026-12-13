@@ -30,12 +30,12 @@ const showcase = showcaseSlugs
 const allCard = { bg: '#161b3d', fg: '#eef0ff', accent: '#a9b4ff' };
 const others = projects.filter((p) => !showcaseSlugs.some((s) => s.slug === p.slug));
 // Three columns of thumbnails that drift past in opposite directions
-const allCols = [0, 1, 2].map((c) => others.filter((_, i) => i % 3 === c));
+const allCols = [0, 1, 2, 3].map((c) => others.filter((_, i) => i % 4 === c));
 const allFilters = [...new Set(projects.flatMap((p) => p.filters ?? []))].slice(0, 4);
 const slides = showcase.length + 1;
-// The scroll showcase (Lacebase, Packsense, Daily Pages + "Discover all case studies") is kept
-// here for later but hidden from the homepage. Set to true to bring it back.
-const SHOW_SHOWCASE = false;
+// Scroll showcase (Lacebase, Packsense, Daily Pages + "Discover all case studies").
+// Set to false to hide it from the homepage.
+const SHOW_SHOWCASE = true;
 
 // Results that count up on load: the final text is in the HTML, the script animates the number
 const stats = [
@@ -92,95 +92,88 @@ const stats = [
     </ul>
   </section>
 
-  <!-- Scroll showcase: pinned on desktop, cards stack as you scroll; a plain list on phones -->
+  <!-- Scroll showcase: full-bleed project backgrounds that cross-fade as you scroll -->
   {
     SHOW_SHOWCASE && (
-  <section class="showcase" aria-label="Recent case studies" style={`--n: ${slides}`}>
-
-    <div class="stage">
-      <div class="pin">
-        <ol class="info" aria-label="Case study details">
-          {
-            showcase.map((s, i) => (
-              <li
-                class:list={['info-item', { active: i === 0 }]}
-                data-bg={s.bg}
-                data-fg={s.fg}
-                data-accent={s.accent}
-              >
-                <p class="info-index b2">
-                  {String(i + 1).padStart(2, '0')} <span>/ {String(slides).padStart(2, '0')}</span>
-                </p>
-                <h3 class="info-title">{s.p.title}</h3>
-                <p class="info-summary b1">{s.p.summary}</p>
-                <ul class="info-tags" aria-label="Tags">
-                  {s.p.tags.split(',').map((t) => <li class="b2">{t.trim()}</li>)}
-                </ul>
-                <a class="info-link b1-bold" href={`${base}/projects/${s.p.slug}`}>
-                  Read the case study <span aria-hidden="true">→</span>
-                </a>
-              </li>
-            ))
-          }
-          <li class="info-item info-all" data-bg={allCard.bg} data-fg={allCard.fg} data-accent={allCard.accent}>
-            <p class="info-index b2">
-              {String(slides).padStart(2, '0')} <span>/ {String(slides).padStart(2, '0')}</span>
-            </p>
-            <h3 class="info-title">Discover all case studies</h3>
-            <p class="info-summary b1">
-              {projects.length} projects, from enterprise SaaS to solo side projects.
-            </p>
-            <ul class="info-tags" aria-label="Filters">
-              {allFilters.map((t) => <li class="b2">{t}</li>)}
-            </ul>
-            <a class="info-link b1-bold" href={`${base}/projects`}>
-              See all case studies <span aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ol>
-
-        <div class="deck">
-          {
-            showcase.map((s, i) => (
-              <a
-                class="deck-card"
-                href={`${base}/projects/${s.p.slug}`}
-                style={`--i: ${i}; --card-bg: ${s.bg}`}
-                aria-label={`${s.p.title} case study`}
-              >
-                <img src={`${base}/case-studies/${s.p.content}/hero.webp`} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
-              </a>
-            ))
-          }
-          <a
-            class="deck-card deck-all"
-            href={`${base}/projects`}
-            style={`--i: ${showcase.length}; --card-bg: ${allCard.bg}`}
-            aria-label="All case studies"
-          >
-            <span class="all-grid" aria-hidden="true">
+      <section class="showcase" aria-label="Recent case studies" style={`--n: ${slides}`}>
+        <div class="stage">
+          <div class="pin">
+            <div class="bgs" aria-hidden="true">
               {
-                allCols.map((col, c) => (
-                  <span class="all-col" style={`--dur: ${26 + c * 6}s`}>
-                    {[...col, ...col].map((p) => (
-                      <img src={`${base}${p.image}`} alt="" loading="lazy" />
-                    ))}
-                  </span>
+                showcase.map((s, i) => (
+                  <div class="bg" style={`--i: ${i}; background-color: ${s.bg}`}>
+                    <img
+                      src={`${base}/case-studies/${s.p.content}/hero.webp`}
+                      alt=""
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                    />
+                  </div>
                 ))
               }
-            </span>
-            <span class="all-badge b1-bold">
-              All {projects.length} case studies <span aria-hidden="true">→</span>
-            </span>
-          </a>
-        </div>
+              <div class="bg bg-all" style={`--i: ${showcase.length}; background-color: ${allCard.bg}`}>
+                <span class="all-grid">
+                  {
+                    allCols.map((col, c) => (
+                      <span class="all-col" style={`--dur: ${30 + c * 6}s`}>
+                        {[...col, ...col].map((p) => (
+                          <img src={`${base}${p.image}`} alt="" loading="lazy" />
+                        ))}
+                      </span>
+                    ))
+                  }
+                </span>
+              </div>
+            </div>
+            <div class="shade" aria-hidden="true" />
 
-        <div class="progress" aria-hidden="true">
-          {Array.from({ length: slides }, () => <span class="progress-bar"><span class="progress-fill"></span></span>)}
+            <div class="content">
+              <div class="progress" aria-hidden="true">
+                {Array.from({ length: slides }, () => (
+                  <span class="progress-bar">
+                    <span class="progress-fill" />
+                  </span>
+                ))}
+              </div>
+              <ol class="info" aria-label="Case study details">
+                {
+                  showcase.map((s, i) => (
+                    <li class:list={['info-item', { active: i === 0 }]}>
+                      <p class="info-index b2">
+                        {String(i + 1).padStart(2, '0')} <span>/ {String(slides).padStart(2, '0')}</span>
+                      </p>
+                      <h3 class="info-title">{s.p.title}</h3>
+                      <p class="info-summary b1">{s.p.summary}</p>
+                      <ul class="info-tags" aria-label="Tags">
+                        {s.p.tags.split(',').map((t) => (
+                          <li class="b2">{t.trim()}</li>
+                        ))}
+                      </ul>
+                      <a class="info-link b1-bold" href={`${base}/projects/${s.p.slug}`}>
+                        Read the case study <span aria-hidden="true">→</span>
+                      </a>
+                    </li>
+                  ))
+                }
+                <li class="info-item">
+                  <p class="info-index b2">
+                    {String(slides).padStart(2, '0')} <span>/ {String(slides).padStart(2, '0')}</span>
+                  </p>
+                  <h3 class="info-title">Discover all case studies</h3>
+                  <p class="info-summary b1">{projects.length} projects, from enterprise SaaS to solo side projects.</p>
+                  <ul class="info-tags" aria-label="Filters">
+                    {allFilters.map((t) => (
+                      <li class="b2">{t}</li>
+                    ))}
+                  </ul>
+                  <a class="info-link b1-bold" href={`${base}/projects`}>
+                    See all case studies <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              </ol>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
     )
   }
 </Base>
@@ -239,22 +232,25 @@ const stats = [
   }
 
   // ── Scroll showcase ───────────────────────────────────────────────────
-  // While the stage is pinned, scroll progress p runs 0 → n-1: card i slides up from
-  // below as p approaches i, then shrinks back as the next one arrives.
+  // While the stage is pinned, scroll progress p runs 0 → n-1. Each project's background
+  // fades and settles in over the previous one; the text switches at the half-way point.
   {
     const stage = document.querySelector<HTMLElement>('.showcase .stage');
     const pin = stage?.querySelector<HTMLElement>('.pin');
     const items = [...(stage?.querySelectorAll<HTMLElement>('.info-item') ?? [])];
-    const deck = [...(stage?.querySelectorAll<HTMLElement>('.deck-card') ?? [])];
+    const bgs = [...(stage?.querySelectorAll<HTMLElement>('.bg') ?? [])];
     const fills = [...(stage?.querySelectorAll<HTMLElement>('.progress-fill') ?? [])];
-    // Side-by-side layout; phones and portrait tablets stack image over details
-    const wide = matchMedia('(min-width: 1024px), (min-width: 768px) and (orientation: landscape)');
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    const n = deck.length;
+    const n = bgs.length;
     let active = -1;
     let queued = false;
 
     const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+    // Hold on each project for a while, then ease to the next
+    const ease = (t: number) => {
+      const k = clamp((t - 0.2) / 0.6, 0, 1);
+      return k * k * (3 - 2 * k);
+    };
     const header = document.querySelector<HTMLElement>('.header');
     const measure = () =>
       document.documentElement.style.setProperty('--header-h', `${header?.offsetHeight ?? 0}px`);
@@ -266,51 +262,24 @@ const stats = [
       if (!stage || !pin || !n) return;
       if (calm.matches) {
         stage.classList.remove('live');
-        deck.forEach((c) => c.removeAttribute('style'));
         return;
       }
       stage.classList.add('live');
       const r = stage.getBoundingClientRect();
       const head = header?.offsetHeight ?? 0;
-      // Side-by-side: the stage is only as tall as its content, so centre it in the space under the header
-      const pinTop = wide.matches
-        ? head + Math.max(0, (window.innerHeight - head - pin.offsetHeight) / 2)
-        : head;
-      pin.style.setProperty('--pin-top', `${pinTop}px`);
       const travel = Math.max(1, stage.offsetHeight - pin.offsetHeight);
-      const f = clamp((pinTop - r.top) / travel, 0, 1);
-      // A short hold at the start and the end
-      const p = clamp(f * (n - 1 + 0.5) - 0.25, 0, n - 1);
-      // Waiting cards sit just below the screen instead of peeking under the current one
-      let below = 115;
-      if (wide.matches && pin && deck[0]) {
-        const d = deck[0].parentElement!.getBoundingClientRect();
-        below = Math.max(115, ((window.innerHeight - d.top) / d.height) * 100 + 6);
-      }
+      const f = clamp((head - r.top) / travel, 0, 1);
+      const raw = f * (n - 1);
+      const p = Math.min(n - 1, Math.floor(raw) + ease(raw - Math.floor(raw)));
 
-      deck.forEach((card, i) => {
-        const local = p - i;
-        let x = 0, y = 0, rot = 0, scale = 1, dim = 0;
-        if (local < 0) {
-          // The next card peeks in from below; the ones after it wait off-screen
-          const e = Math.min(2, -local);
-          if (wide.matches) y = e * below;
-          // Stacked layout: cards swipe in from the side, so they never cross the details below
-          else x = e * 112;
-          rot = Math.min(1, e) * 7;
-        } else {
-          const e = Math.min(1, local);
-          y = -e * 7;
-          scale = 1 - e * 0.14;
-          rot = -e * 3;
-          dim = e;
-        }
-        card.style.setProperty('--x', `${x}%`);
-        card.style.setProperty('--y', `${y}%`);
-        card.style.setProperty('--rot', `${rot}deg`);
-        card.style.setProperty('--scale', String(scale));
-        card.style.setProperty('--dim', String(dim));
-        card.style.setProperty('--px', `${clamp(local, -1, 1) * -8}%`);
+      bgs.forEach((bg, i) => {
+        // 0 before its turn, 1 once it has fully arrived
+        const inn = i === 0 ? 1 : clamp(p - i + 1, 0, 1);
+        // How far past it we've scrolled, for a slow drift while it's on screen
+        const past = clamp(p - i, -1, 1);
+        bg.style.setProperty('--o', String(inn));
+        bg.style.setProperty('--s', String(1.14 - 0.1 * inn));
+        bg.style.setProperty('--ty', `${past * -3}%`);
       });
 
       fills.forEach((el, i) => el.style.setProperty('--fill', String(clamp(p - i + 1, 0, 1))));
@@ -330,49 +299,8 @@ const stats = [
     };
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
-
-    // Single column: size the image so image, bars, details and button always fit the screen
-    const deckBox = deck[0]?.parentElement as HTMLElement | undefined;
-    const infoBox = items[0]?.parentElement as HTMLElement | undefined;
-    const fit = () => {
-      if (!pin || !deckBox || !infoBox) return;
-      if (wide.matches || calm.matches) {
-        deckBox.style.removeProperty('width');
-        deckBox.style.removeProperty('margin');
-        return;
-      }
-      const cs = getComputedStyle(pin);
-      const padX = parseFloat(cs.paddingLeft);
-      const col = pin.clientWidth - padX * 2;
-      const full = col + Math.max(0, padX - 8) * 2;
-      const rest = infoBox.offsetHeight + 4 + parseFloat(cs.rowGap) * 2 + parseFloat(cs.paddingBottom) + 24;
-      const byHeight = ((pin.clientHeight - rest) * 4) / 3;
-      const w = Math.max(160, Math.min(full, byHeight));
-      deckBox.style.width = `${w}px`;
-      deckBox.style.margin = `0 ${(col - w) / 2}px`;
-    };
-    fit();
-    window.addEventListener('resize', fit);
-    window.addEventListener('load', fit);
-    wide.addEventListener('change', fit);
-    document.fonts?.ready.then(fit);
-    wide.addEventListener('change', queue);
+    calm.addEventListener('change', queue);
     frame();
-
-    // Phones / reduced motion: cards fade in as they enter
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add('seen');
-              io.unobserve(e.target);
-            }
-          }),
-        { threshold: 0.15 },
-      );
-      document.querySelectorAll('.showcase .info-item, .showcase .deck-card').forEach((el) => io.observe(el));
-    }
   }
 
   // ── Stickers: mark each as landed after its entrance (or on first touch) ──
@@ -723,77 +651,75 @@ const stats = [
   }
 
   /* ── Scroll showcase ─────────────────────────────────────────────────── */
-  /* Same colours as the rest of the page; only the cards carry project colours */
+  /* Full-bleed: each project's image fills the section, a dark shade keeps the text readable */
   .showcase {
-    --bg: var(--light-white);
-    --fg: var(--light-black);
-    --accent: var(--light-primary);
+    --fg: #fff;
     padding: 0;
   }
-  /* Reduced motion: a simple list, project by project */
   .pin {
-    display: grid;
-    gap: 16px;
-    padding: 0 var(--page-x) 64px;
-  }
-  .info,
-  .deck {
-    display: contents;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .info-item {
-    order: calc(var(--o, 0) * 2 + 1);
-  }
-  .deck-card {
-    display: block;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: min(720px, 90vh);
     overflow: hidden;
-    aspect-ratio: 4 / 3;
-    background: var(--card-bg);
-    border-radius: 20px;
+    color: var(--fg);
+    background: #111;
   }
-  .deck-card img {
+  .bgs {
+    position: absolute;
+    inset: 0;
+  }
+  .bg {
+    position: absolute;
+    inset: 0;
+    z-index: var(--i);
+    overflow: hidden;
+    opacity: var(--o, 0);
+  }
+  .bg:first-child {
+    opacity: var(--o, 1);
+  }
+  .bg img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transform: translateY(var(--ty, 0%)) scale(var(--s, 1.04));
+    will-change: transform;
   }
-  .info-item:nth-child(1) { order: 2; }
-  .info-item:nth-child(2) { order: 4; }
-  .info-item:nth-child(3) { order: 6; }
-  .deck-card:nth-child(1) { order: 1; }
-  .deck-card:nth-child(2) { order: 3; }
-  .deck-card:nth-child(3) { order: 5; }
-  .info-item:nth-child(4) { order: 8; }
-  .deck-card:nth-child(4) { order: 7; }
-
-  /* Closing card: a tilted wall of the other projects with a label on top */
-  .deck-all {
-    container-type: inline-size;
+  .shade {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.45) 45%, rgb(0 0 0 / 0.1) 100%),
+      linear-gradient(0deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0) 55%);
+  }
+  .content {
     position: relative;
-    display: grid;
-    place-items: center;
-    text-decoration: none;
+    z-index: 11;
+    padding: 48px var(--page-x) clamp(40px, 7vh, 72px);
   }
+
+  /* Closing slide: drifting columns of every other project */
   .all-grid {
     position: absolute;
-    inset: -12%;
+    inset: -20% -10%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 12px;
     align-items: start;
     transform: rotate(-8deg);
-    opacity: 0.9;
   }
   .all-col {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    animation: all-up var(--dur, 28s) linear infinite;
+    animation: all-up var(--dur, 30s) linear infinite;
   }
-  /* The middle column runs the other way */
-  .all-col:nth-child(2) {
+  .all-col:nth-child(even) {
     animation-direction: reverse;
   }
   .all-grid img {
@@ -802,6 +728,7 @@ const stats = [
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    transform: none;
   }
   /* Each column holds its thumbnails twice, so moving up by half loops seamlessly */
   @keyframes all-up {
@@ -812,75 +739,46 @@ const stats = [
       transform: translateY(calc(-50% - 6px));
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .all-col {
-      animation: none;
-    }
-  }
-  .all-badge {
-    position: relative;
-    z-index: 1;
-    padding: 0.75em 1.3em;
-    font-size: clamp(12px, 4.4cqi, 18px);
-    white-space: nowrap;
-    border-radius: 999px;
-    color: #161b3d;
-    background: #eef0ff;
-    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
-    transition: transform 200ms ease;
-  }
-  .deck-all:hover .all-badge {
-    transform: translateY(-3px);
+
+  .info {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .info-item {
-    margin-bottom: 32px;
+    grid-area: 1 / 1;
+    max-width: 560px;
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+    transition:
+      opacity 450ms ease,
+      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .info-item,
-    .deck-card {
-      opacity: 0;
-      transform: translateY(24px);
-      transition:
-        opacity 600ms ease,
-        transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .info-item:global(.seen),
-    .deck-card:global(.seen) {
-      opacity: 1;
-      transform: none;
-    }
+  .info-item.active {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 120ms;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .info-item,
-    .deck-card {
-      transition: none;
-      transform: none;
-    }
-  }
-  /* Reduced motion on wide screens: keep the list a readable width */
-  @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
-    .pin {
-      max-width: 720px;
-    }
-  }
-  .progress {
-    display: none;
-  }
-
   .info-index {
     margin: 0 0 8px;
     font-variant-numeric: tabular-nums;
   }
   .info-index span {
-    opacity: 0.55;
+    opacity: 0.6;
   }
   .info-title {
     margin: 0 0 12px;
-    font: var(--text-H3);
+    font: var(--text-H2);
+    font-size: clamp(36px, 5vw, 64px);
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.3);
   }
   .info-summary {
     margin: 0 0 16px;
     max-width: 44ch;
+    opacity: 0.92;
   }
   .info-tags {
     display: flex;
@@ -892,15 +790,23 @@ const stats = [
   }
   .info-tags li {
     padding: 4px 12px;
-    border: 1px solid currentColor;
+    border: 1px solid rgb(255 255 255 / 0.6);
     border-radius: 9999px;
-    opacity: 0.8;
+    backdrop-filter: blur(6px);
+    background: rgb(255 255 255 / 0.08);
   }
   .info-link {
     display: inline-flex;
     gap: 8px;
-    color: inherit;
+    padding: 12px 20px;
+    color: #111;
     text-decoration: none;
+    background: #fff;
+    border-radius: var(--medium);
+    transition: transform 200ms ease;
+  }
+  .info-link:hover {
+    transform: translateY(-2px);
   }
   .info-link span {
     transition: transform 200ms ease;
@@ -908,173 +814,76 @@ const stats = [
   .info-link:hover span {
     transform: translateX(4px);
   }
+  .progress {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .progress-bar {
+    width: 48px;
+    height: 4px;
+    overflow: hidden;
+    background: rgb(255 255 255 / 0.3);
+    border-radius: 9999px;
+  }
+  .progress-fill {
+    display: block;
+    height: 100%;
+    background: #fff;
+    transform: scaleX(var(--fill, 0));
+    transform-origin: left;
+  }
+  .progress-bar:first-child .progress-fill {
+    transform: scaleX(var(--fill, 1));
+  }
 
-  /* Pinned stage, on every screen size */
+  /* Pinned while you scroll through the projects */
   @media (prefers-reduced-motion: no-preference) {
     .stage {
-      height: calc(var(--n) * 80vh + 30vh);
-      /* Waiting cards sit below the screen; don't let them widen the page */
-      overflow-x: clip;
+      height: calc(var(--n) * 90vh);
     }
     .pin {
       position: sticky;
       top: var(--header-h, 0px);
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-content: start;
-      align-items: center;
-      gap: clamp(32px, 5vw, 80px);
-      /* As tall as its content; the script centres it on screen while it's pinned */
-      top: var(--pin-top, var(--header-h, 0px));
-      padding: clamp(16px, 3vh, 40px) var(--page-x) 64px;
-      color: var(--fg);
-      /* See-through, so the page's background gradient carries on without a seam */
-      background: transparent;
+      height: calc(100vh - var(--header-h, 0px));
+      min-height: 0;
+    }
+  }
+
+  /* Reduced motion: one still background, the projects listed over it */
+  @media (prefers-reduced-motion: reduce) {
+    .bg:not(:first-child) {
+      display: none;
+    }
+    .all-col {
+      animation: none;
+    }
+    .progress {
+      display: none;
     }
     .info {
-      position: relative;
-      display: grid;
+      gap: 48px;
     }
     .info-item {
-      grid-area: 1 / 1;
-      margin: 0;
-      opacity: 0;
-      transform: translateY(24px);
-      pointer-events: none;
-      transition:
-        opacity 450ms ease,
-        transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .info-item.active {
+      grid-area: auto;
       opacity: 1;
       transform: none;
       pointer-events: auto;
-      transition-delay: 120ms;
-    }
-    .info-title {
-      font: var(--text-H2);
-      font-size: clamp(40px, 5vw, 64px);
-    }
-    .info-index {
-      color: var(--accent);
-    }
-    .info-link {
-      padding: 12px 20px;
-      color: var(--bg);
-      background: var(--fg);
-      border-radius: var(--medium);
-      transition: transform 200ms ease;
-    }
-    .info-link:hover {
-      transform: translateY(-2px);
-    }
-    .deck {
-      position: relative;
-      display: block;
-      aspect-ratio: 4 / 3;
-      perspective: 1200px;
-    }
-    .deck-card {
-      position: absolute;
-      inset: 0;
-      z-index: var(--i);
-      opacity: 1;
-      border-radius: 24px;
-      box-shadow:
-        0 30px 60px rgb(0 0 0 / 0.25),
-        0 0 0 1px rgb(255 255 255 / 0.06);
-      transform: translate(var(--x, 0%), var(--y, 0%)) rotate(var(--rot, 0deg)) scale(var(--scale, 1));
-      transition: box-shadow 300ms ease;
-      will-change: transform;
-    }
-    .deck-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: #000;
-      opacity: calc(var(--dim, 0) * 0.35);
-      pointer-events: none;
-    }
-    .deck-card img {
-      transform: translateY(var(--px, 0%)) scale(1.12);
-      will-change: transform;
-    }
-    .deck-card:hover {
-      box-shadow:
-        0 36px 72px rgb(0 0 0 / 0.32),
-        0 0 0 2px var(--accent);
-    }
-    .progress {
-      position: absolute;
-      left: var(--page-x);
-      bottom: 24px;
-      display: flex;
-      gap: 8px;
-    }
-    .progress-bar {
-      width: 48px;
-      height: 4px;
-      overflow: hidden;
-      background: color-mix(in srgb, var(--fg) 25%, transparent);
-      border-radius: 9999px;
-    }
-    .progress-fill {
-      display: block;
-      height: 100%;
-      background: var(--accent);
-      transform: scaleX(var(--fill, 0));
-      transform-origin: left;
-    }
-    /* Before the script runs, show the first project */
-    .stage:not(:global(.live)) .deck-card:not(:first-child) {
-      transform: translateY(115%);
+      transition: none;
     }
   }
 
-  /* Large screens: give the image more of the width, capped by the screen height */
-  @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
-    .pin {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  /* Phones and portrait tablets: the shade comes up from the bottom, where the text sits */
+  @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+    .shade {
+      background: linear-gradient(0deg, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / 0.55) 45%, rgb(0 0 0 / 0.15) 100%);
     }
-    .deck {
-      justify-self: end;
-      width: min(100%, calc((100vh - var(--header-h, 0px) - 160px) * 4 / 3));
-    }
-  }
-
-  /* Phones: image on top, details below, same pinned scroll */
-  @media (max-width: 767px) and (prefers-reduced-motion: no-preference),
-    (max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
-    .pin {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto auto;
-      top: var(--header-h, 0px);
-      height: calc(100vh - var(--header-h, 0px));
-      overflow: hidden;
-      align-content: start;
-      gap: 20px;
-      padding-bottom: 24px;
-    }
-    /* Single column: stacked cards, only 8px from the screen edges */
-    .deck {
-      order: 0;
-      width: auto;
-      margin: 0 calc(8px - var(--page-x));
-    }
-    .deck-card {
-      border-radius: 16px;
-    }
-    .info {
-      order: 2;
-    }
-    /* Progress sits between the image and the title, right where the eye is */
-    .progress {
-      position: static;
-      order: 1;
-      margin-bottom: -4px;
+    .all-grid {
+      grid-template-columns: repeat(3, 1fr);
+      inset: -10% -30%;
     }
     .info-title {
-      font-size: 32px;
+      font-size: 36px;
       margin-bottom: 8px;
     }
     .info-summary {
@@ -1082,9 +891,6 @@ const stats = [
     }
     .info-tags {
       margin-bottom: 20px;
-    }
-    .stage:not(:global(.live)) .deck-card:not(:first-child) {
-      transform: translateX(112%);
     }
   }
 </style>
