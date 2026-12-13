@@ -265,16 +265,20 @@ const stats = [
       stage.classList.add('live');
       const r = stage.getBoundingClientRect();
       const head = header?.offsetHeight ?? 0;
-      const travel = Math.max(1, stage.offsetHeight - (window.innerHeight - head));
-      const f = clamp((head - r.top) / travel, 0, 1);
+      // Side-by-side: the stage is only as tall as its content, so centre it in the space under the header
+      const pinTop = wide.matches
+        ? head + Math.max(0, (window.innerHeight - head - pin.offsetHeight) / 2)
+        : head;
+      pin.style.setProperty('--pin-top', `${pinTop}px`);
+      const travel = Math.max(1, stage.offsetHeight - pin.offsetHeight);
+      const f = clamp((pinTop - r.top) / travel, 0, 1);
       // A short hold at the start and the end
       const p = clamp(f * (n - 1 + 0.5) - 0.25, 0, n - 1);
       // Waiting cards sit just below the screen instead of peeking under the current one
       let below = 115;
       if (wide.matches && pin && deck[0]) {
         const d = deck[0].parentElement!.getBoundingClientRect();
-        const pb = pin.getBoundingClientRect();
-        below = Math.max(115, ((pb.bottom - d.top) / d.height) * 100 + 6);
+        below = Math.max(115, ((window.innerHeight - d.top) / d.height) * 100 + 6);
       }
 
       deck.forEach((card, i) => {
@@ -902,6 +906,8 @@ const stats = [
   @media (prefers-reduced-motion: no-preference) {
     .stage {
       height: calc(var(--n) * 80vh + 30vh);
+      /* Waiting cards sit below the screen; don't let them widen the page */
+      overflow-x: clip;
     }
     .pin {
       position: sticky;
@@ -911,10 +917,9 @@ const stats = [
       align-content: start;
       align-items: center;
       gap: clamp(32px, 5vw, 80px);
-      height: calc(100vh - var(--header-h, 0px));
-      /* Content starts near the top, so there's no blank band after the hero */
-      padding: clamp(16px, 3vh, 40px) var(--page-x) 0;
-      overflow: hidden;
+      /* As tall as its content; the script centres it on screen while it's pinned */
+      top: var(--pin-top, var(--header-h, 0px));
+      padding: clamp(16px, 3vh, 40px) var(--page-x) 64px;
       color: var(--fg);
       /* See-through, so the page's background gradient carries on without a seam */
       background: transparent;
@@ -995,7 +1000,7 @@ const stats = [
     .progress {
       position: absolute;
       left: var(--page-x);
-      bottom: 40px;
+      bottom: 24px;
       display: flex;
       gap: 8px;
     }
@@ -1036,6 +1041,9 @@ const stats = [
     .pin {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto auto;
+      top: var(--header-h, 0px);
+      height: calc(100vh - var(--header-h, 0px));
+      overflow: hidden;
       align-content: start;
       gap: 20px;
       padding-bottom: 24px;
