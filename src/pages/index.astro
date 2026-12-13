@@ -93,7 +93,7 @@ const stats = [
   <section class="showcase" aria-label="Recent case studies" style={`--n: ${slides}`}>
 
     <div class="stage">
-      <div class="pin" style={`--bg: ${showcase[0].bg}; --fg: ${showcase[0].fg}; --accent: ${showcase[0].accent}`}>
+      <div class="pin">
         <ol class="info" aria-label="Case study details">
           {
             showcase.map((s, i) => (
@@ -301,10 +301,6 @@ const stats = [
       if (now !== active) {
         active = now;
         items.forEach((it, i) => it.classList.toggle('active', i === now));
-        const it = items[now];
-        pin.style.setProperty('--bg', it.dataset.bg ?? '');
-        pin.style.setProperty('--fg', it.dataset.fg ?? '');
-        pin.style.setProperty('--accent', it.dataset.accent ?? '');
       }
     };
 
@@ -709,7 +705,11 @@ const stats = [
   }
 
   /* ── Scroll showcase ─────────────────────────────────────────────────── */
+  /* Same colours as the rest of the page; only the cards carry project colours */
   .showcase {
+    --bg: var(--light-white);
+    --fg: var(--light-black);
+    --accent: var(--light-primary);
     padding: 0;
   }
   /* Reduced motion: a simple list, project by project */
