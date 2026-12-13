@@ -686,6 +686,8 @@ const stats = [
     height: 100%;
     object-fit: cover;
     transform: translateY(var(--ty, 0%)) scale(var(--s, 1.04));
+    /* Softened: the source images are low resolution at full-screen size */
+    filter: blur(8px);
     will-change: transform;
   }
   .shade {
@@ -729,6 +731,7 @@ const stats = [
     aspect-ratio: 4 / 3;
     object-fit: cover;
     transform: none;
+    filter: blur(2px);
   }
   /* Each column holds its thumbnails twice, so moving up by half loops seamlessly */
   @keyframes all-up {
