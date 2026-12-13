@@ -268,7 +268,8 @@ const stats = [
       const r = stage.getBoundingClientRect();
       const head = header?.offsetHeight ?? 0;
       const travel = Math.max(1, stage.offsetHeight - pin.offsetHeight);
-      const f = clamp((head - r.top) / travel, 0, 1);
+      const pinTop = parseFloat(getComputedStyle(pin).top) || head;
+      const f = clamp((pinTop - r.top) / travel, 0, 1);
       const raw = f * (n - 1);
       const p = Math.min(n - 1, Math.floor(raw) + ease(raw - Math.floor(raw)));
 
@@ -661,7 +662,7 @@ const stats = [
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: min(720px, 90vh);
+    min-height: 600px;
     overflow: hidden;
     color: var(--fg);
     background: #111;
@@ -843,12 +844,14 @@ const stats = [
   /* Pinned while you scroll through the projects */
   @media (prefers-reduced-motion: no-preference) {
     .stage {
-      height: calc(var(--n) * 90vh);
+      height: calc(var(--n) * 75vh);
     }
     .pin {
       position: sticky;
-      top: var(--header-h, 0px);
-      height: calc(100vh - var(--header-h, 0px));
+      /* 600px tall, centred in the space under the header while it's pinned */
+      --pin-h: min(600px, calc(100vh - var(--header-h, 0px)));
+      top: calc(var(--header-h, 0px) + (100vh - var(--header-h, 0px) - var(--pin-h)) / 2);
+      height: var(--pin-h);
       min-height: 0;
     }
   }
