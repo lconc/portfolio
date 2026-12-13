@@ -28,7 +28,9 @@ const showcase = showcaseSlugs
   .filter((s) => !!s.p) as Array<(typeof showcaseSlugs)[number] & { p: (typeof projects)[number] }>;
 // Closing card: a peek at the other case studies, linking to the full list
 const allCard = { bg: '#161b3d', fg: '#eef0ff', accent: '#a9b4ff' };
-const others = projects.filter((p) => !showcaseSlugs.some((s) => s.slug === p.slug)).slice(0, 6);
+const others = projects.filter((p) => !showcaseSlugs.some((s) => s.slug === p.slug));
+// Three columns of thumbnails that drift past in opposite directions
+const allCols = [0, 1, 2].map((c) => others.filter((_, i) => i % 3 === c));
 const allFilters = [...new Set(projects.flatMap((p) => p.filters ?? []))].slice(0, 4);
 const slides = showcase.length + 1;
 
@@ -152,7 +154,15 @@ const stats = [
             aria-label="All case studies"
           >
             <span class="all-grid" aria-hidden="true">
-              {others.map((p) => <img src={`${base}${p.image}`} alt="" loading="lazy" />)}
+              {
+                allCols.map((col, c) => (
+                  <span class="all-col" style={`--dur: ${26 + c * 6}s`}>
+                    {[...col, ...col].map((p) => (
+                      <img src={`${base}${p.image}`} alt="" loading="lazy" />
+                    ))}
+                  </span>
+                ))
+              }
             </span>
             <span class="all-badge b1-bold">
               All {projects.length} case studies <span aria-hidden="true">→</span>
@@ -754,16 +764,41 @@ const stats = [
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    align-content: center;
+    align-items: start;
     transform: rotate(-8deg);
-    opacity: 0.85;
+    opacity: 0.9;
+  }
+  .all-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: all-up var(--dur, 28s) linear infinite;
+  }
+  /* The middle column runs the other way */
+  .all-col:nth-child(2) {
+    animation-direction: reverse;
   }
   .all-grid img {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 10px;
+  }
+  /* Each column holds its thumbnails twice, so moving up by half loops seamlessly */
+  @keyframes all-up {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-50% - 6px));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .all-col {
+      animation: none;
+    }
   }
   .all-badge {
     position: relative;
