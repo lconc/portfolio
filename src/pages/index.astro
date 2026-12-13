@@ -267,10 +267,18 @@ const stats = [
       stage.classList.add('live');
       const r = stage.getBoundingClientRect();
       const head = header?.offsetHeight ?? 0;
-      const travel = Math.max(1, stage.offsetHeight - pin.offsetHeight);
-      const pinTop = parseFloat(getComputedStyle(pin).top) || head;
-      const f = clamp((pinTop - r.top) / travel, 0, 1);
-      const raw = f * (n - 1);
+      const vh = window.innerHeight;
+      // 0 when the band enters at the bottom of the screen (or at the top of the page if it's
+      // already visible), 1 when it leaves under the header or the page can't scroll any further
+      const top = r.top + window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - vh;
+      const s0 = Math.max(0, top - vh);
+      const s1 = Math.min(top + r.height - head, maxScroll);
+      const f = clamp((window.scrollY - s0) / Math.max(1, s1 - s0), 0, 1);
+      // Parallax: the backgrounds move slower than the page
+      pin.style.setProperty('--par', `${(f - 0.5) * -18}%`);
+      // Keep the first project a while as it comes in and the last one as it leaves
+      const raw = clamp((f - 0.18) / 0.64, 0, 1) * (n - 1);
       const p = Math.min(n - 1, Math.floor(raw) + ease(raw - Math.floor(raw)));
 
       bgs.forEach((bg, i) => {
@@ -841,18 +849,17 @@ const stats = [
     transform: scaleX(var(--fill, 1));
   }
 
-  /* Pinned while you scroll through the projects */
+  /* A 600px band that scrolls with the page; the projects change as it passes through the screen */
   @media (prefers-reduced-motion: no-preference) {
-    .stage {
-      height: calc(var(--n) * 75vh);
-    }
     .pin {
-      position: sticky;
-      /* 600px tall, centred in the space under the header while it's pinned */
-      --pin-h: min(600px, calc(100vh - var(--header-h, 0px)));
-      top: calc(var(--header-h, 0px) + (100vh - var(--header-h, 0px) - var(--pin-h)) / 2);
-      height: var(--pin-h);
+      height: 600px;
       min-height: 0;
+    }
+    /* Taller than the band, so the backgrounds can drift for the parallax */
+    .bgs {
+      inset: -15% 0;
+      transform: translateY(var(--par, 0%));
+      will-change: transform;
     }
   }
 
