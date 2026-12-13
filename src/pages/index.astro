@@ -26,6 +26,11 @@ const showcaseSlugs = [
 const showcase = showcaseSlugs
   .map((s) => ({ ...s, p: projects.find((p) => p.slug === s.slug) }))
   .filter((s) => !!s.p) as Array<(typeof showcaseSlugs)[number] & { p: (typeof projects)[number] }>;
+// Closing card: a peek at the other case studies, linking to the full list
+const allCard = { bg: '#161b3d', fg: '#eef0ff', accent: '#a9b4ff' };
+const others = projects.filter((p) => !showcaseSlugs.some((s) => s.slug === p.slug)).slice(0, 6);
+const allFilters = [...new Set(projects.flatMap((p) => p.filters ?? []))].slice(0, 4);
+const slides = showcase.length + 1;
 
 // Results that count up on load: the final text is in the HTML, the script animates the number
 const stats = [
@@ -83,7 +88,7 @@ const stats = [
   </section>
 
   <!-- Scroll showcase: pinned on desktop, cards stack as you scroll; a plain list on phones -->
-  <section class="showcase" aria-label="Recent case studies" style={`--n: ${showcase.length}`}>
+  <section class="showcase" aria-label="Recent case studies" style={`--n: ${slides}`}>
 
     <div class="stage">
       <div class="pin" style={`--bg: ${showcase[0].bg}; --fg: ${showcase[0].fg}; --accent: ${showcase[0].accent}`}>
@@ -97,7 +102,7 @@ const stats = [
                 data-accent={s.accent}
               >
                 <p class="info-index b2">
-                  {String(i + 1).padStart(2, '0')} <span>/ {String(showcase.length).padStart(2, '0')}</span>
+                  {String(i + 1).padStart(2, '0')} <span>/ {String(slides).padStart(2, '0')}</span>
                 </p>
                 <h3 class="info-title">{s.p.title}</h3>
                 <p class="info-summary b1">{s.p.summary}</p>
@@ -110,6 +115,21 @@ const stats = [
               </li>
             ))
           }
+          <li class="info-item info-all" data-bg={allCard.bg} data-fg={allCard.fg} data-accent={allCard.accent}>
+            <p class="info-index b2">
+              {String(slides).padStart(2, '0')} <span>/ {String(slides).padStart(2, '0')}</span>
+            </p>
+            <h3 class="info-title">Discover all case studies</h3>
+            <p class="info-summary b1">
+              {projects.length} projects, from enterprise SaaS to solo side projects.
+            </p>
+            <ul class="info-tags" aria-label="Filters">
+              {allFilters.map((t) => <li class="b2">{t}</li>)}
+            </ul>
+            <a class="info-link b1-bold" href={`${base}/projects`}>
+              See all case studies <span aria-hidden="true">→</span>
+            </a>
+          </li>
         </ol>
 
         <div class="deck">
@@ -125,10 +145,23 @@ const stats = [
               </a>
             ))
           }
+          <a
+            class="deck-card deck-all"
+            href={`${base}/projects`}
+            style={`--i: ${showcase.length}; --card-bg: ${allCard.bg}`}
+            aria-label="All case studies"
+          >
+            <span class="all-grid" aria-hidden="true">
+              {others.map((p) => <img src={`${base}${p.image}`} alt="" loading="lazy" />)}
+            </span>
+            <span class="all-badge b1-bold">
+              All {projects.length} case studies <span aria-hidden="true">→</span>
+            </span>
+          </a>
         </div>
 
         <div class="progress" aria-hidden="true">
-          {showcase.map(() => <span class="progress-bar"><span class="progress-fill"></span></span>)}
+          {Array.from({ length: slides }, () => <span class="progress-bar"><span class="progress-fill"></span></span>)}
         </div>
       </div>
     </div>
@@ -704,6 +737,49 @@ const stats = [
   .deck-card:nth-child(1) { order: 1; }
   .deck-card:nth-child(2) { order: 3; }
   .deck-card:nth-child(3) { order: 5; }
+  .info-item:nth-child(4) { order: 8; }
+  .deck-card:nth-child(4) { order: 7; }
+
+  /* Closing card: a tilted wall of the other projects with a label on top */
+  .deck-all {
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+  }
+  .all-grid {
+    position: absolute;
+    inset: -12%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    align-content: center;
+    transform: rotate(-8deg);
+    opacity: 0.85;
+  }
+  .all-grid img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .all-badge {
+    position: relative;
+    z-index: 1;
+    padding: 0.75em 1.3em;
+    font-size: clamp(12px, 4.4cqi, 18px);
+    white-space: nowrap;
+    border-radius: 999px;
+    color: #161b3d;
+    background: #eef0ff;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+    transition: transform 200ms ease;
+  }
+  .deck-all:hover .all-badge {
+    transform: translateY(-3px);
+  }
   .info-item {
     margin-bottom: 32px;
   }
