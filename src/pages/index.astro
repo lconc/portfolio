@@ -33,6 +33,9 @@ const others = projects.filter((p) => !showcaseSlugs.some((s) => s.slug === p.sl
 const allCols = [0, 1, 2].map((c) => others.filter((_, i) => i % 3 === c));
 const allFilters = [...new Set(projects.flatMap((p) => p.filters ?? []))].slice(0, 4);
 const slides = showcase.length + 1;
+// The scroll showcase (Lacebase, Packsense, Daily Pages + "Discover all case studies") is kept
+// here for later but hidden from the homepage. Set to true to bring it back.
+const SHOW_SHOWCASE = false;
 
 // Results that count up on load: the final text is in the HTML, the script animates the number
 const stats = [
@@ -90,6 +93,8 @@ const stats = [
   </section>
 
   <!-- Scroll showcase: pinned on desktop, cards stack as you scroll; a plain list on phones -->
+  {
+    SHOW_SHOWCASE && (
   <section class="showcase" aria-label="Recent case studies" style={`--n: ${slides}`}>
 
     <div class="stage">
@@ -176,6 +181,8 @@ const stats = [
       </div>
     </div>
   </section>
+    )
+  }
 </Base>
 
 <script>
