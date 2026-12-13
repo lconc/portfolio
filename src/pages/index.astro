@@ -127,11 +127,15 @@ const stats = [
             <div class="shade" aria-hidden="true" />
 
             <div class="content">
-              <div class="progress" aria-hidden="true">
-                {Array.from({ length: slides }, () => (
-                  <span class="progress-bar">
+              <div class="progress" role="group" aria-label="Choose a project">
+                {Array.from({ length: slides }, (_, i) => (
+                  <button
+                    type="button"
+                    class="progress-bar"
+                    aria-label={i < showcase.length ? showcase[i].p.title : 'All case studies'}
+                  >
                     <span class="progress-fill" />
-                  </span>
+                  </button>
                 ))}
               </div>
               <ol class="info" aria-label="Case study details">
@@ -231,85 +235,108 @@ const stats = [
     desktop.addEventListener('change', () => setOpen(false));
   }
 
-  // ── Scroll showcase ───────────────────────────────────────────────────
-  // While the stage is pinned, scroll progress p runs 0 → n-1. Each project's background
-  // fades and settles in over the previous one; the text switches at the half-way point.
+  // ── Showcase ─────────────────────────────────────────────────────────
+  // The projects play like stories: each stays for a few seconds while its bar fills, then the
+  // next background fades in over it. It only runs while the band is on screen, pauses on hover,
+  // and the bars jump to a project. Scrolling moves the backgrounds slower than the page (parallax).
   {
     const stage = document.querySelector<HTMLElement>('.showcase .stage');
     const pin = stage?.querySelector<HTMLElement>('.pin');
     const items = [...(stage?.querySelectorAll<HTMLElement>('.info-item') ?? [])];
     const bgs = [...(stage?.querySelectorAll<HTMLElement>('.bg') ?? [])];
+    const bars = [...(stage?.querySelectorAll<HTMLButtonElement>('.progress-bar') ?? [])];
     const fills = [...(stage?.querySelectorAll<HTMLElement>('.progress-fill') ?? [])];
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const n = bgs.length;
-    let active = -1;
-    let queued = false;
+    const DWELL = 4200; // ms on each project
+    const FADE = 1100; // ms for the cross-fade
+    const CYCLE = DWELL + FADE;
 
     const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-    // Hold on each project for a while, then ease to the next
-    const ease = (t: number) => {
-      const k = clamp((t - 0.2) / 0.6, 0, 1);
-      return k * k * (3 - 2 * k);
-    };
+    const smooth = (t: number) => t * t * (3 - 2 * t);
     const header = document.querySelector<HTMLElement>('.header');
     const measure = () =>
       document.documentElement.style.setProperty('--header-h', `${header?.offsetHeight ?? 0}px`);
     measure();
     window.addEventListener('resize', measure);
 
-    const frame = () => {
-      queued = false;
-      if (!stage || !pin || !n) return;
-      if (calm.matches) {
-        stage.classList.remove('live');
-        return;
-      }
-      stage.classList.add('live');
-      const r = stage.getBoundingClientRect();
-      const head = header?.offsetHeight ?? 0;
-      const vh = window.innerHeight;
-      // 0 when the band enters at the bottom of the screen (or at the top of the page if it's
-      // already visible), 1 when it leaves under the header or the page can't scroll any further
-      const top = r.top + window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - vh;
-      const s0 = Math.max(0, top - vh);
-      const s1 = Math.min(top + r.height - head, maxScroll);
-      const f = clamp((window.scrollY - s0) / Math.max(1, s1 - s0), 0, 1);
-      // Parallax: the backgrounds move slower than the page
-      pin.style.setProperty('--par', `${(f - 0.5) * -18}%`);
-      // Keep the first project a while as it comes in and the last one as it leaves
-      const raw = clamp((f - 0.18) / 0.64, 0, 1) * (n - 1);
-      const p = Math.min(n - 1, Math.floor(raw) + ease(raw - Math.floor(raw)));
+    let phase = 0; // ms of play so far
+    let last = 0;
+    let visible = false;
+    let hovered = false;
+    let active = -1;
+
+    const render = () => {
+      if (!stage || !n) return;
+      const k = Math.floor(phase / CYCLE) % n;
+      const local = phase % CYCLE;
+      const frac = local < DWELL ? 0 : smooth((local - DWELL) / FADE);
+      const next = (k + 1) % n;
 
       bgs.forEach((bg, i) => {
-        // 0 before its turn, 1 once it has fully arrived
-        const inn = i === 0 ? 1 : clamp(p - i + 1, 0, 1);
-        // How far past it we've scrolled, for a slow drift while it's on screen
-        const past = clamp(p - i, -1, 1);
-        bg.style.setProperty('--o', String(inn));
-        bg.style.setProperty('--s', String(1.14 - 0.1 * inn));
-        bg.style.setProperty('--ty', `${past * -3}%`);
+        let o: number;
+        if (next === 0) {
+          // Wrapping round: everything above the first project fades away
+          o = i === 0 ? 1 : i <= k ? 1 - frac : 0;
+        } else {
+          o = i === 0 || i <= k ? 1 : i === next ? frac : 0;
+        }
+        // The arriving image settles from a slight zoom; the current one keeps drifting closer
+        const arriving = i === next ? frac : i === k ? 1 : 0;
+        const settle = i === k ? local / CYCLE : 0;
+        bg.style.setProperty('--o', String(o));
+        bg.style.setProperty('--s', String(1.12 - 0.08 * arriving + 0.04 * settle));
       });
 
-      fills.forEach((el, i) => el.style.setProperty('--fill', String(clamp(p - i + 1, 0, 1))));
+      fills.forEach((el, i) => {
+        const v = i < k ? 1 : i === k ? clamp(local / CYCLE, 0, 1) : 0;
+        el.style.setProperty('--fill', String(v));
+      });
 
-      const now = Math.round(p);
+      const now = frac > 0.5 ? next : k;
       if (now !== active) {
         active = now;
         items.forEach((it, i) => it.classList.toggle('active', i === now));
+        bars.forEach((b, i) => b.setAttribute('aria-current', String(i === now)));
       }
     };
 
-    const queue = () => {
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(frame);
-      }
+    const tick = (t: number) => {
+      const dt = last ? Math.min(100, t - last) : 0;
+      last = t;
+      if (visible && !hovered && !document.hidden && !calm.matches) phase += dt;
+      render();
+      requestAnimationFrame(tick);
     };
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    calm.addEventListener('change', queue);
-    frame();
+
+    const parallax = () => {
+      if (!stage || !pin || calm.matches) return;
+      const r = stage.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const f = clamp((vh - r.top) / (vh + r.height), 0, 1);
+      pin.style.setProperty('--par', `${(f - 0.5) * -18}%`);
+    };
+
+    if (stage && pin && n) {
+      if (calm.matches) {
+        stage.classList.remove('live');
+      } else {
+        stage.classList.add('live');
+        new IntersectionObserver((e) => (visible = e[0].isIntersecting), { threshold: 0.5 }).observe(pin);
+        pin.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && (hovered = true));
+        pin.addEventListener('pointerleave', () => (hovered = false));
+        bars.forEach((b, i) =>
+          b.addEventListener('click', () => {
+            phase = i * CYCLE;
+            render();
+          }),
+        );
+        window.addEventListener('scroll', parallax, { passive: true });
+        window.addEventListener('resize', parallax);
+        parallax();
+        requestAnimationFrame(tick);
+      }
+    }
   }
 
   // ── Stickers: mark each as landed after its entrance (or on first touch) ──
@@ -829,24 +856,30 @@ const stats = [
   .progress {
     display: flex;
     gap: 8px;
-    margin-bottom: 24px;
+    margin-bottom: 14px;
   }
+  /* A thin bar with a taller invisible hit area */
   .progress-bar {
     width: 48px;
-    height: 4px;
-    overflow: hidden;
-    background: rgb(255 255 255 / 0.3);
+    height: 24px;
+    padding: 10px 0;
+    cursor: pointer;
+    background: rgb(255 255 255 / 0.3) content-box;
+    border: 0;
     border-radius: 9999px;
+    background-clip: content-box;
+  }
+  .progress-bar:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
   }
   .progress-fill {
     display: block;
     height: 100%;
+    border-radius: 9999px;
     background: #fff;
     transform: scaleX(var(--fill, 0));
     transform-origin: left;
-  }
-  .progress-bar:first-child .progress-fill {
-    transform: scaleX(var(--fill, 1));
   }
 
   /* A 600px band that scrolls with the page; the projects change as it passes through the screen */
