@@ -20,22 +20,15 @@
     s.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       root.classList.add('theme-changing');
+      // Only for this page view; every page load starts from the system setting again
       root.dataset.theme = next;
-      try {
-        localStorage.setItem('theme', next);
-      } catch {}
       sync();
       setTimeout(() => root.classList.remove('theme-changing'), 400);
     }),
   );
 
-  // Follow the system setting until the visitor picks a theme themselves
+  // Follow the system setting live, e.g. when the device switches to dark mode at sunset
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    let saved = null;
-    try {
-      saved = localStorage.getItem('theme');
-    } catch {}
-    if (saved) return;
     root.dataset.theme = e.matches ? 'dark' : 'light';
     sync();
   });
