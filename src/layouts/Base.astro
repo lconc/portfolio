@@ -26,15 +26,19 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
-      // Theme before first paint: always the device's system setting
+      // Theme before first paint. A theme picked with the switch is kept while moving between
+      // pages (for this tab); reloading the page drops it and goes back to the system setting.
       (() => {
+        let theme = null;
         try {
-          // Forget any choice saved by the old switch, so it can't override the system
-          localStorage.removeItem('theme');
+          localStorage.removeItem('theme'); // old, permanent choice from an earlier version
+          const nav = performance.getEntriesByType('navigation')[0];
+          if (nav && nav.type === 'reload') sessionStorage.removeItem('theme');
+          theme = sessionStorage.getItem('theme');
         } catch {}
-        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light';
+        if (theme !== 'light' && theme !== 'dark')
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
       })();
     </script>
     <title>{title}</title>
