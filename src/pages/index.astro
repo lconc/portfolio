@@ -7,17 +7,6 @@ import { tools } from '../data/tools';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-// Projects that pop out of "digital products", left to right
-const revealSlugs = ['packsense', 'budgetzilla', 'daily-pages'];
-const revealed = revealSlugs
-  .map((slug) => projects.find((p) => p.slug === slug))
-  .filter((p): p is (typeof projects)[number] => !!p);
-const fan = [
-  { dx: -1, dy: 0, rot: -10 },
-  { dx: 0, dy: -40, rot: 3 },
-  { dx: 1, dy: 0, rot: 11 },
-];
-
 // Scroll showcase below the hero: each project with its mockup and the mockup's own colours
 const showcaseSlugs = [
   { slug: 'lacebase', bg: '#0f1f14', fg: '#eef7e2', accent: '#c6ef4a' },
@@ -58,24 +47,7 @@ const stats = [
         Hello, I’m <span class="memoji" aria-hidden="true"
           >{memoji.map((n, i) => <img src={`${base}/memoji/${n}.webp`} alt="" class:list={{ on: i === 0 }} />)}</span
         > Luca.<br />
-        A product designer and a design engineer building <span class="reveal">
-          <a class="reveal-trigger" href={`${base}/projects`}>digital products</a>
-          <span class="reveal-cards" id="reveal-cards" aria-label="Some digital products I designed">
-            {
-              revealed.map((p, i) => (
-                <a
-                  class="reveal-card"
-                  href={`${base}/projects/${p.slug}`}
-                  tabindex="-1"
-                  style={`--dx: ${fan[i].dx}; --dy: ${fan[i].dy}px; --rot: ${fan[i].rot}deg; --delay: ${i * 50}ms`}
-                >
-                  <img src={`${base}${p.image}`} alt="" loading="lazy" />
-                  <span class="b2-bold">{p.title}</span>
-                </a>
-              ))
-            }
-          </span>
-        </span>.
+        A product designer and a design engineer building digital products.
       </h1>
       <p class="intro-sub">
         Based in Berlin. 7+ years designing web, mobile and SaaS products, challenging what’s obvious and
@@ -210,58 +182,6 @@ const stats = [
 </Base>
 
 <script>
-  // ── "digital products" pop-up ─────────────────────────────────────────
-  const reveal = document.querySelector<HTMLElement>('.reveal');
-  const trigger = reveal?.querySelector<HTMLAnchorElement>('.reveal-trigger');
-  const cards = [...(reveal?.querySelectorAll<HTMLAnchorElement>('.reveal-card') ?? [])];
-  const canHover = matchMedia('(hover: hover)');
-  // The pop-up is a desktop-only effect
-  const desktop = matchMedia('(min-width: 1024px)');
-
-  // Keep the fan inside the page margins: shift it sideways if the phrase is near an edge
-  const fit = () => {
-    if (!reveal) return;
-    const gutter = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 12;
-    const card = cards[0]?.offsetWidth ?? 190;
-    const spread = parseFloat(getComputedStyle(reveal).getPropertyValue('--spread')) || 170;
-    // Half the fan's width, plus room for the tilted corners
-    const half = spread + card / 2 + card * 0.12;
-    const r = reveal.getBoundingClientRect();
-    const centre = r.left + r.width / 2;
-    const vw = document.documentElement.clientWidth;
-    let shift = 0;
-    if (centre - half < gutter) shift = gutter - (centre - half);
-    else if (centre + half > vw - gutter) shift = vw - gutter - (centre + half);
-    reveal.style.setProperty('--shift', `${shift}px`);
-  };
-
-  const setOpen = (open: boolean) => {
-    if (!reveal || !trigger) return;
-    if (open && !desktop.matches) return;
-    if (open) fit();
-    reveal.classList.toggle('open', open);
-    cards.forEach((c) => (c.tabIndex = open ? 0 : -1));
-  };
-
-  if (reveal && trigger) {
-    // Mouse: open while hovering the phrase or the cards
-    reveal.addEventListener('mouseenter', () => canHover.matches && setOpen(true));
-    reveal.addEventListener('mouseleave', () => canHover.matches && setOpen(false));
-    // Keyboard: focusing the link shows the cards; clicking it opens Case Studies
-    trigger.addEventListener('focus', () => setOpen(true));
-    reveal.addEventListener('focusout', (e) => {
-      if (!reveal.contains(e.relatedTarget as Node)) setOpen(false);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && reveal.classList.contains('open')) {
-        setOpen(false);
-        trigger.focus();
-      }
-    });
-    window.addEventListener('resize', () => reveal.classList.contains('open') && fit());
-    desktop.addEventListener('change', () => setOpen(false));
-  }
-
   // ── Showcase ─────────────────────────────────────────────────────────
   // The projects play like stories: each stays for a few seconds while its bar fills, then the
   // next background fades in over it. It only runs while the band is on screen, pauses on hover,
@@ -443,20 +363,24 @@ const stats = [
 
   /* Memoji in the headline: a bit taller than the capitals, one visible at a time */
   .memoji {
+    /* Only as tall as the capitals, so it doesn't push the lines apart; the image overflows it */
     position: relative;
     display: inline-block;
     width: 1.36em;
-    height: 1.36em;
-    margin: -0.15em 0.04em;
-    vertical-align: -0.36em;
+    height: 0.72em;
+    margin: 0 0.04em;
+    vertical-align: baseline;
   }
   .memoji img {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    left: 0;
+    top: 50%;
+    width: 1.36em;
+    height: 1.36em;
+    margin-top: -0.68em;
     opacity: 0;
     transform: scale(0.6) rotate(-12deg);
+    transform-origin: center;
     transition:
       opacity 250ms ease,
       transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -482,10 +406,12 @@ const stats = [
     margin: 0;
     color: color-mix(in srgb, var(--light-black) 55%, transparent);
   }
+  /* Spread across the full column width, wrapping on smaller screens */
   .tools-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    justify-items: center;
+    gap: 14px 8px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -496,8 +422,8 @@ const stats = [
   .tool-icon {
     display: grid;
     place-items: center;
-    width: 64px;
-    height: 64px;
+    width: 52px;
+    height: 52px;
     color: var(--light-black);
     background: var(--light-white);
     border: 1px solid color-mix(in srgb, var(--light-black) 10%, transparent);
@@ -510,8 +436,8 @@ const stats = [
       box-shadow 300ms ease;
   }
   .tool-icon svg {
-    width: 34px;
-    height: 34px;
+    width: 28px;
+    height: 28px;
   }
   /* Single-colour logos follow the text colour, so they flip with the theme */
   .tool-icon svg.mono {
@@ -546,12 +472,12 @@ const stats = [
   }
   @media (max-width: 599px) {
     .tool-icon {
-      width: 56px;
-      height: 56px;
+      width: 48px;
+      height: 48px;
     }
     .tool-icon svg {
-      width: 30px;
-      height: 30px;
+      width: 26px;
+      height: 26px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -563,7 +489,6 @@ const stats = [
   /* Big, light headline with a quieter line under it */
   .intro {
     width: 100%;
-    max-width: 18em;
     margin: 0;
     font-family: inherit;
     font-size: clamp(32px, 4.2vw, 56px);
@@ -573,126 +498,11 @@ const stats = [
     color: var(--light-black);
   }
   .intro-sub {
-    max-width: 34em;
+    width: 100%;
     margin: 0;
     font-size: clamp(16px, 1.3vw, 19px);
     line-height: 1.6;
     color: color-mix(in srgb, var(--light-black) 55%, transparent);
-  }
-
-  /* ── "digital products" and its pop-up ── */
-  .reveal {
-    --spread: 170px;
-    --card: 190px;
-    position: relative;
-    display: inline-block;
-  }
-
-  /* Invisible bridge, so moving from the phrase up to the cards keeps them open */
-  .reveal.open::before {
-    content: '';
-    position: absolute;
-    left: -24px;
-    right: -24px;
-    bottom: 100%;
-    height: 48px;
-  }
-
-  .reveal-trigger {
-    color: inherit;
-    text-decoration-line: underline;
-    text-decoration-style: solid;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 0.09em;
-    text-underline-offset: 0.1em;
-    text-decoration-skip-ink: none;
-    transition: color 200ms ease;
-  }
-
-  .reveal.open .reveal-trigger,
-  .reveal-trigger:hover {
-    color: var(--accent);
-  }
-
-  .reveal-trigger:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-    border-radius: var(--standard);
-  }
-
-  .reveal-cards {
-    position: absolute;
-    left: calc(50% + var(--shift, 0px));
-    bottom: calc(100% + 16px);
-    z-index: 20;
-    width: 0;
-    height: 0;
-    font: var(--text-b2);
-  }
-
-  .reveal-card {
-    position: absolute;
-    left: calc(var(--card) / -2);
-    bottom: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: var(--card);
-    padding: 8px 8px 12px;
-    color: var(--black);
-    background: var(--white);
-    border-radius: var(--medium);
-    box-shadow: 0 18px 40px color-mix(in srgb, var(--light-black) 20%, transparent);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(30px) rotate(0deg) scale(0.4);
-    transition:
-      opacity 160ms ease,
-      transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
-    transition-delay: 0ms;
-  }
-
-  .reveal-card img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 4px;
-    background: var(--divider);
-  }
-
-  .reveal.open .reveal-card {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translate(calc(var(--dx) * var(--spread)), var(--dy)) rotate(calc(var(--rot) * var(--tilt, 1))) scale(1);
-    transition-delay: var(--delay);
-  }
-
-  .reveal-card:hover,
-  .reveal-card:focus-visible {
-    z-index: 1;
-  }
-
-  .reveal.open .reveal-card:hover,
-  .reveal.open .reveal-card:focus-visible {
-    transform: translate(calc(var(--dx) * var(--spread)), calc(var(--dy) - 8px)) rotate(0deg) scale(1.05);
-  }
-
-  .reveal-card:hover span,
-  .reveal-card:focus-visible span {
-    color: var(--accent);
-  }
-
-  .reveal-card:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 24px;
   }
 
   /* ── Numbers ── */
@@ -775,13 +585,6 @@ const stats = [
     }
   }
 
-  /* Tablet and mobile: no pop-up, the phrase is just underlined text */
-  @media (max-width: 1023px) {
-    .reveal-cards {
-      display: none;
-    }
-  }
-
   @media (max-width: 599px) {
     .stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -802,12 +605,6 @@ const stats = [
     .stat-label {
       font-size: 14px;
       line-height: 1.35;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal-card {
-      transition: opacity 160ms ease;
     }
   }
 
