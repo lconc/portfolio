@@ -37,6 +37,9 @@ const slides = showcase.length + 1;
 // but hidden from the homepage. Set to true to bring it back.
 const SHOW_SHOWCASE = false;
 
+// Memoji next to the name: one at a time, swapping every 3 seconds (peace sign first)
+const memoji = [3, 4, 5, 1, 2, 6, 7];
+
 // Results that count up on load: the final text is in the HTML, the script animates the number
 const stats = [
 // Each one is a sticker: an icon, and a small tilt that straightens on hover
@@ -51,7 +54,9 @@ const stats = [
   <section class="hero">
     <div class="intro-block">
       <h1 class="intro">
-        Hello, I’m Luca.<br />
+        Hello, I’m <span class="memoji" aria-hidden="true"
+          >{memoji.map((n, i) => <img src={`${base}/memoji/${n}.webp`} alt="" class:list={{ on: i === 0 }} />)}</span
+        > Luca.<br />
         A product designer and a design engineer building <span class="reveal">
           <a class="reveal-trigger" href={`${base}/projects`}>digital products</a>
           <span class="reveal-cards" id="reveal-cards" aria-label="Some digital products I designed">
@@ -343,6 +348,20 @@ const stats = [
     }
   }
 
+  // ── Memoji: swap to the next one every 3 seconds ──────────────────────
+  {
+    const faces = [...document.querySelectorAll<HTMLImageElement>('.memoji img')];
+    let at = 0;
+    if (faces.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        if (document.hidden) return;
+        faces[at].classList.remove('on');
+        at = (at + 1) % faces.length;
+        faces[at].classList.add('on');
+      }, 3000);
+    }
+  }
+
   // ── Stickers: mark each as landed after its entrance (or on first touch) ──
   document.querySelectorAll<HTMLElement>('.stat').forEach((card) => {
     const land = () => card.classList.add('landed');
@@ -402,6 +421,36 @@ const stats = [
     flex-direction: column;
     align-items: flex-start;
     gap: 24px;
+  }
+
+  /* Memoji in the headline: same height as the capitals, one visible at a time */
+  .memoji {
+    position: relative;
+    display: inline-block;
+    width: 1.05em;
+    height: 1.05em;
+    margin: 0 0.04em;
+    vertical-align: -0.2em;
+  }
+  .memoji img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(0.6) rotate(-12deg);
+    transition:
+      opacity 250ms ease,
+      transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .memoji img.on {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .memoji img {
+      transition: none;
+    }
   }
 
   /* Big, light headline with a quieter line under it */
