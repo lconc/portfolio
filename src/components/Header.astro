@@ -271,18 +271,20 @@ const items = [
 
     .menu {
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       gap: 0;
     }
 
     .menu li {
+      display: flex;
+      justify-content: center;
       width: 100%;
     }
 
     /* Big, easy-to-tap links */
     .menu :global(.ds-menu-item) {
       display: flex;
-      justify-content: flex-start;
+      justify-content: center;
       padding: 12px 0;
       font-size: clamp(32px, 9vw, 48px);
       line-height: 1.15;
