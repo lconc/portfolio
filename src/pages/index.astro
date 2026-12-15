@@ -506,21 +506,16 @@ const stats = [
     }
   }
 
-  /* Soft highlighter stroke behind the two roles */
+  /* Wavy underline under the two roles */
   .hl {
     color: inherit;
+    background: none;
     /* Keep each role on one line */
     white-space: nowrap;
-    background: linear-gradient(
-      transparent 58%,
-      color-mix(in srgb, var(--light-primary) 22%, transparent) 58%,
-      color-mix(in srgb, var(--light-primary) 22%, transparent) 92%,
-      transparent 92%
-    );
-    padding: 0 0.06em;
-    margin: 0 -0.06em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
+    text-decoration: underline wavy var(--light-primary);
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.14em;
+    text-decoration-skip-ink: none;
   }
 
   /* Big, light headline with a quieter line under it */
