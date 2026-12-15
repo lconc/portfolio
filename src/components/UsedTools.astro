@@ -1,0 +1,93 @@
+---
+// Row of app-style tool icons for a case study, same look as the homepage's "Tools used so far".
+import { tools } from '../data/tools';
+
+interface Props {
+  names: string[];
+}
+const { names } = Astro.props;
+const list = names
+  .map((n) => tools.find((t) => t.name.toLowerCase() === n.toLowerCase()))
+  .filter((t): t is (typeof tools)[number] => !!t);
+const tilt = [-4, 3, -2, 4, -3, 2];
+---
+
+<ul class="used-tools" aria-label="Tools used">
+  {
+    list.map((t, i) => (
+      <li class="tool" style={`--rot: ${tilt[i % tilt.length]}deg`}>
+        <span class="tool-icon" title={t.name}>
+          <svg viewBox={`0 0 ${t.w} ${t.h}`} class:list={{ mono: t.mono }} aria-hidden="true" set:html={t.body} />
+        </span>
+        <span class="tool-name">{t.name}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .used-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tool {
+    position: relative;
+  }
+  .tool-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    color: var(--light-black);
+    background: var(--light-white);
+    border: 1px solid color-mix(in srgb, var(--light-black) 10%, transparent);
+    border-radius: 22%;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.1);
+    transform: rotate(var(--rot));
+    transition:
+      transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 300ms ease;
+  }
+  .tool-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+  .tool-icon svg.mono {
+    fill: currentColor;
+  }
+  .tool:hover .tool-icon {
+    transform: translateY(-4px) rotate(0deg) scale(1.06);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.16);
+  }
+  .tool-name {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 8px);
+    z-index: 2;
+    padding: 4px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--light-white);
+    background: var(--light-black);
+    border-radius: 6px;
+    opacity: 0;
+    transform: translate(-50%, -4px);
+    pointer-events: none;
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease;
+  }
+  .tool:hover .tool-name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tool-icon {
+      transition: none;
+    }
+  }
+</style>
