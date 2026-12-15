@@ -87,8 +87,11 @@ const stats = [
             </li>
           ))
         }
+        <li class="tool tool-more" style="--rot: 3deg">
+          <span class="tool-icon" title="…and probably a few more">+99</span>
+          <span class="tool-name">…and probably a few more</span>
+        </li>
       </ul>
-      <p class="tools-more b1">…and probably a few more.</p>
     </div>
   </section>
 
@@ -401,11 +404,15 @@ const stats = [
     display: flex;
     flex-direction: column;
     gap: 16px;
-    margin-top: 8px;
+    /* Clearly its own section, apart from the intro and numbers */
+    margin-top: clamp(32px, 6vw, 80px);
   }
-  .tools-more {
-    margin: 0;
-    color: color-mix(in srgb, var(--light-black) 55%, transparent);
+  /* The last tile: a count instead of a logo */
+  .tool-more .tool-icon {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--light-primary);
   }
   .tools-title {
     margin: 0;
