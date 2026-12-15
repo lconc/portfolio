@@ -47,7 +47,7 @@ const stats = [
         Hello, I’m <span class="memoji" aria-hidden="true"
           >{memoji.map((n, i) => <img src={`${base}/memoji/${n}.webp`} alt="" class:list={{ on: i === 0 }} />)}</span
         > Luca.<br />
-        A product designer and a design engineer building digital products.
+        <mark class="hl">Product Designer</mark> and a <mark class="hl">Design Engineer</mark> building digital products.
       </h1>
       <p class="intro-sub">
         Based in Berlin. 7+ years designing web, mobile and SaaS products, challenging what’s obvious and
@@ -497,6 +497,23 @@ const stats = [
     .tool-icon {
       transition: none;
     }
+  }
+
+  /* Soft highlighter stroke behind the two roles */
+  .hl {
+    color: inherit;
+    /* Keep each role on one line */
+    white-space: nowrap;
+    background: linear-gradient(
+      transparent 58%,
+      color-mix(in srgb, var(--light-primary) 22%, transparent) 58%,
+      color-mix(in srgb, var(--light-primary) 22%, transparent) 92%,
+      transparent 92%
+    );
+    padding: 0 0.06em;
+    margin: 0 -0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   /* Big, light headline with a quieter line under it */
