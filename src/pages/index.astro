@@ -52,7 +52,7 @@ const stats = [
     <div class="intro-block">
       <h1 class="intro">
         Hello, I’m Luca.<br />
-        A product designer building <span class="reveal">
+        A product designer and a design engineer building <span class="reveal">
           <a class="reveal-trigger" href={`${base}/projects`}>digital products</a>
           <span class="reveal-cards" id="reveal-cards" aria-label="Some digital products I designed">
             {
@@ -69,11 +69,11 @@ const stats = [
               ))
             }
           </span>
-        </span> with intent.
+        </span>.
       </h1>
       <p class="intro-sub">
         Based in Berlin. 7+ years designing web, mobile and SaaS products, challenging what’s obvious and
-        rebuilding it.
+        rebuilding it with intent.
       </p>
 
       <div class="actions">
@@ -393,7 +393,8 @@ const stats = [
     flex-direction: column;
     justify-content: center;
     gap: 40px;
-    padding: clamp(24px, 3vw, 40px) var(--page-x) clamp(32px, 3.5vw, 48px);
+    /* A narrower column, centred, so there's more room left and right */
+    padding: clamp(32px, 5vw, 72px) max(var(--page-x), calc((100% - 960px) / 2)) clamp(40px, 4.5vw, 64px);
   }
 
   .intro-block {
@@ -406,10 +407,10 @@ const stats = [
   /* Big, light headline with a quieter line under it */
   .intro {
     width: 100%;
-    max-width: 15em;
+    max-width: 18em;
     margin: 0;
     font-family: inherit;
-    font-size: clamp(40px, 6.2vw, 88px);
+    font-size: clamp(32px, 4.2vw, 56px);
     font-weight: 500;
     line-height: 1.08;
     letter-spacing: -0.025em;
@@ -418,7 +419,7 @@ const stats = [
   .intro-sub {
     max-width: 34em;
     margin: 0;
-    font-size: clamp(18px, 1.7vw, 24px);
+    font-size: clamp(16px, 1.3vw, 19px);
     line-height: 1.6;
     color: color-mix(in srgb, var(--light-black) 55%, transparent);
   }
@@ -553,8 +554,8 @@ const stats = [
     --tilt: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 20px;
+    gap: 2px;
+    padding: 16px;
     background: var(--white);
     border: 1px solid color-mix(in srgb, var(--black) 8%, transparent);
     border-radius: 16px;
@@ -602,6 +603,11 @@ const stats = [
   .stat-value {
     color: var(--accent);
     font-variant-numeric: tabular-nums;
+    font-size: clamp(28px, 2.6vw, 36px);
+  }
+  .stat-label {
+    font-size: 14px;
+    line-height: 1.4;
   }
 
   @media (max-width: 1023px) {
@@ -652,10 +658,10 @@ const stats = [
   /* Hero call to action: bigger, with an arrow that nudges and a ring that pulses now and then */
   .actions :global(.hero-cta) {
     position: relative;
-    padding: 20px 32px;
-    font-size: 20px;
+    padding: 14px 24px;
+    font-size: 17px;
     font-weight: 700;
-    gap: 12px;
+    gap: 10px;
   }
   .actions :global(.hero-cta)::before {
     content: '';
