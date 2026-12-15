@@ -79,6 +79,8 @@ const items = [
   if (header && toggle) {
     const setOpen = (open: boolean) => {
       header.classList.toggle('open', open);
+      // Full-screen menu: stop the page behind it from scrolling
+      document.documentElement.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     };
@@ -204,7 +206,7 @@ const items = [
     display: none;
   }
 
-  /* Tablet and mobile: hamburger with a dropdown panel */
+  /* Tablet and mobile: hamburger that opens a full-screen menu */
   @media (max-width: 1023px) {
     .actions {
       gap: 4px;
@@ -221,19 +223,50 @@ const items = [
       display: block;
     }
 
+    /* A backdrop blur on the header would trap the fixed menu inside it, so drop it while open */
+    .header.open {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+
+    /* Logo and the close button stay on top of the open menu */
+    .logo,
+    .menu-toggle {
+      position: relative;
+      z-index: 2;
+    }
+    .header.open .menu-toggle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--black) 6%, transparent);
+    }
+
     .nav {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      display: none;
-      padding: 8px var(--page-x) 24px;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(var(--header-h, 88px) + 16px) var(--page-x) 48px;
+      overflow-y: auto;
       background: var(--white);
-      border-bottom: 1px solid var(--black);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 220ms ease,
+        visibility 0s linear 220ms;
     }
 
     .header.open .nav {
-      display: block;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 220ms ease;
+    }
+
+    :global(html.menu-open) {
+      overflow: hidden;
     }
 
     .menu {
@@ -246,18 +279,45 @@ const items = [
       width: 100%;
     }
 
+    /* Big, easy-to-tap links */
     .menu :global(.ds-menu-item) {
       display: flex;
       justify-content: flex-start;
-      padding: 14px 0;
+      padding: 12px 0;
+      font-size: clamp(32px, 9vw, 48px);
+      line-height: 1.15;
+    }
+    .header.open .menu li {
+      animation: menu-in 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .header.open .menu li:nth-child(2) { animation-delay: 40ms; }
+    .header.open .menu li:nth-child(3) { animation-delay: 80ms; }
+    .header.open .menu li:nth-child(4) { animation-delay: 120ms; }
+    .header.open .menu li:nth-child(5) { animation-delay: 160ms; }
+    .header.open .menu li:nth-child(6) { animation-delay: 200ms; }
+    @keyframes menu-in {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
     }
 
     /* Lab keeps its button size in the mobile menu */
     .menu :global(.menu-lab) {
       display: inline-flex;
       width: fit-content;
-      margin: 6px 0;
-      padding: 6px 12px;
+      margin: 12px 0;
+      padding: 8px 16px;
+      font-size: clamp(24px, 6vw, 32px);
+    }
+  }
+  @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+    .nav,
+    .header.open .nav {
+      transition: none;
+    }
+    .header.open .menu li {
+      animation: none;
     }
   }
 </style>
