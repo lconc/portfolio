@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import { projects } from '../data/projects';
+import { tools } from '../data/tools';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -99,6 +100,23 @@ const stats = [
         ))
       }
     </ul>
+
+    <!-- Tools, as a row of app icons -->
+    <div class="tools">
+      <h2 class="tools-title b1-bold">Tools used so far</h2>
+      <ul class="tools-list">
+        {
+          tools.map((t, i) => (
+            <li class="tool" style={`--rot: ${[-4, 3, -2, 4, -3, 2][i % 6]}deg`}>
+              <span class="tool-icon" title={t.name}>
+                <svg viewBox={`0 0 ${t.w} ${t.h}`} class:list={{ mono: t.mono }} aria-hidden="true" set:html={t.body} />
+              </span>
+              <span class="tool-name">{t.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 
   <!-- Scroll showcase: full-bleed project backgrounds that cross-fade as you scroll -->
@@ -449,6 +467,95 @@ const stats = [
   }
   @media (prefers-reduced-motion: reduce) {
     .memoji img {
+      transition: none;
+    }
+  }
+
+  /* ── Tools: iOS-style app icons, slightly tilted, straighten on hover ── */
+  .tools {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .tools-title {
+    margin: 0;
+    color: color-mix(in srgb, var(--light-black) 55%, transparent);
+  }
+  .tools-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tool {
+    position: relative;
+  }
+  .tool-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    color: var(--light-black);
+    background: var(--light-white);
+    border: 1px solid color-mix(in srgb, var(--light-black) 10%, transparent);
+    /* iOS-like rounded square */
+    border-radius: 22%;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.1);
+    transform: rotate(var(--rot));
+    transition:
+      transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 300ms ease;
+  }
+  .tool-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+  /* Single-colour logos follow the text colour, so they flip with the theme */
+  .tool-icon svg.mono {
+    fill: currentColor;
+  }
+  .tool:hover .tool-icon {
+    transform: translateY(-4px) rotate(0deg) scale(1.06);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.16);
+  }
+  /* Name as a small label that appears on hover */
+  .tool-name {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 8px);
+    z-index: 2;
+    padding: 4px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--light-white);
+    background: var(--light-black);
+    border-radius: 6px;
+    opacity: 0;
+    transform: translate(-50%, -4px);
+    pointer-events: none;
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease;
+  }
+  .tool:hover .tool-name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  @media (max-width: 599px) {
+    .tool-icon {
+      width: 56px;
+      height: 56px;
+    }
+    .tool-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tool-icon {
       transition: none;
     }
   }
