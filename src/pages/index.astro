@@ -33,9 +33,9 @@ const others = projects.filter((p) => !showcaseSlugs.some((s) => s.slug === p.sl
 const allCols = [0, 1, 2, 3].map((c) => others.filter((_, i) => i % 4 === c));
 const allFilters = [...new Set(projects.flatMap((p) => p.filters ?? []))].slice(0, 4);
 const slides = showcase.length + 1;
-// Scroll showcase (Lacebase, Packsense, Daily Pages + "Discover all case studies").
-// Set to false to hide it from the homepage.
-const SHOW_SHOWCASE = true;
+// Showcase (Lacebase, Packsense, Daily Pages + "Discover all case studies") is kept here for later
+// but hidden from the homepage. Set to true to bring it back.
+const SHOW_SHOWCASE = false;
 
 // Results that count up on load: the final text is in the HTML, the script animates the number
 const stats = [
@@ -50,9 +50,9 @@ const stats = [
 <Base title="Luca Concetti — Product Designer" glow>
   <section class="hero">
     <div class="intro-block">
-      <h1 class="intro H1">
-        Hello! I’m Luca, Berlin based Product Designer.<br />
-        I design <span class="reveal">
+      <h1 class="intro">
+        Hello, I’m Luca.<br />
+        A product designer building <span class="reveal">
           <a class="reveal-trigger" href={`${base}/projects`}>digital products</a>
           <span class="reveal-cards" id="reveal-cards" aria-label="Some digital products I designed">
             {
@@ -69,8 +69,12 @@ const stats = [
               ))
             }
           </span>
-        </span> by challenging what's obvious and rebuilding it with intent.
+        </span> with intent.
       </h1>
+      <p class="intro-sub">
+        Based in Berlin. 7+ years designing web, mobile and SaaS products, challenging what’s obvious and
+        rebuilding it.
+      </p>
 
       <div class="actions">
         <Button size="big" icon="arrow-right" href={`${base}/projects`} class="hero-cta">See my case studies</Button>
@@ -399,9 +403,24 @@ const stats = [
     gap: 24px;
   }
 
+  /* Big, light headline with a quieter line under it */
   .intro {
     width: 100%;
-    max-width: var(--content-max);
+    max-width: 15em;
+    margin: 0;
+    font-family: inherit;
+    font-size: clamp(40px, 6.2vw, 88px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--light-black);
+  }
+  .intro-sub {
+    max-width: 34em;
+    margin: 0;
+    font-size: clamp(18px, 1.7vw, 24px);
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--light-black) 55%, transparent);
   }
 
   /* ── "digital products" and its pop-up ── */
