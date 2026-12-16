@@ -2,7 +2,6 @@
 // About: laid out like a case study, with the side navigation on the left.
 import CaseStudy from '../layouts/CaseStudy.astro';
 import Button from '../components/Button.astro';
-import Label from '../components/Label.astro';
 import UsedTools from '../components/UsedTools.astro';
 import { tools } from '../data/tools';
 import { intro, resumeFile, experience, education, certifications, type Entry } from '../data/resume';
@@ -65,8 +64,8 @@ const toc = [
                   </span>
                 )}
                 <div class="labels">
-                  <Label variant="primary">{entry.title}</Label>
-                  <Label>{entry.when}</Label>
+                  <p class="entry-title b1-bold">{entry.title}</p>
+                  <p class="entry-when b2">{entry.when}</p>
                 </div>
               </div>
               {entry.summary && <p class="b1">{entry.summary}</p>}
@@ -154,14 +153,16 @@ const toc = [
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 2px;
     min-width: 0;
   }
 
-  /* Long titles may wrap inside their pill on small screens */
-  .labels :global(.ds-tag) {
-    max-width: 100%;
-    white-space: normal;
+  .entry-title,
+  .entry-when {
+    margin: 0;
+  }
+  .entry-when {
+    color: color-mix(in srgb, var(--light-black) 55%, transparent);
   }
 
   .points {
