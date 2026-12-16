@@ -15,9 +15,20 @@ interface Props {
   badge?: string;
   /** Menu item to highlight in the header (default: Case Studies) */
   active?: string;
+  /** Hide the big title and tags at the top (the title stays for screen readers) */
+  hideHead?: boolean;
 }
 
-const { title, description, tags, toc, protected: isProtected = false, badge, active = 'projects' } = Astro.props;
+const {
+  title,
+  description,
+  tags,
+  toc,
+  protected: isProtected = false,
+  badge,
+  active = 'projects',
+  hideHead = false,
+} = Astro.props;
 ---
 
 <Base title={`${title} — Luca Concetti`} description={description} active={active}>
@@ -59,6 +70,10 @@ const { title, description, tags, toc, protected: isProtected = false, badge, ac
     </nav>
 
     <article class="article">
+      {
+        hideHead ? (
+          <h1 class="sr-only">{title}</h1>
+        ) : (
       <header class="intro-head">
         <h1 class="H2">{title}</h1>
         {(badge || tags.length > 0) && (
@@ -68,6 +83,8 @@ const { title, description, tags, toc, protected: isProtected = false, badge, ac
           </ul>
         )}
       </header>
+        )
+      }
       <slot />
     </article>
 
@@ -344,6 +361,16 @@ const { title, description, tags, toc, protected: isProtected = false, badge, ac
 </script>
 
 <style>
+  /* Title kept for screen readers when the visible heading is hidden */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
   .case {
     display: grid;
     grid-template-columns: 261px minmax(0, 1fr);
