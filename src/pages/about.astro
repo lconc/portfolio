@@ -46,7 +46,12 @@ const toc = [
 
   <section id="summary">
     <h2 class="H3">Summary</h2>
-    <p class="b1">{intro}</p>
+    <div class="summary-row">
+      <span class="logo logo-avatar">
+        <img src={`${base}/memoji/3.webp`} alt="" />
+      </span>
+      <p class="b1">{intro}</p>
+    </div>
     <Button size="big" icon="download" href={`${base}${resumeFile}`} download class="download">Download resume</Button>
   </section>
 
@@ -92,9 +97,24 @@ const toc = [
 </CaseStudy>
 
 <style>
+  /* Avatar tile next to the intro, like the logos in the entries below */
+  .summary-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .summary-row p {
+    margin: 0;
+  }
+  .logo-avatar img {
+    width: 86%;
+    height: 86%;
+    object-fit: contain;
+  }
   #summary :global(.download) {
     align-self: flex-start;
-    margin-top: 8px;
+    margin-top: 16px;
+    margin-left: 66px;
   }
 
   .entries {
@@ -223,9 +243,5 @@ const toc = [
     }
   }
 
-  @media (max-width: 1023px) {
-    #summary :global(.download) {
-      align-self: center;
-    }
-  }
+
 </style>
