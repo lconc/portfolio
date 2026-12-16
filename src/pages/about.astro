@@ -1,5 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+// About: laid out like a case study, with the side navigation on the left.
+import CaseStudy from '../layouts/CaseStudy.astro';
 import Button from '../components/Button.astro';
 import Label from '../components/Label.astro';
 import UsedTools from '../components/UsedTools.astro';
@@ -21,26 +22,37 @@ const sections: { id: string; title: string; entries: Entry[] }[] = [
   { id: 'experience', title: 'Work Experience', entries: experience },
   { id: 'education', title: 'Education', entries: education },
 ];
+
+const toc = [
+  { id: 'summary', label: 'Summary' },
+  ...sections.map((s) => ({ id: s.id, label: s.title })),
+  { id: 'used-tools', label: 'Used tools' },
+];
 ---
 
-<Base title="About — Luca Concetti" description={intro.slice(0, 155)} active="about">
+<CaseStudy
+  title="About"
+  description={intro.slice(0, 155)}
+  tags={['Product Designer', 'Design Engineer', 'Berlin']}
+  toc={toc}
+  active="about"
+>
   <!-- Only shown when printing / in the PDF, where the site header and footer are hidden -->
   <header class="print-head">
     <p class="H3">Luca Concetti</p>
     <p class="b1">Product Designer · Berlin · lucaconcetti@gmail.com · +49 1789506884</p>
   </header>
 
-  <section class="band intro">
-    <p class="intro-text b1">{intro}</p>
+  <section id="summary">
+    <h2 class="H3">Summary</h2>
+    <p class="b1">{intro}</p>
     <Button size="big" icon="download" href={`${base}${resumeFile}`} download class="download">Download resume</Button>
   </section>
 
   {
     sections.map((section) => (
-      <section class="band" aria-labelledby={section.id}>
-        <h2 id={section.id} class="heading H2">
-          {section.title}
-        </h2>
+      <section id={section.id}>
+        <h2 class="H3">{section.title}</h2>
         <ol class="entries">
           {section.entries.map((entry) => (
             <li class="entry">
@@ -63,33 +75,16 @@ const sections: { id: string; title: string; entries: Entry[] }[] = [
     ))
   }
 
-  <!-- Same tools as on the homepage -->
-  <section class="band" aria-labelledby="used-tools">
-    <h2 id="used-tools" class="heading H2">Used tools</h2>
+  <section id="used-tools">
+    <h2 class="H3">Used tools</h2>
     <UsedTools names={tools.map((t) => t.name)} more={{ count: '+99', label: '…and probably a few more' }} />
   </section>
-</Base>
+</CaseStudy>
 
 <style>
-  /* Desktop: two equal columns inside the 1200px content area */
-  .band {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 32px;
-    align-items: start;
-    padding: 24px var(--page-x) 32px;
-  }
-
-  .band + .band {
-    border-top: 1px solid var(--black);
-  }
-
-  .intro {
-    align-items: start;
-  }
-
-  .intro :global(.download) {
-    justify-self: end;
+  #summary :global(.download) {
+    align-self: flex-start;
+    margin-top: 8px;
   }
 
   .entries {
@@ -146,24 +141,19 @@ const sections: { id: string; title: string; entries: Entry[] }[] = [
       display: block;
       padding-bottom: 8px;
     }
-    .heading {
-      break-after: avoid;
-    }
     :global(.header),
     :global(.footer),
-    .intro :global(.download) {
+    :global(.toc),
+    :global(.intro-head),
+    #summary :global(.download),
+    #used-tools {
       display: none !important;
     }
-    .band {
-      grid-template-columns: 1fr 2fr;
-      padding: 16px 0;
+    section {
       break-inside: auto;
     }
-    .intro {
-      grid-template-columns: 1fr;
-    }
-    .heading {
-      font: var(--text-H3);
+    h2 {
+      break-after: avoid;
     }
     .entry {
       break-inside: avoid;
@@ -173,24 +163,9 @@ const sections: { id: string; title: string; entries: Entry[] }[] = [
     }
   }
 
-  /* Tablet and mobile: one column, smaller headings, button centred under the intro */
   @media (max-width: 1023px) {
-    .band {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 16px;
-      padding-top: 32px;
-    }
-
-    .heading {
-      font: var(--text-H3);
-    }
-
-    .intro {
-      row-gap: 16px;
-    }
-
-    .intro :global(.download) {
-      justify-self: center;
+    #summary :global(.download) {
+      align-self: center;
     }
   }
 </style>
