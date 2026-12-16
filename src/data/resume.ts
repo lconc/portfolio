@@ -10,6 +10,10 @@ export const resumeFile = '/Luca-Concetti-Resume.pdf';
 export interface Entry {
   title: string;
   when: string;
+  /** Company logo in public/logos, shown as an app-style tile */
+  logo?: string;
+  /** 'fill' for logos with their own background, 'fit' for logos on transparent */
+  logoFit?: 'fill' | 'fit';
   summary?: string;
   points?: string[];
 }
@@ -17,6 +21,8 @@ export interface Entry {
 export const experience: Entry[] = [
   {
     title: 'Senior Product Designer at Veeva System Inc.',
+    logo: 'veeva',
+    logoFit: 'fit',
     when: 'Nov 2023 - Now / Berlin, DE',
     summary:
       'Lead product designer for Link Key People, Link Key Accounts and OpenData, Veeva’s enterprise B2B data cloud platforms for pharma medical, commercial and key account teams.',
@@ -32,6 +38,8 @@ export const experience: Entry[] = [
   },
   {
     title: 'Senior Product Designer at upday (Axel Springer)',
+    logo: 'upday',
+    logoFit: 'fit',
     when: 'Jul 2020 - Oct 2023 / Berlin, DE',
     points: [
       'Led end-to-end UX/UI and product design for Upday (25M+ monthly active users), the Jaxon esports platform, and [Jaxon.gg](https://jaxon.gg), which attracted 800K+ users in just six months.',
@@ -41,6 +49,8 @@ export const experience: Entry[] = [
   },
   {
     title: 'Product Designer & Graphic Designer at MStudio Milano',
+    logo: 'mstudio',
+    logoFit: 'fill',
     when: 'Sep 2018 - Jul 2020 / Milan, IT',
     points: [
       'Led UI/UX initiatives for Truffini&Reggè in the pharma sector, while directing art direction for renowned brands including Edison Spa (energy) and F.A.I. – Fondo Ambiente Italiano (cultural heritage).',
@@ -50,6 +60,8 @@ export const experience: Entry[] = [
   },
   {
     title: 'Graphic Designer at Mumble Design',
+    logo: 'mumble',
+    logoFit: 'fill',
     when: 'Aug 2017 - Mar 2018 / Udine, IT',
     points: [
       'Delivered graphic design solutions for prestigious Northern Italian wineries, including Jermann and Felluga. Developed social media strategies and creative assets tailored to the food & beverage sector.',
@@ -69,6 +81,12 @@ export const education: Entry[] = [
 ];
 
 export const certifications: Entry[] = [
-  { title: 'UX Design Institute', when: 'Issued Jul 2022', summary: 'Professional Certificate UI Design' },
-  { title: 'Google', when: 'Issued Jan 2026', summary: 'Google UX Design' },
+  {
+    title: 'UX Design Institute',
+    when: 'Issued Jul 2022',
+    summary: 'Professional Certificate UI Design',
+    logo: 'ux-design-institute',
+    logoFit: 'fill',
+  },
+  { title: 'Google', when: 'Issued Jan 2026', summary: 'Google UX Design', logo: 'google', logoFit: 'fit' },
 ];

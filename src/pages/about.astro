@@ -58,9 +58,16 @@ const toc = [
         <ol class="entries">
           {section.entries.map((entry) => (
             <li class="entry">
-              <div class="labels">
-                <Label variant="primary">{entry.title}</Label>
-                <Label>{entry.when}</Label>
+              <div class="entry-head">
+                {entry.logo && (
+                  <span class:list={['logo', entry.logoFit === 'fill' ? 'logo-fill' : 'logo-fit']}>
+                    <img src={`${base}/logos/${entry.logo}.webp`} alt="" loading="lazy" />
+                  </span>
+                )}
+                <div class="labels">
+                  <Label variant="primary">{entry.title}</Label>
+                  <Label>{entry.when}</Label>
+                </div>
               </div>
               {entry.summary && <p class="b1">{entry.summary}</p>}
               {entry.points && (
@@ -104,12 +111,47 @@ const toc = [
     gap: 4px;
   }
 
+  /* Logo tile first, then role and dates on the same row */
+  .entry-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  /* App-style tile, same look as the tool icons */
+  .logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--light-black) 10%, transparent);
+    border-radius: 22%;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.1);
+  }
+  .logo img {
+    display: block;
+  }
+  .logo-fill img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .logo-fit img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+  }
+
   .labels {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-    margin-bottom: 4px;
+    min-width: 0;
   }
 
   /* Long titles may wrap inside their pill on small screens */
