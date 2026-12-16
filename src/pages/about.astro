@@ -56,7 +56,7 @@ const toc = [
         <h2 class="H3">{section.title}</h2>
         <ol class="entries">
           {section.entries.map((entry) => (
-            <li class="entry">
+            <li class:list={['entry', { 'has-logo': !!entry.logo }]}>
               <div class="entry-head">
                 {entry.logo && (
                   <span class:list={['logo', entry.logoFit === 'fill' ? 'logo-fill' : 'logo-fit']}>
@@ -155,6 +155,14 @@ const toc = [
     align-items: flex-start;
     gap: 2px;
     min-width: 0;
+  }
+
+  /* With a logo, the description and bullets line up with the role text, not the logo */
+  .has-logo > p.b1 {
+    margin-left: 66px;
+  }
+  .has-logo > .points {
+    margin-left: 42px;
   }
 
   .entry-title,

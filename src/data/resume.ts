@@ -73,20 +73,20 @@ export const experience: Entry[] = [
 
 export const education: Entry[] = [
   {
-    title: 'University IUAV of Venice',
+    title: 'MA - Graphic Design and Multimedia Communication',
     when: '2015 - 2018 / Venice, IT',
-    summary: 'MA - Graphic Design and Multimedia Communication',
+    summary: 'University IUAV of Venice',
   },
-  { title: 'University of Trieste', when: '2012 - 2015 / Trieste, IT', summary: 'BA - Architecture' },
+  { title: 'BA - Architecture', when: '2012 - 2015 / Trieste, IT', summary: 'University of Trieste' },
 ];
 
 export const certifications: Entry[] = [
   {
-    title: 'UX Design Institute',
+    title: 'Professional Certificate UI Design',
     when: 'Issued Jul 2022',
-    summary: 'Professional Certificate UI Design',
+    summary: 'UX Design Institute',
     logo: 'ux-design-institute',
     logoFit: 'fill',
   },
-  { title: 'Google', when: 'Issued Jan 2026', summary: 'Google UX Design', logo: 'google', logoFit: 'fit' },
+  { title: 'Google UX Design', when: 'Issued Jan 2026', summary: 'Google', logo: 'google', logoFit: 'fit' },
 ];
