@@ -60,7 +60,6 @@ export const experience: Entry[] = [
 ];
 
 export const education: Entry[] = [
-  { title: 'UX Design Institute', when: '2022 / Berlin (Remote)', summary: 'Professional Certificate UI Design' },
   {
     title: 'University IUAV of Venice',
     when: '2015 - 2018 / Venice, IT',
