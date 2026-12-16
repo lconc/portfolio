@@ -5,7 +5,7 @@ import Button from '../components/Button.astro';
 import Label from '../components/Label.astro';
 import UsedTools from '../components/UsedTools.astro';
 import { tools } from '../data/tools';
-import { intro, resumeFile, experience, education, type Entry } from '../data/resume';
+import { intro, resumeFile, experience, education, certifications, type Entry } from '../data/resume';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -21,6 +21,7 @@ const rich = (s: string) =>
 const sections: { id: string; title: string; entries: Entry[] }[] = [
   { id: 'experience', title: 'Work Experience', entries: experience },
   { id: 'education', title: 'Education', entries: education },
+  { id: 'certifications', title: 'Licenses & certifications', entries: certifications },
 ];
 
 const toc = [

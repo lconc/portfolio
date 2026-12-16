@@ -68,3 +68,8 @@ export const education: Entry[] = [
   },
   { title: 'University of Trieste', when: '2012 - 2015 / Trieste, IT', summary: 'BA - Architecture' },
 ];
+
+export const certifications: Entry[] = [
+  { title: 'UX Design Institute', when: 'Issued Jul 2022', summary: 'Professional Certificate UI Design' },
+  { title: 'Google', when: 'Issued Jan 2026', summary: 'Google UX Design' },
+];
