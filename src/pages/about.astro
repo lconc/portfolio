@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Label from '../components/Label.astro';
+import UsedTools from '../components/UsedTools.astro';
+import { tools } from '../data/tools';
 import { intro, resumeFile, experience, education, type Entry } from '../data/resume';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -60,6 +62,12 @@ const sections: { id: string; title: string; entries: Entry[] }[] = [
       </section>
     ))
   }
+
+  <!-- Same tools as on the homepage -->
+  <section class="band" aria-labelledby="used-tools">
+    <h2 id="used-tools" class="heading H2">Used tools</h2>
+    <UsedTools names={tools.map((t) => t.name)} more={{ count: '+99', label: '…and probably a few more' }} />
+  </section>
 </Base>
 
 <style>

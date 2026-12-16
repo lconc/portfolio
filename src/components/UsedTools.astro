@@ -4,8 +4,10 @@ import { tools } from '../data/tools';
 
 interface Props {
   names: string[];
+  /** Optional last tile with a count, e.g. "+99", and its hover label */
+  more?: { count: string; label: string };
 }
-const { names } = Astro.props;
+const { names, more } = Astro.props;
 const list = names
   .map((n) => tools.find((t) => t.name.toLowerCase() === n.toLowerCase()))
   .filter((t): t is (typeof tools)[number] => !!t);
@@ -22,6 +24,16 @@ const tilt = [-4, 3, -2, 4, -3, 2];
         <span class="tool-name">{t.name}</span>
       </li>
     ))
+  }
+  {
+    more && (
+      <li class="tool tool-more" style="--rot: 3deg">
+        <span class="tool-icon" title={more.label}>
+          {more.count}
+        </span>
+        <span class="tool-name">{more.label}</span>
+      </li>
+    )
   }
 </ul>
 
@@ -51,6 +63,12 @@ const tilt = [-4, 3, -2, 4, -3, 2];
     transition:
       transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
       box-shadow 300ms ease;
+  }
+  .tool-more .tool-icon {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--light-primary);
   }
   .tool-icon svg {
     width: 28px;
