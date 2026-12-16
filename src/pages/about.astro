@@ -65,10 +65,12 @@ const toc = [
                 )}
                 <div class="labels">
                   <p class="entry-title b1-bold">{entry.title}</p>
+                  {/* Education and certificates: school or issuer right under the name, then the date */}
+                  {!entry.points && entry.summary && <p class="entry-org b1">{entry.summary}</p>}
                   <p class="entry-when b2">{entry.when}</p>
                 </div>
               </div>
-              {entry.summary && <p class="b1">{entry.summary}</p>}
+              {entry.points && entry.summary && <p class="b1">{entry.summary}</p>}
               {entry.points && (
                 <ul class="points b1">
                   {entry.points.map((point) => (
@@ -166,6 +168,7 @@ const toc = [
   }
 
   .entry-title,
+  .entry-org,
   .entry-when {
     margin: 0;
   }
