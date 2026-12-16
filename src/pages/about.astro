@@ -135,14 +135,22 @@ const toc = [
   .logo img {
     display: block;
   }
+  /* Logos with their own background: a smaller rounded square inside the tile, like the Adobe icons */
   .logo-fill img {
-    width: 100%;
-    height: 100%;
+    width: 56%;
+    height: 56%;
     object-fit: cover;
+    border-radius: 6px;
+  }
+  /* Logos on transparent (Veeva, upday, Google): just the logo, no tile */
+  .logo-fit {
+    background: none;
+    border: 0;
+    box-shadow: none;
   }
   .logo-fit img {
-    width: 70%;
-    height: 70%;
+    width: 80%;
+    height: 80%;
     object-fit: contain;
   }
 
