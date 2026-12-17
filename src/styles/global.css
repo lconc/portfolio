@@ -120,6 +120,8 @@ body.has-glow .footer {
 /* The header stays on top while scrolling: blur what passes underneath.
    Over the gradient alone the blur is invisible. */
 body.has-glow .header {
+  /* Slightly see-through, so the gradient shows but scrolled content doesn't fight the menu */
+  background: color-mix(in srgb, var(--white) 72%, transparent);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
