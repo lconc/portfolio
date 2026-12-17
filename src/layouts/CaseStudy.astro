@@ -645,10 +645,7 @@ const {
       margin-inline: calc(-1 * var(--gutter));
       padding: 16px 0;
       padding-right: 0;
-      /* See-through with a blur, like the header, so the page gradient isn't cut by a solid block */
-      background: color-mix(in srgb, var(--white) 72%, transparent);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
+      background: var(--white);
     }
 
     .toc-list {
