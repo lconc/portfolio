@@ -46,6 +46,17 @@ html {
   }
 }
 
+/* Never scroll sideways: anything wider than the screen (the homepage glow,
+   tilted cards) is cut off instead. "clip" keeps sticky elements working;
+   "hidden" is the fallback for older browsers. */
+html {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+}
+
 body {
   min-height: 100vh;
   display: flex;

@@ -26,6 +26,8 @@ const slides = showcase.length + 1;
 // Showcase (Lacebase, Packsense, Daily Pages + "Discover all case studies") is kept here for later
 // but hidden from the homepage. Set to true to bring it back.
 const SHOW_SHOWCASE = false;
+// Tools grid on the homepage: hidden for now, kept for later
+const SHOW_TOOLS = false;
 
 // Memoji next to the name: one at a time, swapping every 3 seconds (peace sign first)
 const memoji = [3, 4, 5, 1, 2, 6, 7];
@@ -73,7 +75,8 @@ const stats = [
       }
     </ul>
 
-    <!-- Tools, as a row of app icons -->
+    <!-- Tools, as a row of app icons (hidden via SHOW_TOOLS) -->
+    {SHOW_TOOLS && (
     <div class="tools">
       <h2 class="tools-title">Tools used so far</h2>
       <ul class="tools-list">
@@ -93,6 +96,7 @@ const stats = [
         </li>
       </ul>
     </div>
+    )}
   </section>
 
   <!-- Scroll showcase: full-bleed project backgrounds that cross-fade as you scroll -->
