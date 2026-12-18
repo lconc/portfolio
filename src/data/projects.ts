@@ -26,6 +26,19 @@ export interface Project {
 
 const allProjects: Project[] = [
   {
+    title: 'John Frusciante - An Augmented Biography',
+    tags: 'Editorial Design, Augmented Reality, Master Thesis',
+    filters: ['Solo Project', 'Other'],
+    summary:
+      'An illustrated biography of the guitarist that reads as a printed book and plays music and film over its pages through augmented reality.',
+    slug: 'frusciante-ar-book',
+    sticker: 'Now Playing',
+    content: 'frusciante-ar-book',
+    badge: 'Master thesis',
+    image: '/projects/frusciante-ar-book.webp',
+    draft: true, // hidden on the live site until the app chapter is ready
+  },
+  {
     title: 'Link Key People - AI Summary',
     tags: 'B2B, SaaS, Healthcare',
     filters: ['B2B', 'SaaS', 'AI'],
