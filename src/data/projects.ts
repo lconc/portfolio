@@ -4,7 +4,7 @@
 // `slug`    — page address: /projects/<slug>
 // `content` — which case study body to show (files in src/case-studies, kept in the vault)
 // `image`   — file in /public/projects (tile stays grey until the file exists)
-export const filters = ['All', 'B2B', 'B2C', 'SaaS', 'Mobile', 'AI', 'Solo Project', 'Other'] as const;
+export const filters = ['All', 'B2B', 'B2C', 'SaaS', 'Mobile', 'AI', 'AR', 'Solo Project', 'Other'] as const;
 export type Filter = Exclude<(typeof filters)[number], 'All'>;
 
 export interface Project {
@@ -27,16 +27,14 @@ export interface Project {
 const allProjects: Project[] = [
   {
     title: 'John Frusciante - An Augmented Biography',
-    tags: 'Editorial Design, Augmented Reality, Master Thesis',
-    filters: ['Solo Project', 'Other'],
+    tags: 'Editorial Design, Augmented Reality, Illustration',
+    filters: ['AR', 'Solo Project', 'Other', 'B2C'],
     summary:
       'An illustrated biography of the guitarist that reads as a printed book and plays music and film over its pages through augmented reality.',
     slug: 'frusciante-ar-book',
     sticker: 'Now Playing',
     content: 'frusciante-ar-book',
-    badge: 'Master thesis',
     image: '/projects/frusciante-ar-book.webp',
-    draft: true, // hidden on the live site until the app chapter is ready
   },
   {
     title: 'Link Key People - AI Summary',
