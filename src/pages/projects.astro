@@ -8,6 +8,33 @@ import { filters, projects } from '../data/projects';
 <Base title="Case Studies — Luca Concetti" active="projects">
   <section class="content">
     <div class="filter-bar">
+    <!-- Phones: one chip that opens a list of categories -->
+    <div class="filter-menu">
+      <button
+        type="button"
+        class="ds-chip filter-toggle"
+        aria-haspopup="listbox"
+        aria-expanded="false"
+        aria-controls="filter-list"
+      >
+        <span class="filter-toggle-label">Category: <span class="filter-current">All</span></span>
+        <svg class="filter-caret" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <ul id="filter-list" class="filter-list" role="listbox" aria-label="Filter projects" hidden>
+        {
+          filters.map((f, i) => (
+            <li role="option" class="filter-option b2" data-filter={f} aria-selected={i === 0 ? 'true' : 'false'} tabindex="-1">
+              <span>{f}</span>
+              <svg class="filter-check" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
     <div class="filters" role="group" aria-label="Filter projects">
       {
         filters.map((f, i) => (
@@ -27,7 +54,11 @@ import { filters, projects } from '../data/projects';
 </Base>
 
 <script>
-  const chips = document.querySelectorAll<HTMLButtonElement>('.ds-chip');
+  const chips = document.querySelectorAll<HTMLButtonElement>('.filters .ds-chip');
+  const toggle = document.querySelector<HTMLButtonElement>('.filter-toggle');
+  const list = document.querySelector<HTMLUListElement>('.filter-list');
+  const options = document.querySelectorAll<HTMLLIElement>('.filter-option');
+  const current = document.querySelector<HTMLElement>('.filter-current');
   const tiles = document.querySelectorAll<HTMLElement>('.grid > [data-filters]');
   const empty = document.querySelector<HTMLElement>('.empty');
 
@@ -40,21 +71,55 @@ import { filters, projects } from '../data/projects';
       if (show) visible++;
     });
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
+    options.forEach((o) => o.setAttribute('aria-selected', String(o.dataset.filter === filter)));
+    if (current) current.textContent = filter;
+    toggle?.setAttribute('aria-pressed', String(filter !== 'All'));
     if (empty) empty.hidden = visible > 0;
   }
 
-  chips.forEach((chip) =>
-    chip.addEventListener('click', () => {
-      const filter = chip.dataset.filter ?? 'All';
-      apply(filter);
-      const url = new URL(location.href);
-      if (filter === 'All') url.searchParams.delete('filter');
-      else url.searchParams.set('filter', filter);
-      try {
-        history.replaceState(null, '', url);
-      } catch {}
-    }),
-  );
+  function choose(filter: string) {
+    apply(filter);
+    const url = new URL(location.href);
+    if (filter === 'All') url.searchParams.delete('filter');
+    else url.searchParams.set('filter', filter);
+    try {
+      history.replaceState(null, '', url);
+    } catch {}
+  }
+
+  chips.forEach((chip) => chip.addEventListener('click', () => choose(chip.dataset.filter ?? 'All')));
+
+  // Phone dropdown
+  function openMenu() {
+    if (!list || !toggle) return;
+    list.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    const sel = list.querySelector<HTMLElement>('[aria-selected="true"]') ?? options[0];
+    sel?.focus();
+  }
+  function closeMenu(focusToggle = false) {
+    if (!list || !toggle || list.hidden) return;
+    list.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    if (focusToggle) toggle.focus();
+  }
+  toggle?.addEventListener('click', () => (list?.hidden ? openMenu() : closeMenu()));
+  options.forEach((o, i) => {
+    o.addEventListener('click', () => {
+      choose(o.dataset.filter ?? 'All');
+      closeMenu(true);
+    });
+    o.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); options[Math.min(i + 1, options.length - 1)].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); options[Math.max(i - 1, 0)].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.click(); }
+      else if (e.key === 'Tab') closeMenu();
+    });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(true); });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.filter-menu')) closeMenu();
+  });
 
   const initial = new URL(location.href).searchParams.get('filter');
   if (initial && [...chips].some((c) => c.dataset.filter === initial)) apply(initial);
@@ -89,6 +154,63 @@ import { filters, projects } from '../data/projects';
   }
 
 
+
+  /* Phones get one chip with a dropdown instead of the row of chips */
+  .filter-menu {
+    position: relative;
+    display: none;
+  }
+  .filter-toggle {
+    gap: 8px;
+  }
+  .filter-caret {
+    transition: transform 160ms ease;
+  }
+  .filter-toggle[aria-expanded='true'] .filter-caret {
+    transform: rotate(180deg);
+  }
+  .filter-list {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 10;
+    min-width: 220px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--white);
+    border: 1px solid var(--divider);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  }
+  .filter-list[hidden] {
+    display: none;
+  }
+  .filter-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--black);
+    cursor: pointer;
+  }
+  .filter-option:hover,
+  .filter-option:focus-visible {
+    background: var(--accent-soft);
+    outline: none;
+  }
+  .filter-option[aria-selected='true'] {
+    color: var(--accent);
+  }
+  .filter-check {
+    visibility: hidden;
+  }
+  .filter-option[aria-selected='true'] .filter-check {
+    visibility: visible;
+  }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -116,8 +238,10 @@ import { filters, projects } from '../data/projects';
       justify-content: flex-start;
     }
     .filters {
-      justify-content: flex-start;
-      gap: 8px;
+      display: none;
+    }
+    .filter-menu {
+      display: block;
     }
     .grid {
       grid-template-columns: 1fr;
