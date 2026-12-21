@@ -4,6 +4,11 @@
 // That HTML is encrypted (AES-GCM, key from PBKDF2-SHA256) and replaced with a
 // password form; the browser decrypts it when the right password is entered.
 //
+// Images inside the protected part are embedded in the encrypted HTML.
+// Videos (.mp4, .webm, .mov) are too big for that: each one is encrypted
+// with the same key into its own .enc file next to the page assets, and the
+// browser decrypts it after unlocking, when the video comes into view.
+//
 // The password comes from the CASE_STUDY_PASSWORD environment variable
 // (a GitHub Actions secret). Without it, the content is removed entirely,
 // so a protected page is never published in readable form.
@@ -20,9 +25,8 @@ const password = process.env.PAGE_PASSWORD || process.env.CASE_STUDY_PASSWORD ||
 
 const b64 = (buf) => Buffer.from(buf).toString('base64');
 
-async function encrypt(plaintext) {
+async function pageKey() {
   const salt = crypto.getRandomValues(new Uint8Array(16));
-  const iv = crypto.getRandomValues(new Uint8Array(12));
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey(
     { name: 'PBKDF2', salt, iterations: ITERATIONS, hash: 'SHA-256' },
@@ -31,9 +35,24 @@ async function encrypt(plaintext) {
     false,
     ['encrypt'],
   );
+  return { salt, key };
+}
+
+async function encrypt({ salt, key }, plaintext) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
   const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(plaintext));
   return { salt: b64(salt), iv: b64(iv), data: b64(data) };
 }
+
+// Encrypted file layout: 12-byte IV, then the AES-GCM ciphertext
+async function encryptFile({ key }, bytes) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes);
+  return Buffer.concat([Buffer.from(iv), Buffer.from(data)]);
+}
+
+const VIDEO_TYPES = { '.mp4': 'video/mp4', '.m4v': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime' };
+const IMAGE_TYPES = { '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.gif': 'image/gif', '.avif': 'image/avif' };
 
 function gate(payload) {
   const attrs = payload
@@ -85,10 +104,47 @@ function gate(payload) {
     const html = new TextDecoder().decode(plain);
     const tpl = document.createElement('template');
     tpl.innerHTML = html;
+    const videos = [...tpl.content.querySelectorAll('[data-enc-src]')];
     gate.replaceWith(tpl.content);
+    loadVideos(videos, key);
     try { sessionStorage.setItem(KEY, pw); } catch {}
     document.dispatchEvent(new Event('protected:unlocked'));
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+
+  // Encrypted videos: fetched and decrypted when they come close to the screen
+  async function fetchEnc(url) {
+    let res = await fetch(url);
+    // In the preview the pages sit next to their assets, so try the path without its leading folder too
+    if (!res.ok && url.startsWith('/')) res = await fetch(url.slice(url.indexOf('/case-studies/') + 1));
+    if (!res.ok) throw new Error('missing ' + url);
+    return new Uint8Array(await res.arrayBuffer());
+  }
+  async function decryptVideo(el, key) {
+    const buf = await fetchEnc(el.dataset.encSrc);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, key, buf.subarray(12));
+    const url = URL.createObjectURL(new Blob([plain], { type: el.dataset.encType || 'video/mp4' }));
+    el.removeAttribute('data-enc-src');
+    el.src = url;
+    const video = el.tagName === 'VIDEO' ? el : el.closest('video');
+    if (!video) return;
+    video.load();
+    if (video.autoplay) video.play().catch(() => {});
+  }
+  function loadVideos(els, key) {
+    if (!els.length) return;
+    const start = (el) => decryptVideo(el, key).catch((err) => console.warn('protected video:', err));
+    if (!('IntersectionObserver' in window)) return els.forEach(start);
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        const v = e.target;
+        (v.matches('[data-enc-src]') ? [v] : [...v.querySelectorAll('[data-enc-src]')]).forEach(start);
+      }
+    }, { rootMargin: '600px 0px' });
+    const watched = new Set(els.map((el) => (el.tagName === 'SOURCE' ? el.closest('video') ?? el : el)));
+    watched.forEach((el) => io.observe(el));
   }
 
   if ('unavailable' in gate.dataset) {
@@ -121,6 +177,7 @@ function htmlFiles(dir) {
 }
 
 let count = 0;
+const videoFiles = new Set();
 const toDelete = new Set();
 for (const file of htmlFiles(DIST)) {
   let html = fs.readFileSync(file, 'utf8');
@@ -128,17 +185,34 @@ for (const file of htmlFiles(DIST)) {
   if (a === -1) continue;
   const b = html.indexOf(END, a);
   if (b === -1) throw new Error(`Missing ${END} in ${file}`);
-  // Embed the protected images in the encrypted HTML, so they are not
-  // published as plain files next to the page
-  const secret = html.slice(a + START.length, b).replace(/src="([^"]*\/case-studies\/[^"]+)"/g, (m, url) => {
+  const k = password ? await pageKey() : null;
+  const tag = k ? Buffer.from(k.salt).toString('hex').slice(0, 8) : '';
+  let secret = html.slice(a + START.length, b);
+  // Videos: encrypt each file on its own and point the page at the encrypted copy
+  const videoJobs = [];
+  secret = secret.replace(/\ssrc="([^"]*\/case-studies\/[^"]+\.(mp4|m4v|webm|mov))"/gi, (m, url, ext) => {
     const rel = url.slice(url.indexOf('/case-studies/') + 1);
     const file = path.join(DIST, rel);
-    if (!fs.existsSync(file)) return m;
+    if (!fs.existsSync(file) || !k) return m;
     toDelete.add(file);
-    const type = { '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.gif': 'image/gif' }[path.extname(file)] ?? 'image/jpeg';
-    return `src="data:${type};base64,${fs.readFileSync(file).toString('base64')}"`;
+    videoJobs.push({ file, out: `${file}.${tag}.enc` });
+    const type = VIDEO_TYPES['.' + ext.toLowerCase()];
+    return ` data-enc-src="${url}.${tag}.enc" data-enc-type="${type}"`;
   });
-  const payload = password ? await encrypt(secret) : null;
+  for (const job of videoJobs) fs.writeFileSync(job.out, await encryptFile(k, fs.readFileSync(job.file)));
+  videoJobs.forEach((j) => videoFiles.add(j.file));
+  // Embed the protected images (and video posters) in the encrypted HTML, so they are not
+  // published as plain files next to the page
+  secret = secret.replace(/(?<![\w-])(src|poster)="([^"]*\/case-studies\/[^"]+)"/g, (m, attr, url) => {
+    const rel = url.slice(url.indexOf('/case-studies/') + 1);
+    const file = path.join(DIST, rel);
+    const ext = path.extname(file).toLowerCase();
+    if (!fs.existsSync(file) || VIDEO_TYPES[ext] || ext === '.enc') return m;
+    toDelete.add(file);
+    const type = IMAGE_TYPES[ext] ?? 'image/jpeg';
+    return `${attr}="data:${type};base64,${fs.readFileSync(file).toString('base64')}"`;
+  });
+  const payload = k ? await encrypt(k, secret) : null;
   html = html.slice(0, a) + gate(payload) + html.slice(b + END.length);
   fs.writeFileSync(file, html);
   count++;
@@ -156,4 +230,6 @@ if (fs.existsSync(path.join(DIST, 'case-studies'))) {
 }
 const csDir = path.join(DIST, 'case-studies');
 if (fs.existsSync(csDir) && fs.readdirSync(csDir).length === 0) fs.rmdirSync(csDir);
-if (toDelete.size) console.log(`protect: embedded and removed ${toDelete.size} protected images`);
+const images = toDelete.size - videoFiles.size;
+if (images) console.log(`protect: embedded and removed ${images} protected images`);
+if (videoFiles.size) console.log(`protect: encrypted ${videoFiles.size} protected videos`);
