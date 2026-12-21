@@ -66,5 +66,39 @@ const {
         }),
       );
     </script>
+    <script is:inline>
+      // Autoplaying videos on phones: iPhones only autoplay muted, inline videos, and
+      // Low Power Mode blocks autoplay altogether. Start each one when it scrolls into
+      // view, and show its controls if the browser refuses, so it can be played by hand.
+      (() => {
+        const ready = (v) => {
+          if (v.dataset.autoplayReady) return;
+          v.dataset.autoplayReady = '1';
+          v.muted = true;
+          v.defaultMuted = true;
+          v.playsInline = true;
+          v.setAttribute('playsinline', '');
+        };
+        const tryPlay = (v) => {
+          if (!v.paused || !v.currentSrc) return;
+          v.play().catch(() => { v.controls = true; });
+        };
+        const io = 'IntersectionObserver' in window
+          ? new IntersectionObserver((entries) => {
+              for (const e of entries) if (e.isIntersecting) tryPlay(e.target);
+            }, { threshold: 0.25 })
+          : null;
+        const scan = () =>
+          document.querySelectorAll('video[autoplay]').forEach((v) => {
+            if (v.dataset.autoplayReady) return;
+            ready(v);
+            v.addEventListener('loadeddata', () => tryPlay(v));
+            io ? io.observe(v) : tryPlay(v);
+          });
+        scan();
+        // Protected case studies add their videos after the password is entered
+        document.addEventListener('protected:unlocked', scan);
+      })();
+    </script>
   </body>
 </html>

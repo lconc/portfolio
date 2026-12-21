@@ -125,11 +125,21 @@ function gate(payload) {
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, key, buf.subarray(12));
     const url = URL.createObjectURL(new Blob([plain], { type: el.dataset.encType || 'video/mp4' }));
     el.removeAttribute('data-enc-src');
-    el.src = url;
     const video = el.tagName === 'VIDEO' ? el : el.closest('video');
     if (!video) return;
+    // Give the file to the <video> itself: iOS Safari is more reliable that way than with <source>
+    if (el !== video) el.remove();
+    // iPhones only autoplay a video that is muted and inline, set as properties too
+    if (video.hasAttribute('muted')) { video.muted = true; video.defaultMuted = true; }
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.src = url;
     video.load();
-    if (video.autoplay) video.play().catch(() => {});
+    if (video.hasAttribute('autoplay')) {
+      // Low Power Mode and some browsers block autoplay: show the controls so it can be started by hand
+      video.play().catch(() => { video.controls = true; });
+    }
   }
   function loadVideos(els, key) {
     if (!els.length) return;
