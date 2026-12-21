@@ -594,16 +594,29 @@ const {
     border-radius: var(--medium);
   }
   /* Hand-drawn sketches sit on white paper: outline them so they read as a card */
-  /* User quotes: big text with an accent bar, side by side on wide screens */
+  /* User quotes: boxed cards set apart from the text, side by side on wide screens */
   .article :global(.quotes) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 24px;
+    gap: 16px;
+    margin: 40px 0;
   }
   .article :global(.quote) {
+    position: relative;
     margin: 0;
-    padding: 4px 0 4px 20px;
-    border-left: 3px solid var(--accent);
+    padding: 56px 28px 28px;
+    background: var(--accent-soft);
+    border-radius: 16px;
+  }
+  .article :global(.quote)::before {
+    content: '“';
+    position: absolute;
+    top: 14px;
+    left: 26px;
+    font-size: 56px;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--accent);
   }
   .article :global(.quote p) {
     margin: 0;
