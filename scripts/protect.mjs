@@ -179,6 +179,7 @@ function htmlFiles(dir) {
 let count = 0;
 const videoFiles = new Set();
 const toDelete = new Set();
+const protectedSlugs = new Set();
 for (const file of htmlFiles(DIST)) {
   let html = fs.readFileSync(file, 'utf8');
   const a = html.indexOf(START);
@@ -213,6 +214,8 @@ for (const file of htmlFiles(DIST)) {
     return `${attr}="data:${type};base64,${fs.readFileSync(file).toString('base64')}"`;
   });
   const payload = k ? await encrypt(k, secret) : null;
+  const m = path.relative(DIST, file).match(/^projects\/([^/]+)\/index\.html$/);
+  if (m) protectedSlugs.add(m[1]);
   html = html.slice(0, a) + gate(payload) + html.slice(b + END.length);
   fs.writeFileSync(file, html);
   count++;
@@ -222,6 +225,21 @@ if (!count) console.log('protect: no protected pages found');
 
 // Protected images now live only inside the encrypted pages
 for (const file of toDelete) fs.rmSync(file);
+// Any other file left in a protected case study's asset folder (e.g. an image the
+// page no longer uses) would be published unencrypted: remove it too
+let leftovers = 0;
+for (const slug of protectedSlugs) {
+  const dir = path.join(DIST, 'case-studies', slug);
+  if (!fs.existsSync(dir)) continue;
+  for (const f of fs.readdirSync(dir, { recursive: true })) {
+    const p = path.join(dir, f);
+    if (fs.statSync(p).isFile() && !p.endsWith('.enc')) {
+      fs.rmSync(p);
+      leftovers++;
+    }
+  }
+}
+if (leftovers) console.log(`protect: removed ${leftovers} unused files from protected case studies`);
 if (fs.existsSync(path.join(DIST, 'case-studies'))) {
   for (const dir of fs.readdirSync(path.join(DIST, 'case-studies'))) {
     const p = path.join(DIST, 'case-studies', dir);
