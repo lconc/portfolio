@@ -625,6 +625,17 @@ const {
     font-weight: 700;
     color: var(--black);
   }
+  /* Phones: quote mark on the same row as the text, to save vertical space */
+  @media (max-width: 599px) {
+    .article :global(.quote) {
+      padding: 20px 20px 20px 60px;
+    }
+    .article :global(.quote)::before {
+      top: 18px;
+      left: 18px;
+      font-size: 48px;
+    }
+  }
 
   .article :global(.figure.sketch) {
     background: #fff;
