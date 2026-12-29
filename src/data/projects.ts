@@ -26,6 +26,18 @@ export interface Project {
 
 const allProjects: Project[] = [
   {
+    title: 'Sixth Man - Key Players',
+    tags: 'B2B, SaaS, Data Viz, People Interactions',
+    filters: ['B2B', 'SaaS', 'AI'],
+    summary:
+      'A scouting workspace for pro basketball front offices. Lists, notes and an AI summary of the last 90 days replace the note taking app scouts keep next to their software.',
+    slug: 'sixth-man-key-players',
+    sticker: 'Off the bench',
+    content: 'sixth-man-key-players',
+    badge: 'Fictional product',
+    image: '/projects/sixth-man-key-players.webp',
+  },
+  {
     title: 'Link Key Accounts - Metrics Tab',
     tags: 'B2B, SaaS, Metrics, Data Viz',
     filters: ['B2B', 'SaaS'],

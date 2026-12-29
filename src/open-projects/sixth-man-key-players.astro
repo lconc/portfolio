@@ -1,0 +1,486 @@
+---
+// Case study body: Sixth Man - Key Players (fictional product and data).
+// Public, so it is stored readable in src/open-projects, not in the encrypted vault.
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Label from '../components/Label.astro';
+import Stat from '../components/Stat.astro';
+import UsedTools from '../components/UsedTools.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dir = `${base}/open-projects/sixth-man-key-players`;
+const img = (name: string) => `${dir}/${name}.webp`;
+---
+
+<aside class="disclaimer" aria-label="Disclaimer">
+  <p class="b1">
+    <strong>Sixth Man is a fictional product.</strong> The league, the teams, the players and all the numbers are
+    invented. The real case study is password-protected.
+  </p>
+  <Button icon="arrow-right" href={`${base}/projects/lka-key-contacts`}>See the real case study</Button>
+</aside>
+
+<section id="description">
+  <div class="overview">
+    <div class="block task">
+      <Label variant="primary">Task</Label>
+      <p class="b2">
+        Give scouts one place to follow the players they care about, so they no longer need a separate note taking app
+        next to their scouting software.
+      </p>
+    </div>
+    <div class="block product">
+      <Label variant="primary">Product description</Label>
+      <div class="prose b1">
+        <p>
+          Sixth Man is a scouting workspace for the front office of a pro basketball team. Scouts use it to follow players
+          on other teams, spend less time on research and be ready when a trade or a free agent comes up.
+        </p>
+        <p>
+          Every team has its own page with the roster, the cap sheet, the schedule and the players worth following. Every
+          player comes with his season numbers, his recent news and the people who already know him.
+        </p>
+      </div>
+    </div>
+    <div class="block achievements">
+      <Label variant="primary">Achievements</Label>
+      <div class="stats">
+        <Stat icon="footprints" title="5 steps in 2 tools → 3 steps in 1" caption="Steps to save a player with a note, counted on the prototype" />
+        <Stat icon="unplug" title="1 tool less" caption="No separate note taking app" />
+        <Stat icon="sparkles" title="3 features" caption="Table view, notes, AI 90-day summary" />
+        <Stat icon="brain" title="90 days" caption="Of player news condensed by the AI summary" />
+      </div>
+    </div>
+  </div>
+  <img class="figure" src={img('hero')} alt="The Key Players table on a desktop monitor" width="1600" height="1600" />
+  <div class="used-tools-row" style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px">
+    <p class="b1" style="margin: 0">Used tools</p>
+    <UsedTools names={['Figma', 'Claude', 'Gemini', 'Jira', 'GitHub', 'Excel', 'OneNote']} />
+  </div>
+</section>
+
+<section id="my-role">
+  <h2 class="H3">My role</h2>
+  <div class="prose b1">
+    <p>
+      I was the lead designer on the product team working with a PM, 3 front-end developers and 2 back-end
+      developers. This project took place over 2 months in 2025. I owned the entire design process, from the
+      ideation to the handover to developers, including user interviews and testing.
+    </p>
+  </div>
+</section>
+
+<section id="context">
+  <h2 class="H3">Context and problem</h2>
+  <div class="prose b1">
+    <p>
+      Key Players is where scouts save the players they follow, or want to follow, on another team. A scout can cover
+      dozens of players at once and has to defend an opinion on each of them, often on short notice.
+    </p>
+    <p>
+      The numbers live in the scouting software, but the opinions don't. Without a place for them, a scout keeps a second
+      system in a note taking app. Saving one note takes 5 steps across 2 tools:
+    </p>
+    <ol>
+      <li>Search for the player in Sixth Man.</li>
+      <li>Copy his details out.</li>
+      <li>Paste them into a note taking app.</li>
+      <li>Add notes by hand.</li>
+      <li>Go back to Sixth Man to check for news.</li>
+    </ol>
+    <p>
+      The note taking app ends up holding the players' names, the scout's own notes on each one and the players still to
+      see. I wanted to cover all of that inside the product.
+    </p>
+  </div>
+  <video
+      class="figure"
+      src={`${dir}/old-flow.mp4`}
+      poster={img('old-flow-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="The old flow: searching for a player, copying his details, pasting them into a note taking app, writing a note and going back, with a step counter that ends at 5 steps across 2 tools"
+    ></video>
+</section>
+
+<section id="user-needs">
+  <h2 class="H3">User Needs</h2>
+  <div class="prose b1">
+    <p>I worked with two kinds of scout in mind. One loses time moving between tools. The other has a system that works and sees no reason to change it. I wrote a line for each of them, to keep both in the room while designing. They are not quotes from interviews.</p>
+  </div>
+  <div class="quotes">
+    <blockquote class="quote">
+      <p>By the time I find my note on him, the call is over</p>
+    </blockquote>
+    <blockquote class="quote">
+      <p>My notes are a mess, but it's my mess and I know where everything is</p>
+    </blockquote>
+  </div>
+  <div class="prose b1">
+    <p>I designed for the first one. A scout who is happy with his own notes won't move for a new feature, and trying to convince him would have made the product heavier for everybody else.</p>
+  </div>
+  <img class="figure sketch" src={img('sketch-old')} alt="Sketch, before: find him in the app, copy and paste, notes app, write by hand, and back for news. After: the player, the note and the news in one place" width="1600" height="633" loading="lazy" />
+  <div class="prose b1">
+    <p>To wrap up, these are the needs I designed for:</p>
+    <ul class="icon-list">
+      <li><span class="icon-list-icon"><Icon name="list-plus" size={20} /></span><span>Keep players in lists made for a purpose, e.g. the trade deadline or a road trip.</span></li>
+      <li><span class="icon-list-icon"><Icon name="share-2" size={20} /></span><span>Share lists with the rest of the front office.</span></li>
+      <li><span class="icon-list-icon"><Icon name="notebook-pen" size={20} /></span><span>Write notes next to the player, not in a separate tool.</span></li>
+      <li><span class="icon-list-icon"><Icon name="history" size={20} /></span><span>See what happened to a player recently without reading every game report.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="how-might-we">
+  <h2 class="H3">How might we?</h2>
+  <div class="prose b1">
+    <p>How might we replace the note taking app, and make Sixth Man the place where scouts keep their opinions as well as their numbers?</p>
+    <p>The goal was to turn the software from something you search into something you work in. Lists that live in the product stay up to date when a player is traded, hurt or benched, and the whole front office can open them.</p>
+    <p>I wanted to include drag and drop, so that moving a player from one list to another feels as natural as moving a name on a whiteboard.</p>
+  </div>
+  <img class="figure sketch" src={img('sketch-drag')} alt="Sketch: a jersey dragged from the roster into the Deadline targets list" width="1600" height="600" loading="lazy" />
+  <div class="iteration" id="option-1">
+    <h3 class="b1-bold iteration-title">Option 1: a board</h3>
+    <img class="figure sketch" src={img('sketch-board')} alt="Sketch, option 1: lists as tabs on top and groups as columns, with a plus to add a group" width="1600" height="867" loading="lazy" />
+    <div class="prose b1">
+      <p>The first direction treats players like names on a playbook board. Lists are tabs on top, groups are columns, and every card has quick actions for a note, a flag and more. A + at the end of the row adds a new group.</p>
+    </div>
+  </div>
+  <div class="iteration" id="option-2">
+    <h3 class="b1-bold iteration-title">Option 2: a shortlist and a list</h3>
+    <img class="figure sketch" src={img('sketch-short')} alt="Sketch, option 2: the shortlist on the left with an add to list button, the list with its groups on the right" width="1600" height="1033" loading="lazy" />
+    <div class="prose b1">
+      <p>Here the shortlist sits on the left, one click away from a list. Groups live inside the list, and every player has a status that says where the conversation stands: called, meeting set, no reply.</p>
+    </div>
+  </div>
+  <div class="iteration" id="option-3">
+    <h3 class="b1-bold iteration-title">Option 3: lists get their own page</h3>
+    <img class="figure sketch" src={img('sketch-lists')} alt="Sketch, option 3: My lists on its own page, with an empty side for a second list" width="1600" height="933" loading="lazy" />
+    <div class="prose b1">
+      <p>Lists move to a page of their own, with the contact status on every card. The empty right side leaves room to open a second list next to the first and compare them.</p>
+    </div>
+  </div>
+  <div class="iteration" id="option-4">
+    <h3 class="b1-bold iteration-title">Option 4: groups inside Key Players</h3>
+    <img class="figure sketch" src={img('sketch-groups')} alt="Sketch, option 4: groups as chips and cards with season numbers and the colleague who knows the player" width="1600" height="967" loading="lazy" />
+    <div class="prose b1">
+      <p>This option brings everything back to the team page. Groups are chips, one click away. Each card shows why the player matters: his season in three numbers and the colleague who already knows him. The affiliate team can be included, and suggestions from colleagues appear at the bottom.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ideate">
+  <h2 class="H3">Prototypes</h2>
+  <div class="prose b1">
+    <p>I turned the four options into simple prototypes, to feel the difference between them. Each one is a different way of building and organising a list of key players.</p>
+  </div>
+  <div class="iteration" id="prototype-1">
+    <h3 class="b1-bold iteration-title">Prototype 1: a new column on the board</h3>
+    <video
+      class="figure"
+      src={`${dir}/prototype-board.mp4`}
+      poster={img('prototype-board-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="Prototype 1: adding a column to the board, dragging two players into it and writing a note"
+    ></video>
+    <div class="prose b1">
+      <p>Adding a column makes room for a new group, and players are dragged into it from any other column. The note opens on the card, so the reason for the move is written down right away.</p>
+    </div>
+  </div>
+  <div class="iteration" id="prototype-2">
+    <h3 class="b1-bold iteration-title">Prototype 2: from shortlist to list</h3>
+    <video
+      class="figure"
+      src={`${dir}/prototype-shortlist.mp4`}
+      poster={img('prototype-shortlist-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="Prototype 2: adding a player from the shortlist to a list, dragging him to another group and writing a note"
+    ></video>
+    <div class="prose b1">
+      <p>One click moves a player from the shortlist into the list, then he is dragged into the right group. It's quick, but the page has to hold two lists at the same time.</p>
+    </div>
+  </div>
+  <div class="iteration" id="prototype-3">
+    <h3 class="b1-bold iteration-title">Prototype 3: lists side by side</h3>
+    <video
+      class="figure"
+      src={`${dir}/prototype-lists.mp4`}
+      poster={img('prototype-lists-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="Prototype 3: creating a new list next to the first one, dragging a player into it and writing a note"
+    ></video>
+    <div class="prose b1">
+      <p>A new list opens next to the first one, so players can be moved while both are visible. The price is that lists are no longer on the team page, where the scout starts.</p>
+    </div>
+  </div>
+  <div class="iteration" id="prototype-4">
+    <h3 class="b1-bold iteration-title">Prototype 4: groups inside Key Players</h3>
+    <video
+      class="figure"
+      src={`${dir}/prototype-groups.mp4`}
+      poster={img('prototype-groups-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="Prototype 4: switching groups, creating a new group, adding a suggested player and writing a note"
+    ></video>
+    <div class="prose b1">
+      <p>Everything stays on the team page. A new group is created on the spot, a suggested player joins it with one click, and the note is written on his card.</p>
+    </div>
+  </div>
+</section>
+
+<section id="key-features">
+  <h2 class="H3">Key Features</h2>
+  <div class="prose b1">
+    <p>Prototype 4 kept the scout on the team page, so I built on that one. One thing was still missing: cards look good with six players and get slow with thirty. Notes apps and spreadsheets are read in rows, so I replaced the cards with a table.</p>
+  </div>
+  <div class="feature-boxes">
+    <div class="feature-box">
+      <h3 class="b1-bold">A table instead of cards</h3>
+      <p class="b1">One row per player, with his season numbers, his news, the last contact and the next step. A whole list can be read from top to bottom.</p>
+    </div>
+    <div class="feature-box">
+      <h3 class="b1-bold">Notes in the row</h3>
+      <p class="b1">The next step is written straight into the table. No pop-up to open, no second app, and colleagues see it when the list is shared.</p>
+    </div>
+    <div class="feature-box">
+      <h3 class="b1-bold">AI summary of the last 90 days</h3>
+      <p class="b1">Injuries, role changes and contract news in a few lines for each player. The AI icon marks the text, and when there is no news it says so.</p>
+    </div>
+  </div>
+  <div class="figures" style="gap: 16px">
+    <img class="figure sketch" src={img('sketch-map')} alt="Sketch: Key Players is made of lists, groups, players and notes" width="1600" height="667" loading="lazy" />
+    <img class="figure sketch" src={img('sketch-table')} alt="Sketch of the chosen direction: a table with season numbers, AI news, contact log and next steps" width="1600" height="1000" loading="lazy" />
+  </div>
+</section>
+
+<section id="edge-cases">
+  <h2 class="H3">Smaller devices and edge cases</h2>
+  <div class="iteration" id="tablet-view">
+    <h3 class="b1-bold iteration-title">Tablet view</h3>
+    <video
+      class="figure"
+      src={`${dir}/table-tablet.mp4`}
+      poster={img('table-tablet-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="Key Players on a tablet: the AI summary loads, the table is swiped sideways, a next step is typed and the list is renamed"
+    ></video>
+    <div class="prose b1">
+      <p>Scouts spend a lot of time in arenas and on the road, so Key Players also has to work on a tablet. A phone would be too small for this table, so the tablet is the smallest screen I designed for. The table is the same as on desktop and scrolls sideways to reach the next steps and the row menu. Every action works with a tap.</p>
+    </div>
+  </div>
+  <div class="iteration" id="empty-state">
+    <h3 class="b1-bold iteration-title">Empty state</h3>
+    <video
+      class="figure"
+      src={`${dir}/empty-state.mp4`}
+      poster={img('empty-state-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="The empty state: adding the first player from a search, then his AI summary, next step and row menu"
+    ></video>
+    <div class="prose b1">
+      <p>The first time a scout opens Key Players there is nothing to show, so the page explains what it is for and offers one action. After a search and a click the first player is in the table, and his 90-day summary starts to load. That way the most useful part of the feature shows up straight away.</p>
+    </div>
+  </div>
+</section>
+
+<section id="final">
+  <h2 class="H3">Final Implementation</h2>
+  <div class="figures">
+    <video
+      class="figure"
+      src={`${dir}/final-table.mp4`}
+      poster={img('final-table-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="The final Key Players table: the AI summary loads, a next step is typed inline, the row menu opens and the list is renamed"
+    ></video>
+    <img class="figure" src={img('final-tablet')} alt="The Key Players table on a tablet" width="1600" height="1600" loading="lazy" />
+    <img class="figure" src={img('final-news')} alt="Key Players on a laptop while the AI summaries are loading" width="1600" height="1600" loading="lazy" />
+    <img class="figure" src={img('final-next-steps')} alt="Key Players on a laptop with a next step being written in the table" width="1600" height="1600" loading="lazy" />
+  </div>
+</section>
+
+<section id="outcome">
+  <h2 class="H3">Outcome</h2>
+  <div class="prose b1">
+    <p>The best starting point was the workaround itself. When people rebuild a feature in another tool, they are showing you exactly what the product is missing.</p>
+    <p>The step count comes from the Sixth Man prototype.</p>
+  </div>
+  <div class="stats" style="margin-top: 24px">
+        <Stat icon="footprints" title="5 steps in 2 tools → 3 steps in 1" caption="Steps to save a player with a note, counted on the prototype" />
+        <Stat icon="unplug" title="1 tool less" caption="No separate note taking app" />
+        <Stat icon="sparkles" title="3 features" caption="Table view, notes, AI 90-day summary" />
+        <Stat icon="brain" title="90 days" caption="Of player news condensed by the AI summary" />
+  </div>
+</section>
+
+<style>
+  /* Fictional product note, right under the title */
+  .disclaimer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding: 20px 24px;
+    background: var(--accent-soft);
+    border-radius: 16px;
+  }
+  .disclaimer p {
+    margin: 0;
+  }
+  .disclaimer :global(.ds-btn) {
+    flex: none;
+  }
+  @media (max-width: 599px) {
+    .disclaimer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: 'task product achievements';
+    gap: 40px;
+    margin-bottom: 24px;
+  }
+  .task {
+    grid-area: task;
+  }
+  .achievements {
+    grid-area: achievements;
+  }
+  .product {
+    grid-area: product;
+  }
+  .block {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .iteration {
+    margin-top: 72px;
+  }
+  h2 + .iteration {
+    margin-top: 0;
+  }
+  .iteration-title {
+    margin: 0 0 16px;
+  }
+  .iteration > .figure + .prose {
+    margin-top: 12px;
+  }
+  .icon-list {
+    list-style: none;
+    padding-left: 0 !important;
+    display: grid;
+    gap: 16px;
+    margin-top: 8px !important;
+  }
+  .icon-list li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .icon-list-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .feature-boxes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 32px 0 40px;
+  }
+  .feature-box {
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .feature-box h3 {
+    margin: 0 0 8px;
+  }
+  .feature-box p {
+    margin: 0;
+  }
+  @media (max-width: 1199px) {
+    .overview {
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+  }
+  @media (max-width: 899px) {
+    .feature-boxes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 599px) {
+    .overview {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'task' 'achievements' 'product';
+      gap: 24px;
+    }
+  }
+</style>

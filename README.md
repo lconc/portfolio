@@ -17,6 +17,12 @@ npm run dev        # http://localhost:4321
 ## Deploy
 Push to `main`. In the repo: Settings → Pages → Source: "GitHub Actions".
 
+## Public case studies outside the vault
+Case studies that can be read by anyone can live unencrypted: the body and side menu in
+`src/open-projects/<content>.astro` and `.toc.ts`, images and videos in `public/open-projects/<content>/`.
+Never put them in `src/case-studies` or `public/case-studies` and commit them: if both folders exist,
+the build skips unlocking the vault and the other case studies disappear from the site.
+
 ## Password-protected case studies
 Protected case studies are stored **only encrypted**, in `vault/`: every file
 is encrypted on its own in `vault/files/`, and `vault/manifest.enc` maps them back
