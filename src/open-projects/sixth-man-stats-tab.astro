@@ -1,0 +1,415 @@
+---
+// Case study body: Sixth Man - Stats Tab (fictional product and data).
+// Public, so it is stored readable in src/open-projects, not in the encrypted vault.
+import Button from '../components/Button.astro';
+import Label from '../components/Label.astro';
+import Stat from '../components/Stat.astro';
+import UsedTools from '../components/UsedTools.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dir = `${base}/open-projects/sixth-man-stats-tab`;
+const img = (name: string) => `${dir}/${name}.webp`;
+---
+
+<aside class="disclaimer" aria-label="Disclaimer">
+  <p class="b1">
+    <strong>Sixth Man is a fictional product.</strong> The league, the teams, the players and all the numbers are
+    invented. The real case study is password-protected.
+  </p>
+  <Button icon="arrow-right" href={`${base}/projects/lka-metrics-tab`}>See the real case study</Button>
+</aside>
+
+<section id="description">
+  <div class="overview">
+    <div class="block task">
+      <Label variant="primary">Task</Label>
+      <p class="b2">
+        Redesign the Stats tab so scouts can find the number they came for, instead of reading all of them.
+      </p>
+    </div>
+    <div class="block product">
+      <Label variant="primary">Product description</Label>
+      <div class="prose b1">
+        <p>
+          Sixth Man is a scouting workspace for the front office of a pro basketball team. Scouts use it to follow players
+          on other teams, spend less time on research and be ready when a trade or a free agent comes up.
+        </p>
+        <p>
+          Every team has its own page. The Stats tab holds the numbers behind it, for the team as a whole and for each of
+          its players.
+        </p>
+      </div>
+    </div>
+    <div class="block achievements">
+      <Label variant="primary">Achievements</Label>
+      <div class="stats">
+        <Stat icon="panel" title="1 click" caption="To reach any section of the tab" />
+        <Stat icon="chart" title="8 sections" caption="One long table of numbers, regrouped" />
+        <Stat icon="minimize" title="75% shorter header" caption="After the first scroll, measured on the prototype" />
+      </div>
+    </div>
+  </div>
+  <img class="figure" src={img('hero')} alt="The redesigned Stats tab on a desktop monitor" width="1600" height="1600" />
+  <div class="used-tools-row" style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px">
+    <p class="b1" style="margin: 0">Used tools</p>
+    <UsedTools names={['Figma', 'Claude', 'Gemini', 'Jira', 'GitHub', 'Excel']} />
+  </div>
+</section>
+
+<section id="my-role">
+  <h2 class="H3">My role</h2>
+  <div class="prose b1">
+    <p>
+      I was the lead designer on the product team working with a PM, 3 front-end developers and 2 back-end
+      developers. This project took place over 2 months in 2025. I owned the entire design process, from the
+      ideation to the handover to developers, including user interviews and testing.
+    </p>
+  </div>
+</section>
+
+<section id="context">
+  <h2 class="H3">Context and problem</h2>
+  <div class="prose b1">
+    <p>The Stats tab is where a scout checks what a team is good at before planning the work on it: how it scores, how well it shoots, who defends, who is playing too many minutes. Most visits start with one question and need one number.</p>
+    <p>The tab answered with all of them. 48 rows sat in one long, flat table, and every number had the same weight, so a scout had to read the page to find the figure he came for.</p>
+    <p>I kept two lines next to me while designing. I wrote them to sum up the problem, they are not quotes from interviews.</p>
+  </div>
+  <div class="quotes">
+    <blockquote class="quote">
+      <p>Tell me what's on this page before I start scrolling</p>
+    </blockquote>
+    <blockquote class="quote">
+      <p>I need one number for my report, and I'm reading forty</p>
+    </blockquote>
+  </div>
+  <img class="figure sketch" src={img('sketch-hierarchy')} alt="Sketch: scattered numbers where every number shouts, turned into a pyramid with the headline on top, supporting figures below and detail on demand" width="1600" height="717" loading="lazy" />
+  <div class="prose b1">
+    <p>The video shows the old tab. It behaves like a printed spreadsheet: nothing says where to look first, and nothing can be opened for more detail.</p>
+  </div>
+  <video
+    class="figure"
+    src={`${dir}/old-scroll.mp4`}
+    poster={img('old-scroll-poster')}
+    width="1920"
+    height="1200"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-label="The old Stats tab: scrolling up and down one long table of metrics to find a number"
+  ></video>
+</section>
+
+<section id="how-might-we">
+  <h2 class="H3">Wireframing</h2>
+  <div class="prose b1">
+    <p>How might we show a team's numbers so that a scout can scan them in a few seconds, and still get to the detail when he needs it?</p>
+    <p>I started by grouping the metrics by the question they answer, such as how a team scores or how it defends. Every group then gets the same layout, so a scout learns it once. I drew it in three steps, from the first look to the full list.</p>
+  </div>
+  <div class="iteration" id="default-screen">
+    <h3 class="b1-bold iteration-title">Default screen</h3>
+    <img class="figure sketch" src={img('sketch-default')} alt="Sketch: the default screen, with 6 headline numbers first, sortable columns, a preview of 4 players and a See all button" width="1600" height="867" loading="lazy" />
+    <div class="prose b1">
+      <p>Each group opens with six numbers for the whole team. Below them, a table shows the same six numbers for the first four players. It's a preview on purpose: enough to see who stands out, short enough to keep the next group close.</p>
+    </div>
+  </div>
+  <div class="iteration" id="modal-interaction">
+    <h3 class="b1-bold iteration-title">Modal interaction</h3>
+    <img class="figure sketch" src={img('sketch-modal')} alt="Sketch: clicking a value opens its trend next to it, player against team, week by week" width="1600" height="867" loading="lazy" />
+    <div class="prose b1">
+      <p>A number alone doesn't say if a player is getting better or worse. Clicking any value opens its trend in a small window next to it, with the player against the team. Closing it brings the scout back to the same spot.</p>
+    </div>
+  </div>
+  <div class="iteration" id="detail-screen">
+    <h3 class="b1-bold iteration-title">Detail screen</h3>
+    <img class="figure sketch" src={img('sketch-detail')} alt="Sketch: the detail screen, with a way back to the team, search and every player in pages of 9" width="1600" height="933" loading="lazy" />
+    <div class="prose b1">
+      <p>When four players are not enough, See all opens the full list with a search field. The columns stay in the same order as in the preview, so nothing has to be learned again.</p>
+    </div>
+  </div>
+  <div class="iteration" id="prototype-interactions">
+    <h3 class="b1-bold iteration-title">Prototype interactions</h3>
+    <video
+      class="figure"
+      src={`${dir}/flow.mp4`}
+      poster={img('flow-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="Wireframe prototype: opening the trend of a value, then the full list, searching for a player and going back to the team"
+    ></video>
+  </div>
+</section>
+
+<section id="prototype">
+  <h2 class="H3">Prototype</h2>
+  <div class="prose b1">
+    <p>With the structure in place, I moved to detailed screens. Size does most of the work here: the team numbers are large, the player numbers are small, and the labels stay quiet. Colour is only used for meaning. A value is green when a player does better than his teammates in the same position and orange when he does worse, with an arrow so it can also be read without colour.</p>
+  </div>
+  <div class="figures">
+    <figure>
+      <video
+        class="figure"
+        src={`${dir}/zoom-trend.mp4`}
+        poster={img('zoom-trend-poster')}
+        width="1920"
+        height="1200"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-label="A closer look at the pop-up: the trend of a 3-point percentage, player against team"
+      ></video>
+      <figcaption class="caption">Modal Interaction</figcaption>
+    </figure>
+    <figure>
+      <video
+        class="figure"
+        src={`${dir}/zoom-default.mp4`}
+        poster={img('zoom-default-poster')}
+        width="1920"
+        height="1200"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-label="A closer look at the default screen: team numbers on top and coloured player values below"
+      ></video>
+      <figcaption class="caption">Default Screen</figcaption>
+    </figure>
+    <figure>
+      <video
+        class="figure"
+        src={`${dir}/zoom-detail.mp4`}
+        poster={img('zoom-detail-poster')}
+        width="1920"
+        height="1200"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-label="A closer look at the detail screen: the way back, the search field and the second page of players"
+      ></video>
+      <figcaption class="caption">Detail Screen</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="problem">
+  <h2 class="H3">A problem</h2>
+  <div class="prose b1">
+    <p>Each group worked well on its own. Then I put all eight on the same page, and the page became too long. A scout looking for defense had to scroll past scoring, shooting, playmaking and rebounding first.</p>
+    <p>I had solved the reading and not the finding. Making the groups smaller would have hidden the numbers again, so the page needed a way to move around it.</p>
+  </div>
+  <video
+    class="figure"
+    src={`${dir}/long-page.mp4`}
+    poster={img('long-page-poster')}
+    width="1920"
+    height="1200"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-label="Scrolling through all eight sections of the first version, one after the other"
+  ></video>
+</section>
+
+<section id="key-decisions">
+  <h2 class="H3">Key decisions</h2>
+  <div class="prose b1">
+    <p>The answer was a <strong>sidebar navigation</strong>, a pattern the product didn't have yet. It lists the 8 sections on the left and stays in view while the page moves. A scout sees everything the tab contains before scrolling, and jumps straight to the part he needs.</p>
+  </div>
+  <video
+    class="figure"
+    src={`${dir}/sidebar.mp4`}
+    poster={img('sidebar-poster')}
+    width="1920"
+    height="1200"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-label="Before and after: scrolling through the long page next to the sidebar, which jumps to a section with one click"
+  ></video>
+  <div class="prose b1">
+    <ul>
+      <li><strong>A clear hierarchy.</strong> Every section starts with the team, continues with the players and keeps the rest one click away.</li>
+      <li><strong>Every section in 1 click.</strong> One click to get to a number, a second one only to see its trend or the full list.</li>
+      <li><strong>The whole tab in the first screen.</strong> The names of all the sections are visible as soon as the page opens.</li>
+    </ul>
+  </div>
+  <div class="iteration" id="sticky-header">
+    <h3 class="b1-bold iteration-title">Sticky header</h3>
+    <video
+      class="figure"
+      src={`${dir}/sticky-header.mp4`}
+      poster={img('sticky-header-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="The header shrinks to a compact bar on the first jump, and the sidebar moves through all eight sections"
+    ></video>
+    <div class="prose b1">
+      <p>The team header takes a lot of room, and it's only useful at the start. After the first scroll it shrinks to a compact bar with the team and the tabs, so the tables get most of the screen.</p>
+    </div>
+  </div>
+  <div class="iteration" id="tablet-view">
+    <h3 class="b1-bold iteration-title">Tablet view</h3>
+    <video
+      class="figure"
+      src={`${dir}/tablet.mp4`}
+      poster={img('tablet-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="The Stats tab on a tablet: sections in a row on top that scrolls sideways, the trend pop-up and the full list"
+    ></video>
+    <div class="prose b1">
+      <p>A tablet has no room for a sidebar next to a table with seven columns. The sections move to the top, in a row that scrolls sideways and follows the page.</p>
+    </div>
+  </div>
+</section>
+
+<section id="solution">
+  <h2 class="H3">Final implementation</h2>
+  <div class="prose b1">
+    <p>One thing changed from the wireframes: See all now opens the full list in a pop-up instead of a new page, so a scout never loses his place in the tab.</p>
+  </div>
+  <div class="figures">
+    <video
+      class="figure"
+      src={`${dir}/final.mp4`}
+      poster={img('final-poster')}
+      width="1920"
+      height="1200"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="The final Stats tab: jumping to Shooting, opening a trend, searching the full list in a pop-up and moving to Defense"
+    ></video>
+    <img class="figure" src={img('final-trend')} alt="The Stats tab on a laptop with the trend of a 3-point percentage open" width="1600" height="1600" loading="lazy" />
+    <div class="figures-2">
+      <img class="figure" src={img('final-tablet')} alt="The Stats tab on a tablet, with the sections in a row on top" width="1600" height="1600" loading="lazy" />
+      <img class="figure" src={img('final-tablet-trend')} alt="The Stats tab on a tablet with a trend open" width="1600" height="1600" loading="lazy" />
+    </div>
+    <img class="figure" src={img('final-all')} alt="The Stats tab on a laptop with all the players of the Shooting section in a pop-up" width="1600" height="1600" loading="lazy" />
+  </div>
+</section>
+
+<section id="outcome">
+  <h2 class="H3">Outcome</h2>
+  <div class="prose b1">
+    <p>When every number is important, none of them is. Ordering the stats by the question a scout asks, and not by how the data is stored, is what made the tab usable.</p>
+    <p>The sidebar came last and became the most useful part. It isn't tied to stats: any tab that grows past a few sections can use the same pattern.</p>
+  </div>
+  <div class="stats" style="margin-top: 24px">
+        <Stat icon="panel" title="1 click" caption="To reach any section of the tab" />
+        <Stat icon="chart" title="8 sections" caption="One long table of numbers, regrouped" />
+        <Stat icon="minimize" title="75% shorter header" caption="After the first scroll, measured on the prototype" />
+  </div>
+</section>
+
+<style>
+  /* Fictional product note, right under the title */
+  .disclaimer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding: 20px 24px;
+    background: var(--accent-soft);
+    border-radius: 16px;
+  }
+  .disclaimer p {
+    margin: 0;
+  }
+  .disclaimer :global(.ds-btn) {
+    flex: none;
+  }
+  @media (max-width: 599px) {
+    .disclaimer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: 'task product achievements';
+    gap: 40px;
+    margin-bottom: 24px;
+  }
+  .task {
+    grid-area: task;
+  }
+  .achievements {
+    grid-area: achievements;
+  }
+  .product {
+    grid-area: product;
+  }
+  .block {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .iteration {
+    margin-top: 72px;
+  }
+  h2 + .iteration {
+    margin-top: 0;
+  }
+  .iteration-title {
+    margin: 0 0 16px;
+  }
+  .iteration > .prose + .figure,
+  .prose + video.figure {
+    margin-top: 16px;
+  }
+  .iteration > .figure + .prose {
+    margin-top: 12px;
+  }
+  @media (max-width: 1199px) {
+    .overview {
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+  }
+  @media (max-width: 599px) {
+    .overview {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'task' 'achievements' 'product';
+      gap: 24px;
+    }
+  }
+</style>

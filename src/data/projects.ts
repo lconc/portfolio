@@ -38,6 +38,18 @@ const allProjects: Project[] = [
     image: '/projects/sixth-man-key-players.webp',
   },
   {
+    title: 'Sixth Man - Stats Tab',
+    tags: 'B2B, SaaS, Metrics, Data Viz',
+    filters: ['B2B', 'SaaS'],
+    summary:
+      'The same scouting workspace, from the numbers side. One long table of 48 rows becomes 8 sections, each one click away, with trends and full player lists on demand.',
+    slug: 'sixth-man-stats-tab',
+    sticker: 'Box score, tidied',
+    content: 'sixth-man-stats-tab',
+    badge: 'Fictional product',
+    image: '/projects/sixth-man-stats-tab.webp',
+  },
+  {
     title: 'Link Key Accounts - Metrics Tab',
     tags: 'B2B, SaaS, Metrics, Data Viz',
     filters: ['B2B', 'SaaS'],
