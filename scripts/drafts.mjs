@@ -20,6 +20,7 @@ for (const page of []) {
 
 for (const { slug, content } of drafts) {
   fs.rmSync(`dist/case-studies/${content}`, { recursive: true, force: true });
+  fs.rmSync(`dist/open-projects/${content}`, { recursive: true, force: true });
   fs.rmSync(`dist/projects/${slug}.webp`, { force: true });
   console.log(`drafts: left out ${slug}`);
 }

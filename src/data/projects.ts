@@ -32,6 +32,7 @@ const allProjects: Project[] = [
     summary:
       'A scouting workspace for pro basketball front offices. Lists, notes and an AI summary of the last 90 days replace the note taking app scouts keep next to their software.',
     slug: 'sixth-man-key-players',
+    draft: true,
     sticker: 'Off the bench',
     content: 'sixth-man-key-players',
     badge: 'Fictional product',
@@ -44,6 +45,7 @@ const allProjects: Project[] = [
     summary:
       'The same scouting workspace, from the numbers side. One long table of 48 rows becomes 8 sections, each one click away, with trends and full player lists on demand.',
     slug: 'sixth-man-stats-tab',
+    draft: true,
     sticker: 'Box score, tidied',
     content: 'sixth-man-stats-tab',
     badge: 'Fictional product',
