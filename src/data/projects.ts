@@ -75,6 +75,17 @@ const allProjects: Project[] = [
     image: '/projects/lacebase.webp',
   },
   {
+    title: 'upday - App',
+    tags: 'B2C, News & Media, News Aggregator',
+    filters: ['B2C', 'Mobile'],
+    summary:
+      'Redesigned the upday news app for Samsung devices: a swipe-based onboarding that learns your interests in 8 cards, and a personal feed that mixes articles, stories, topic collections and polls.',
+    slug: 'upday-app',
+    sticker: 'Swipe right on news',
+    content: 'upday-app',
+    image: '/projects/upday-app.webp',
+  },
+  {
     title: 'Link Key Accounts - Key Contacts',
     tags: 'B2B, SaaS, Data Viz, People Interactions',
     filters: ['B2B', 'SaaS', 'AI'],
@@ -120,17 +131,6 @@ const allProjects: Project[] = [
     sticker: 'Untangled',
     content: 'lka-network-graph',
     image: '/projects/link-key-accounts.webp',
-  },
-  {
-    title: 'upday - App',
-    tags: 'B2C, News & Media, News Aggregator',
-    filters: ['B2C', 'Mobile'],
-    summary:
-      'Redesigned the upday news app for Samsung devices: a swipe-based onboarding that learns your interests in 8 cards, and a personal feed that mixes articles, stories, topic collections and polls.',
-    slug: 'upday-app',
-    sticker: 'Swipe right on news',
-    content: 'upday-app',
-    image: '/projects/upday-app.webp',
   },
   {
     title: 'Budgetzilla',
