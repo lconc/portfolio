@@ -104,6 +104,19 @@ const allProjects: Project[] = [
     image: '/projects/lka-key-contacts.webp',
   },
   {
+    title: 'Jaxon',
+    tags: 'B2C, eSports, News & Media, Newsfeed',
+    filters: ['B2C', 'Mobile'],
+    summary:
+      'Led the full-cycle design of a centralized news platform, bridging the gap between fragmented gaming sources and competitive enthusiasts. By prioritizing a real-time, "mobile-first" interface, the platform successfully scaled to 600,000 active users within the first 3 months of launch.',
+    slug: 'jaxon',
+    sticker: 'Press start',
+    content: 'jaxon',
+    image: '/projects/jaxon.webp',
+    hoverVideo: '/projects/jaxon-hover.mp4',
+    hoverPoster: '/projects/jaxon-hover-poster.webp',
+  },
+  {
     title: 'Packsense',
     tags: 'B2C, AI, Travel, Planning',
     filters: ['B2C', 'AI', 'Solo Project', 'Mobile'],
@@ -172,19 +185,6 @@ const allProjects: Project[] = [
     sticker: 'Scroll-worthy',
     content: 'lkp-newsfeed',
     image: '/projects/lkp-newsfeed.webp',
-  },
-  {
-    title: 'Jaxon',
-    tags: 'B2C, eSports, News & Media, Newsfeed',
-    filters: ['B2C', 'Mobile'],
-    summary:
-      'Led the full-cycle design of a centralized news platform, bridging the gap between fragmented gaming sources and competitive enthusiasts. By prioritizing a real-time, "mobile-first" interface, the platform successfully scaled to 600,000 active users within the first 3 months of launch.',
-    slug: 'jaxon',
-    sticker: 'Press start',
-    content: 'jaxon',
-    image: '/projects/jaxon.webp',
-    hoverVideo: '/projects/jaxon-hover.mp4',
-    hoverPoster: '/projects/jaxon-hover-poster.webp',
   },
   {
     title: 'John Frusciante - An Augmented Biography',
