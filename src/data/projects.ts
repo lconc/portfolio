@@ -15,6 +15,10 @@ export interface Project {
   slug: string;
   content: string;
   image?: string;
+  /** Optional video in /public/projects that plays on hover on the Case Studies tile */
+  hoverVideo?: string;
+  /** Still frame shown on the tile before the hover video plays (defaults to `image`) */
+  hoverPoster?: string;
   /** Text on the hover sticker of the project tile */
   sticker?: string;
   /** Show the case study behind a password (see scripts/protect.mjs) */
@@ -177,6 +181,8 @@ const allProjects: Project[] = [
     sticker: 'Press start',
     content: 'jaxon',
     image: '/projects/jaxon.webp',
+    hoverVideo: '/projects/jaxon-hover.mp4',
+    hoverPoster: '/projects/jaxon-hover-poster.webp',
   },
   {
     title: 'John Frusciante - An Augmented Biography',

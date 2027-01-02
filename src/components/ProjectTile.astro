@@ -19,11 +19,29 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Only render the image once the file has been added to /public
 const hasImage =
   !!project.image && fs.existsSync(path.join(process.cwd(), 'public', project.image));
+const hasVideo =
+  !!project.hoverVideo && fs.existsSync(path.join(process.cwd(), 'public', project.hoverVideo));
+const poster = project.hoverPoster ?? project.image;
 ---
 
 <a class="tile" href={`${base}/projects/${project.slug}`} data-filters={project.filters.join('|')}>
   <div class="thumb">
-    {hasImage && <img src={`${base}${project.image}`} alt="" loading="lazy" />}
+    {
+      hasVideo ? (
+        <video
+          class="hover-video"
+          src={`${base}${project.hoverVideo}`}
+          poster={poster ? `${base}${poster}` : undefined}
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+        />
+      ) : (
+        hasImage && <img src={`${base}${project.image}`} alt="" loading="lazy" />
+      )
+    }
     <span class="sticker b2-bold" style={`--tilt: ${tilt}deg`} aria-hidden="true">
       {project.sticker ?? 'Peek inside'}
     </span>
@@ -58,7 +76,8 @@ const hasImage =
     transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .thumb img {
+  .thumb img,
+  .thumb video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -93,7 +112,9 @@ const hasImage =
     }
 
     .tile:hover .thumb img,
-    .tile:focus-visible .thumb img {
+    .tile:focus-visible .thumb img,
+    .tile:hover .thumb video,
+    .tile:focus-visible .thumb video {
       transform: scale(1.08);
     }
 
@@ -130,6 +151,7 @@ const hasImage =
   @media (prefers-reduced-motion: reduce) {
     .thumb,
     .thumb img,
+    .thumb video,
     .sticker {
       transition: opacity 150ms ease;
     }
@@ -139,6 +161,8 @@ const hasImage =
     }
     .tile:hover .thumb img,
     .tile:focus-visible .thumb img,
+    .tile:hover .thumb video,
+    .tile:focus-visible .thumb video,
     .tile:hover .sticker,
     .tile:focus-visible .sticker {
       transform: none;
@@ -159,4 +183,31 @@ const hasImage =
     color: var(--accent);
   }
 
+  .thumb video {
+    display: block;
+    background: var(--divider);
+  }
 </style>
+
+<script>
+  // Play the tile's video while it is hovered or focused; rewind when the pointer leaves
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canHover && !reduced) {
+    document.querySelectorAll<HTMLVideoElement>('.tile .hover-video').forEach((v) => {
+      const tile = v.closest('.tile');
+      if (!tile) return;
+      const start = () => {
+        v.play().catch(() => {});
+      };
+      const stop = () => {
+        v.pause();
+        v.currentTime = 0;
+      };
+      tile.addEventListener('mouseenter', start);
+      tile.addEventListener('focus', start);
+      tile.addEventListener('mouseleave', stop);
+      tile.addEventListener('blur', stop);
+    });
+  }
+</script>
