@@ -88,6 +88,8 @@ const allProjects: Project[] = [
     sticker: 'Swipe right on news',
     content: 'upday-app',
     image: '/projects/upday-app.webp',
+    hoverVideo: '/projects/upday-app-hover.mp4',
+    hoverPoster: '/projects/upday-app-hover-poster.webp',
   },
   {
     title: 'Link Key Accounts - Key Contacts',
